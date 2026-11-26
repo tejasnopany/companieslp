@@ -611,7 +611,10 @@ fetch('products.json', {cache: 'no-cache'}).then(function(r){ return r.json(); }
        price; hide them until the list takes effect. They are appended at the end of d.p/d.f, so
        splicing them shifts no other row or family index. */
     var NEW27WIRE = {"WHSFEN…A1X75":1,"WHSFEN…A11X0":1,"WHSFEN…A11X5":1,"WHSFEN…A12X5":1,"WHSFEN…A14X0":1,"WHSFEN…A16X0":1,"WHFFCN…A1X507":1,"WHFFCN…A1X757":1,"WHFFCN…A11X07":1,"WHFFCN…A11X57":1,"WHFFCN…A12X57":1,"WHFFCN…A14X07":1,"WHFFCN…A16X07":1};
-    for (var wi = d.p.length - 1; wi >= 0; wi--) { if (NEW27WIRE[d.p[wi][2]]) d.p.splice(wi, 1); }
+    /* Polycab wire families (list w.e.f. 27 Nov, code-less rows) are hidden by family name until the list takes effect. */
+    var NEW27POLYFAM = {"Polycab Green e-Beam House Wire": 1, "Polycab Green Wire+ House Wire": 1, "Polycab Green Wire House Wire – 180 m": 1, "Polycab Optima+ House Wire": 1, "Polycab LF FR House Wire – 180 m": 1, "Polycab Primma e-Beam House Wire": 1, "Polycab Primma House Wire": 1, "Polycab Etira FR House Wire": 1};
+    var polyHide = {}; d.f.forEach(function(fm){ if (NEW27POLYFAM[fm[0]]) fm[6].forEach(function(ri){ polyHide[ri] = 1; }); });
+    for (var wi = d.p.length - 1; wi >= 0; wi--) { if (NEW27WIRE[d.p[wi][2]] || polyHide[wi]) d.p.splice(wi, 1); }
     for (var wj = d.f.length - 1; wj >= 0; wj--) {
       var wfm = d.f[wj];
       wfm[6] = wfm[6].filter(function(ri){ return ri < d.p.length; });
