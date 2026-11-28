@@ -593,6 +593,13 @@ fetch('products.json', {cache: 'no-cache'}).then(function(r){ return r.json(); }
     var NEW01DECLED = {"LHLDDDEAILNR010":1,"LHEHBPP5TD6F400":1,"LHEHBOP5TN6F350":1,"LHEHBPP5TN6F060":1,"LHEHBPP6TN6F060":1,"LHESAFPFUN5K006":1,"LHESAGPYUN5K004":1,"LHESAGPFUN5K006":1,"LHEXBCP7IN7K045":1};
     for (var li = d.p.length - 1; li >= 0; li--) { if (NEW01DECLED[d.p[li][2]]) d.p.splice(li, 1); }
     for (var lj = d.f.length - 1; lj >= 0; lj--) { var lfm = d.f[lj]; lfm[6] = lfm[6].filter(function(ri){ return ri < d.p.length; }); if (!lfm[6].length) d.f.splice(lj, 1); }
+
+    /* Identity gate: products.json already carries the 1 Dec codes/names for replaced items;
+       keep selling the in-force product (old code, old spec) until the list takes effect. */
+    var ID_01DECLED = {"LHLDAFUEUSNX0X5":["LHLDAFUEUSNA007","LED Adore 0.7 W B22 Blue Lamp","0.7 W"],"LHLDAFUEUONX0X5":["LHLDAFUEUONA007","LED Adore 0.7 W B22 Green Lamp","0.7 W"],"LHLDAFUEUPNX0X5":["LHLDAFUEUPNA007","LED Adore 0.7 W B22 Red Lamp","0.7 W"],"LHLDAFUEULNX0X5":["LHLDAFUEULNA007","LED Adore 0.7 W B22 White Lamp","0.7 W"],"LHLDAFUEUCNX0X5":["LHLDAFUEUCNA007","LED Adore 0.7 W B22 Yellow Lamp","0.7 W"],"LHEHBPN5TN6W005":["LSSLNX1021","Universal Rope Driver Kit (URD)",null],"LHEXTDP7MN1G005":["LHEXTDP7EN1G005","Dazzle Lantern Plus Torch 5 W",null]};
+    d.p.forEach(function(r){ var m = ID_01DECLED[r[2]]; if (m) { r[2] = m[0]; r[1] = m[1]; if (m[2] && r[10]) r[10].x = m[2]; } });
+    /* Vista 45 W joins the street-light family on 1 Dec; don't advertise it before then. */
+    d.f.forEach(function(fm){ if (fm[0] === 'Vista HD LED Street Light 6 K IP66') fm[7] = '70–100 W'; });
     d.dates['LED Lighting'] = '1 Nov 2026 (new rates apply from 1 Dec)';
   }
   /* In-force prices until 1 Nov 2026: products.json carries the Havells Nov-2026 list.
