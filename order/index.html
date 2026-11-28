@@ -878,7 +878,7 @@ function drawProd(){
   var nud = packNudge(r, PS.qty);
   h += '<div class="sel"><div class="nm" style="font-size:14px">' + esc(r[1]) + '</div><div class="code">' + (r[2] ? 'Code ' + esc(r[2]) : '') + (r[6] ? ' · ' + esc(r[6]) : '') + '</div>' +
     '<div class="pr"><span class="rt">' + inr(r[4]) + '</span><span class="lp">' + lpF(r[3]) + '</span><span class="off">' + off + '% off</span></div>' +
-    (r[12] > 1 ? '<div class="pk">Box of ' + r[12] + (nud ? ' · add ' + nud.add + ' more for a full box (' + inr(nud.amt) + ') <button class="mini" data-pk="' + nud.to + '" style="margin-left:4px">Make ' + nud.to + '</button>' : '') + '</div>' : '') +
+    (r[12] > 1 ? '<div class="pk">Box of ' + r[12] + (nud ? ' · add ' + nud.add + ' more for a full box (+' + inr(nud.amt) + ') <button class="mini" data-pk="' + nud.to + '" style="margin-left:4px">Make ' + nud.to + '</button>' : '') + '</div>' : '') +
     '<div class="addrow"><div class="step"><button data-q="-1" aria-label="Less">−</button><input id="pq" inputmode="numeric" pattern="[0-9]*" value="' + PS.qty + '" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></div>' +
     '<button class="btn p" id="pAdd">' + (inC ? (inC === PS.qty ? '✓ In cart (' + inC + ')' : 'Update cart') : 'Add to cart') + '</button></div></div>';
   var ups = upsell(PS.v, D, 2);
@@ -991,7 +991,7 @@ function renderCart(){
   $('lines').innerHTML = notice + L.map(function(l){
     var r = BYKEY[l.key], nud = packNudge(r, l.qty), attrs = (r[14] || []).join(' · ');
     return '<div class="line" data-k="' + esc(l.key) + '">' + pic(r) + '<div class="info"><div class="nm">' + esc(l.name) + '</div><div class="sub">' + esc([l.code, attrs].filter(Boolean).join(' · ')) + (l.code || attrs ? ' · ' : '') + inr(l.rate) + (l.unit ? ' ' + esc(l.unit) : '') + '</div></div><div class="ctl">' + stepper(l.qty) + '<button class="rm">Remove</button><div class="amt">' + inr(l.rate * l.qty) + '</div></div>' +
-      (nud ? '<div class="nudge">📦 Box of ' + nud.pack + ': add ' + nud.add + ' more (' + inr(nud.amt) + ') <button data-pk="' + nud.to + '">Make it ' + nud.to + '</button></div>' : '') + '</div>';
+      (nud ? '<div class="nudge">📦 Box of ' + nud.pack + ': add ' + nud.add + ' more (+' + inr(nud.amt) + ') <button data-pk="' + nud.to + '">Make it ' + nud.to + '</button></div>' : '') + '</div>';
   }).join('');
   var g = splitByRoute(L), h = '';
   if (g.NS && g.SG) { h += '<div class="subt"><span>' + ROUTE_UI.SG + '</span><span>' + inr(total(g.SG)) + '</span></div><div class="subt"><span>' + ROUTE_UI.NS + '</span><span>' + inr(total(g.NS)) + '</span></div>'; }
