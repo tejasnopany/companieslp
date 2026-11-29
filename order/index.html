@@ -600,7 +600,7 @@ fetch('products.json', {cache: 'no-cache'}).then(function(r){ return r.json(); }
     d.p.forEach(function(r){ var m = ID_01DECLED[r[2]]; if (m) { r[2] = m[0]; r[1] = m[1]; if (m[2] && r[10]) r[10].x = m[2]; } });
     /* Vista 45 W joins the street-light family on 1 Dec; don't advertise it before then. */
     d.f.forEach(function(fm){ if (fm[0] === 'Vista HD LED Street Light 6 K IP66') fm[7] = '70–100 W'; });
-    d.dates['LED Lighting'] = '1 Nov 2026 (new rates apply from 1 Dec)';
+    d.dates['LED Lighting'] = 'Current source not established (LP equals Havells 1 Oct 2026 list; 1 Dec list applies from 1 Dec)';
   }
   /* In-force prices until 1 Nov 2026: products.json carries the Havells Nov-2026 list.
      Until that list takes effect, apply the in-force prices (list w.e.f. 1 Sep 2026) and label them.
