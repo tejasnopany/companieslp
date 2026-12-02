@@ -41,7 +41,7 @@ header{background:var(--red);color:#fff;padding:14px 16px}header h1{margin:0;fon
 <div class="cart" id="cartbar" style="display:none"><div id="csum"></div><button id="rev">Review order</button></div>
 <div class="sheet" id="sheet"><div class="pane" id="pane"></div></div>
 <script>
-var WA='918310462391', ACCESS_KEY='', ENDPOINT='https://api.web3forms.com/submit';
+var WA='918310462391', ACCESS_KEY='5fcadb36-f990-4e61-94e3-00e8642ea504', ENDPOINT='https://api.web3forms.com/submit';
 var PRICE_NOTE='Rates are GM DBP (GST inclusive) from the Apr 2026 list. GM revised MRPs in Oct 2026, so items marked ◆ may bill slightly higher. Final rate is as billed by Electric Hub. Items with no rate show "Rate on billing".';
 var P=[],cart={},st={rg:'All',ct:'All',cl:'All',q:'',lim:80};
 try{cart=JSON.parse(localStorage.getItem('ehgm_cart')||'{}')}catch(e){}
@@ -66,7 +66,7 @@ function draw(){var base=P.filter(function(p){return st.rg==='All'||p[1]===st.rg
  if(f.length>st.lim)h+='<button class="more" id="more">Show more ('+(f.length-st.lim)+' left)</button>';
  document.getElementById('list').innerHTML=h;var m=document.getElementById('more');if(m)m.onclick=function(){st.lim+=120;draw()};bar()}
 function row(p){var id=p[0],q=cart[id]||0,pk=p[8]?' · Pack '+esc(p[8]):'';
- var pr=p[7]!=null?'<b>'+inr(p[7])+'</b>'+(p[6]?'<s>MRP '+inr(p[6])+'</s>':'')+'':'<span style="color:var(--mut)">Rate on billing</span>'+(p[6]?'<s>MRP '+inr(p[6])+'</s>':'');
+ var pr=p[7]!=null?'<b>'+inr(p[7])+'</b><small style="color:var(--mut)"> incl. GST</small>'+(p[6]?'<s>MRP '+inr(p[6])+'</s>':'')+'':'<span style="color:var(--mut)">Rate on billing</span>'+(p[6]?'<s>MRP '+inr(p[6])+'</s>':'');
  return '<div class="row"><div class="info"><div class="nm">'+esc(p[3])+(p[5]?'<span class="tag">'+esc(p[5])+'</span>':'')+'</div><div class="sub">'+esc(p[1])+(p[4]?' · '+esc(p[4]):'')+' · '+esc(id)+pk+'</div><div class="pr">'+pr+'</div></div>'
  +'<div class="q"><button data-a="m" data-id="'+esc(id)+'">−</button><input inputmode="numeric" value="'+q+'" data-a="i" data-id="'+esc(id)+'"><button data-a="p" data-id="'+esc(id)+'">+</button></div></div>'}
 document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var id=b.dataset.id,q=cart[id]||0;q=b.dataset.a==='p'?q+1:Math.max(0,q-1);setq(id,q,b.closest('.row'))});
