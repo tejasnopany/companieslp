@@ -93,14 +93,14 @@ document.getElementById('rev').onclick=function(){review()};
 function byId(id){return P.filter(function(x){return x[0]===id})[0]}
 function inner(p){var n=parseInt(String(p[8]||'').split('/')[0]);return n>1?n:0}
 function sugg(L){var cross=[],up=[],seen={};L.forEach(function(l){seen[l.p[0]]=1});
- var pats=[/blank plate/i,/regulator/i,/socket/i,/usb|charger/i];
+ var pats=[/^Meta Cover Plate 6M/,/^Metal \(galvanised\) gang box 6M/,/blank plate/i,/regulator/i,/socket/i];
  var done={};L.forEach(function(l){var p=l.p;if(p[2]!=='Switches'||done[p[1]+p[5]])return;done[p[1]+p[5]]=1;
-  pats.forEach(function(re){var c=P.filter(function(x){return x[1]===p[1]&&!seen[x[0]]&&re.test(x[3])&&x[2]!=='Switches'&&x[2]!=='MCBs'&&(!p[5]||!x[5]||x[5]===p[5])})[0];if(c&&cross.length<3&&!seen[c[0]]){seen[c[0]]=1;cross.push(c)}})});
+  pats.forEach(function(re){var c=P.filter(function(x){return x[1]===p[1]&&!seen[x[0]]&&re.test(x[3])&&x[2]!=='Switches'&&x[2]!=='MCBs'&&(x[1]===p[1]||true)&&(!p[5]||!x[5]||x[5]===p[5]||(p[5]==='White'&&x[5]==='Glossy White'))})[0];if(c&&cross.length<3&&!seen[c[0]]){seen[c[0]]=1;cross.push(c)}})});
  L.forEach(function(l){var p=l.p,n=inner(p);if(n&&l.q<n&&up.length<3)up.push({t:'pack',p:p,q:n,txt:'Take the full pack of '+n+' instead of '+l.q+' ('+p[3]+')'});
   if(p[7]!=null&&p[2]==='Switches'){var u=P.filter(function(x){return x[1]!==p[1]&&x[1]!=='LED'&&x[2]==='Switches'&&x[3]===p[3]&&x[5]===p[5]&&x[7]!=null&&x[7]>p[7]&&x[7]<p[7]*1.6&&!seen[x[0]]}).sort(function(a,b){return a[7]-b[7]})[0];if(u&&up.length<4){seen[u[0]]=1;up.push({t:'range',p:u,q:l.q,txt:'Upgrade to '+u[1]+': '+u[3]+' at '+inr(u[7])+' (now '+inr(p[7])+')'})}}});
  return{cross:cross,up:up}}
 function sgHtml(L){var g=sugg(L);if(!g.cross.length&&!g.up.length)return '';var h='<div class="sg"><h3>You may also need</h3>';
- g.cross.forEach(function(c){h+='<div class="it"><span>'+esc(c[3])+(c[5]?' ('+esc(c[5])+')':'')+' · '+esc(c[1])+(c[7]!=null?' · '+inr(c[7]):'')+'<br><small class="lb">Goes with the switches in your order</small></span><button data-sg="'+esc(c[0])+'" data-q="1">Add</button></div>'});
+ g.cross.forEach(function(c){h+='<div class="it"><span>'+esc(c[3])+(c[5]?' ('+esc(c[5])+')':'')+' · '+esc(c[1])+(c[7]!=null?' · '+inr(c[7]):'')+'<br><small class="lb">Goes with the switches in your order (plate / box / accessory)</small></span><button data-sg="'+esc(c[0])+'" data-q="1">Add</button></div>'});
  g.up.forEach(function(u){h+='<div class="it"><span>'+esc(u.txt)+'</span><button data-sg="'+esc(u.p[0])+'" data-q="'+u.q+'" data-t="'+u.t+'">'+(u.t==='pack'?'Set':'Switch')+'</button></div>'});
  return h+'</div>'}
 function orders(){try{return JSON.parse(localStorage.getItem('ehgm_orders')||'[]')}catch(e){return[]}}
