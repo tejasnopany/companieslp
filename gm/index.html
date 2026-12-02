@@ -33,8 +33,16 @@ header{background:var(--red);color:#fff;padding:14px 16px}header h1{margin:0;fon
 .btn{width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:700;background:var(--red);color:#fff}
 .btn.alt{background:#25a244}.btn.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
 .empty{text-align:center;color:var(--mut);padding:30px}
+
+.im{width:58px;height:58px;flex:none;border-radius:10px;background:#fff;border:1px solid var(--line);object-fit:contain}
+.ph{display:flex;align-items:center;justify-content:center;color:#bbb;font-size:20px}
+.lb{color:var(--mut);font-size:11.5px}.pr2{margin-top:3px;font-size:12.5px;color:var(--mut)}.pr2 b{color:var(--ink);font-weight:600}
+.bs{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:#ffe9a8;color:#6b4a00;margin-left:6px}
+.hb{float:right;background:#fff;color:var(--red);border:0;border-radius:9px;padding:7px 11px;font-weight:700;font-size:13px}
+.sg{margin:12px 0;padding:10px;border:1px dashed var(--line);border-radius:12px}.sg h3{margin:0 0 4px;font-size:14px}
+.sg .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:13px}.sg button{flex:none;border:1px solid var(--red);background:transparent;color:var(--red);border-radius:8px;padding:5px 10px;font-weight:600}
 </style></head><body>
-<header><h1>Electric Hub · GM Modular</h1><p>Retailer order · Main Road, Motihari</p></header>
+<header><button class="hb" id="ob">Order book</button><h1>Electric Hub · GM Modular</h1><p>Retailer order · Main Road, Motihari</p></header>
 <div class="bar"><input id="q" type="search" placeholder="Search item or code (e.g. 1 way, AE 1 001, C16 MCB)" autocomplete="off">
 <div class="chips" id="rg"></div><div class="chips" id="ct"></div><div class="chips" id="cl"></div></div>
 <div class="list" id="list"></div>
@@ -43,7 +51,7 @@ header{background:var(--red);color:#fff;padding:14px 16px}header h1{margin:0;fon
 <script>
 var WA='918310462391', ACCESS_KEY='5fcadb36-f990-4e61-94e3-00e8642ea504', ENDPOINT='https://api.web3forms.com/submit';
 var PRICE_NOTE='Rates are GM DBP (GST inclusive) from the Apr 2026 list. GM revised MRPs in Oct 2026, so items marked ◆ may bill slightly higher. Final rate is as billed by Electric Hub. Items with no rate show "Rate on billing".';
-var P=[],cart={},st={rg:'All',ct:'All',cl:'All',q:'',lim:80};
+var IMG='https://gmmodular.com/public/live/products/product_thumb/',BEST={},P=[],cart={},st={rg:'All',ct:'All',cl:'All',q:'',lim:80};
 try{cart=JSON.parse(localStorage.getItem('ehgm_cart')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('ehgm_cart',JSON.stringify(cart))}catch(e){}}
 function inr(n){return '₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
@@ -65,9 +73,11 @@ function draw(){var base=P.filter(function(p){return st.rg==='All'||p[1]===st.rg
  if(!f.length)h='<div class="empty">No items match.</div>';
  if(f.length>st.lim)h+='<button class="more" id="more">Show more ('+(f.length-st.lim)+' left)</button>';
  document.getElementById('list').innerHTML=h;var m=document.getElementById('more');if(m)m.onclick=function(){st.lim+=120;draw()};bar()}
+function imgh(p){return p[11]?'<img class="im" loading="lazy" src="'+IMG+p[11]+'" alt="" onerror="this.outerHTML=\'<div class=&quot;im ph&quot;>▣</div>\'">':'<div class="im ph">▣</div>'}
 function row(p){var id=p[0],q=cart[id]||0,pk=p[8]?' · Pack '+esc(p[8]):'';
- var pr=p[7]!=null?'<b>'+inr(p[7])+'</b><small style="color:var(--mut)"> incl. GST</small>'+(p[6]?'<s>MRP '+inr(p[6])+'</s>':'')+'':'<span style="color:var(--mut)">Rate on billing</span>'+(p[6]?'<s>MRP '+inr(p[6])+'</s>':'');
- return '<div class="row"><div class="info"><div class="nm">'+esc(p[3])+(p[5]?'<span class="tag">'+esc(p[5])+'</span>':'')+'</div><div class="sub">'+esc(p[1])+(p[4]?' · '+esc(p[4]):'')+' · '+esc(id)+pk+'</div><div class="pr">'+pr+'</div></div>'
+ var pr=(p[7]!=null?'<b>'+inr(p[7])+'</b> <span class="lb">your rate, incl. GST</span>':'<span style="color:var(--mut)">Rate on billing</span>');
+ var pr2='<div class="pr2">'+(p[6]?'MRP <b>'+inr(p[6])+'</b>':'')+(p[10]!=null?(p[6]?' · ':'')+'DBP <b>'+inr(p[10])+'</b>':'')+'</div>';
+ return '<div class="row">'+imgh(p)+'<div class="info"><div class="nm">'+esc(p[3])+(p[5]?'<span class="tag">'+esc(p[5])+'</span>':'')+(BEST[id]?'<span class="bs">Bestseller</span>':'')+'</div><div class="sub">'+esc(p[1])+(p[4]?' · '+esc(p[4]):'')+' · '+esc(id)+pk+'</div><div class="pr">'+pr+'</div>'+pr2+'</div>'
  +'<div class="q"><button data-a="m" data-id="'+esc(id)+'">−</button><input inputmode="numeric" value="'+q+'" data-a="i" data-id="'+esc(id)+'"><button data-a="p" data-id="'+esc(id)+'">+</button></div></div>'}
 document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var id=b.dataset.id,q=cart[id]||0;q=b.dataset.a==='p'?q+1:Math.max(0,q-1);setq(id,q,b.closest('.row'))});
 document.getElementById('list').addEventListener('change',function(e){var i=e.target;if(i.dataset.a!=='i')return;setq(i.dataset.id,Math.max(0,parseInt(i.value)||0),i.closest('.row'))});
@@ -78,20 +88,40 @@ function sum(){var L=lines(),n=0,t=0,u=0;L.forEach(function(l){n+=l.q;if(l.p[7]!
 function bar(){var s=sum(),el=document.getElementById('cartbar');if(!s.L.length){el.style.display='none';return}el.style.display='flex';
  document.getElementById('csum').innerHTML='<b>'+s.L.length+' items</b> · '+s.n+' pcs'+(s.t?' · '+inr(s.t):'')}
 document.getElementById('rev').onclick=function(){review()};
+function byId(id){return P.filter(function(x){return x[0]===id})[0]}
+function inner(p){var n=parseInt(String(p[8]||'').split('/')[0]);return n>1?n:0}
+function sugg(L){var cross=[],up=[],seen={};L.forEach(function(l){seen[l.p[0]]=1});
+ var pats=[/blank plate/i,/regulator/i,/socket/i,/usb|charger/i];
+ var done={};L.forEach(function(l){var p=l.p;if(p[2]!=='Switches'||done[p[1]+p[5]])return;done[p[1]+p[5]]=1;
+  pats.forEach(function(re){var c=P.filter(function(x){return x[1]===p[1]&&!seen[x[0]]&&re.test(x[3])&&x[2]!=='Switches'&&x[2]!=='MCBs'&&(!p[5]||!x[5]||x[5]===p[5])})[0];if(c&&cross.length<3&&!seen[c[0]]){seen[c[0]]=1;cross.push(c)}})});
+ L.forEach(function(l){var p=l.p,n=inner(p);if(n&&l.q<n&&up.length<3)up.push({t:'pack',p:p,q:n,txt:'Take the full pack of '+n+' instead of '+l.q+' ('+p[3]+')'});
+  if(p[7]!=null&&p[2]==='Switches'){var u=P.filter(function(x){return x[1]!==p[1]&&x[1]!=='LED'&&x[2]==='Switches'&&x[3]===p[3]&&x[5]===p[5]&&x[7]!=null&&x[7]>p[7]&&x[7]<p[7]*1.6&&!seen[x[0]]}).sort(function(a,b){return a[7]-b[7]})[0];if(u&&up.length<4){seen[u[0]]=1;up.push({t:'range',p:u,q:l.q,txt:'Upgrade to '+u[1]+': '+u[3]+' at '+inr(u[7])+' (now '+inr(p[7])+')'})}}});
+ return{cross:cross,up:up}}
+function sgHtml(L){var g=sugg(L);if(!g.cross.length&&!g.up.length)return '';var h='<div class="sg"><h3>You may also need</h3>';
+ g.cross.forEach(function(c){h+='<div class="it"><span>'+esc(c[3])+(c[5]?' ('+esc(c[5])+')':'')+' · '+esc(c[1])+(c[7]!=null?' · '+inr(c[7]):'')+'<br><small class="lb">Goes with the switches in your order</small></span><button data-sg="'+esc(c[0])+'" data-q="1">Add</button></div>'});
+ g.up.forEach(function(u){h+='<div class="it"><span>'+esc(u.txt)+'</span><button data-sg="'+esc(u.p[0])+'" data-q="'+u.q+'" data-t="'+u.t+'">'+(u.t==='pack'?'Set':'Switch')+'</button></div>'});
+ return h+'</div>'}
+function orders(){try{return JSON.parse(localStorage.getItem('ehgm_orders')||'[]')}catch(e){return[]}}
+function addOrder(id,o,s){var a=orders();a.unshift({id:id,t:Date.now(),sn:o.sn,n:s.n,v:s.t,L:s.L.map(function(l){return[l.p[0],l.q,l.p[3],l.p[5]]})});try{localStorage.setItem('ehgm_orders',JSON.stringify(a.slice(0,50)))}catch(e){}}
+function book(){var sh=document.getElementById('sheet'),pn=document.getElementById('pane'),a=orders();
+ pn.innerHTML='<h2>Order book</h2>'+(a.length?a.map(function(o,i){return '<div class="sg"><b>'+esc(o.id)+'</b> · '+new Date(o.t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'<br><small class="lb">'+o.L.length+' items · '+o.n+' pcs'+(o.v?' · '+inr(o.v):'')+'</small><div style="margin-top:4px;font-size:13px">'+o.L.map(function(l){return esc(l[2])+(l[3]?' ('+esc(l[3])+')':'')+' × '+l[1]}).join('<br>')+'</div><button class="btn ghost" data-re="'+i+'">Reorder these</button></div>'}).join(''):'<div class="empty">No orders yet.</div>')+'<small class="lb">Order history is saved only on this phone.</small><button class="btn ghost" id="cl3">Close</button>';
+ sh.classList.add('on');document.getElementById('cl3').onclick=function(){sh.classList.remove('on')};
+ pn.onclick=function(e){var b=e.target.closest('[data-re]');if(!b)return;a[b.dataset.re].L.forEach(function(l){if(byId(l[0]))cart[l[0]]=(cart[l[0]]||0)+l[1]});save();sh.classList.remove('on');draw()}}
+document.getElementById('ob').onclick=book;
 function oid(){var d=new Date();return 'EH'+String(d.getFullYear()).slice(2)+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 function review(){var s=sum(),sh=document.getElementById('sheet'),pn=document.getElementById('pane'),sv=JSON.parse(localStorage.getItem('ehgm_shop')||'{}');
  var h='<h2>Your order</h2>'+s.L.map(function(l){return '<div class="ln"><span>'+esc(l.p[3])+(l.p[5]?' ('+esc(l.p[5])+')':'')+'<br><small style="color:var(--mut)">'+esc(l.p[0])+' × '+l.q+'</small></span><span>'+(l.p[7]!=null?inr(l.q*l.p[7]):'—')+'</span></div>'}).join('')
  +'<div class="tot"><span>Total (items with rate)</span><span>'+inr(s.t)+'</span></div>'+(s.u?'<small style="color:var(--mut)">'+s.u+' item(s) have no listed rate; billed at Electric Hub rate.</small>':'')
- +'<label>Shop name</label><input id="sn" value="'+esc(sv.sn||'')+'"><label>Your name</label><input id="pn" value="'+esc(sv.pn||'')+'"><label>Phone</label><input id="ph" inputmode="tel" value="'+esc(sv.ph||'')+'"><label>Town / area</label><input id="tw" value="'+esc(sv.tw||'')+'"><label>Note (optional)</label><textarea id="nt" rows="2"></textarea>'
+ +sgHtml(s.L)+'<label>Shop name</label><input id="sn" value="'+esc(sv.sn||'')+'"><label>Your name</label><input id="pn" value="'+esc(sv.pn||'')+'"><label>Phone</label><input id="ph" inputmode="tel" value="'+esc(sv.ph||'')+'"><label>Town / area</label><input id="tw" value="'+esc(sv.tw||'')+'"><label>Note (optional)</label><textarea id="nt" rows="2"></textarea>'
  +'<button class="btn alt" id="sendwa">Send order on WhatsApp</button>'+(ACCESS_KEY?'<button class="btn" id="sendem">Send order by email</button>':'')+'<button class="btn ghost" id="cl2">Back</button><button class="btn ghost" id="clr">Clear order</button>';
- pn.innerHTML=h;sh.classList.add('on');
+ pn.innerHTML=h;sh.classList.add('on');pn.onclick=function(e){var b=e.target.closest('[data-sg]');if(!b)return;var id=b.dataset.sg;if(b.dataset.t==='range'){var l=s.L.filter(function(l){return l.p[3]===byId(id)[3]&&l.p[5]===byId(id)[5]&&l.p[1]!==byId(id)[1]})[0];if(l)delete cart[l.p[0]]}cart[id]=parseInt(b.dataset.q)||1;save();draw();review()};
  function get(){var o={sn:v('sn'),pn:v('pn'),ph:v('ph'),tw:v('tw'),nt:v('nt')};if(!o.sn||!o.ph){alert('Please enter shop name and phone.');return null}localStorage.setItem('ehgm_shop',JSON.stringify(o));return o}
  function v(i){return document.getElementById(i).value.trim()}
  function txt(o,id){var t='*GM Modular order '+id+'* (Electric Hub)\n'+o.sn+(o.pn?' - '+o.pn:'')+'\n'+o.ph+(o.tw?', '+o.tw:'')+'\n\n';s.L.forEach(function(l,i){t+=(i+1)+'. '+l.p[3]+(l.p[5]?' ('+l.p[5]+')':'')+' ['+l.p[0]+'] x '+l.q+(l.p[7]!=null?' @ '+l.p[7]:'')+'\n'});t+='\nTotal pcs '+s.n+(s.t?', listed value '+inr(s.t):'');if(o.nt)t+='\nNote: '+o.nt;return t}
- document.getElementById('sendwa').onclick=function(){var o=get();if(!o)return;var id=oid();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt(o,id)),'_blank');fin(id)};
+ document.getElementById('sendwa').onclick=function(){var o=get();if(!o)return;var id=oid();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt(o,id)),'_blank');addOrder(id,o,s);fin(id)};
  var em=document.getElementById('sendem');if(em)em.onclick=function(){var o=get();if(!o)return;var id=oid();em.disabled=true;em.textContent='Sending…';
-  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ACCESS_KEY,subject:'GM order '+id+' - '+o.sn,from_name:o.sn,message:txt(o,id)})}).then(function(r){return r.json()}).then(function(j){if(j.success){fin(id)}else throw 0}).catch(function(){em.disabled=false;em.textContent='Send order by email';alert('Could not send. Use WhatsApp instead.')})};
- function fin(id){cart={};save();pn.innerHTML='<h2>Order sent ✅</h2><p>Order '+id+' has been sent to Electric Hub. We will confirm on WhatsApp.</p><button class="btn" id="done">Done</button>';document.getElementById('done').onclick=function(){sh.classList.remove('on');draw()}}
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ACCESS_KEY,subject:'GM order '+id+' - '+o.sn,from_name:o.sn,message:txt(o,id)})}).then(function(r){return r.json()}).then(function(j){if(j.success){addOrder(id,o,s);fin(id)}else throw 0}).catch(function(){em.disabled=false;em.textContent='Send order by email';alert('Could not send. Use WhatsApp instead.')})};
+ function fin(id){cart={};save();pn.innerHTML='<h2>Order sent ✅</h2><p>Order '+id+' has been sent to Electric Hub. We will confirm on WhatsApp.</p><button class="btn ghost" id="vb">View order book</button><button class="btn" id="done">Done</button>';document.getElementById('vb').onclick=book;document.getElementById('done').onclick=function(){sh.classList.remove('on');draw()}}
  document.getElementById('cl2').onclick=function(){sh.classList.remove('on')};
  document.getElementById('clr').onclick=function(){if(confirm('Clear the whole order?')){cart={};save();sh.classList.remove('on');draw()}}}
 </script></body></html>
