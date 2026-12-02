@@ -41,6 +41,7 @@ header{background:var(--red);color:#fff;padding:14px 16px}header h1{margin:0;fon
 .hb{float:right;background:#fff;color:var(--red);border:0;border-radius:9px;padding:7px 11px;font-weight:700;font-size:13px}
 .sg{margin:12px 0;padding:10px;border:1px dashed var(--line);border-radius:12px}.sg h3{margin:0 0 4px;font-size:14px}
 .sg .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:13px}.sg button{flex:none;border:1px solid var(--red);background:transparent;color:var(--red);border-radius:8px;padding:5px 10px;font-weight:600}
+.chips button.hot{border:2px solid var(--red);font-weight:700;color:var(--red)}.chips button.hot.on{background:var(--red);color:#fff}.rm{border:0;background:transparent;color:var(--red);font-size:18px;font-weight:700;padding:0 4px}.qq{display:inline-flex;align-items:center;gap:6px;margin-top:3px}.qq button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 </style></head><body>
 <header><button class="hb" id="ob">Order book</button><h1>Electric Hub · GM Modular</h1><p>Retailer order · Main Road, Motihari</p></header>
 <div class="bar"><input id="q" type="search" placeholder="Search item or code (e.g. 1 way, AE 1 001, C16 MCB)" autocomplete="off">
@@ -51,21 +52,21 @@ header{background:var(--red);color:#fff;padding:14px 16px}header h1{margin:0;fon
 <script>
 var WA='918310462391', ACCESS_KEY='5fcadb36-f990-4e61-94e3-00e8642ea504', ENDPOINT='https://api.web3forms.com/submit';
 var PRICE_NOTE='Rates are GM DBP (GST inclusive) from the Apr 2026 list. GM revised MRPs in Oct 2026, so items marked ◆ may bill slightly higher. Final rate is as billed by Electric Hub. Items with no rate show "Rate on billing".';
-var IMG='https://gmmodular.com/public/live/products/product_thumb/',BEST={},P=[],cart={},st={rg:'All',ct:'All',cl:'All',q:'',lim:80};
+var IMG='https://gmmodular.com/public/live/products/product_thumb/',BEST={},P=[],cart={},st={rg:'Cuba',ct:'All',cl:'All',q:'',lim:80};
 try{cart=JSON.parse(localStorage.getItem('ehgm_cart')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('ehgm_cart',JSON.stringify(cart))}catch(e){}}
 function inr(n){return '₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 fetch('products.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){P=d;init()});
 function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
-function chips(id,vals,key){var el=document.getElementById(id);el.innerHTML=vals.map(function(v){return '<button class="'+(st[key]===v?'on':'')+'" data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join('');
+function chips(id,vals,key){var el=document.getElementById(id);el.innerHTML=vals.map(function(v){return '<button class="'+(st[key]===v?'on':'')+(key==='rg'&&v==='Cuba'?' hot':'')+'" data-v="'+esc(v)+'">'+(key==='rg'&&v==='Cuba'?'★ Cuba · Best selling':esc(v))+'</button>'}).join('');
  el.onclick=function(e){var b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;if(key==='rg'){st.ct='All';st.cl='All'}st.lim=80;draw()}}
 function filt(){var q=st.q.toLowerCase().replace(/\s+/g,' ').trim(),toks=q.split(' ').filter(Boolean);
- return P.filter(function(p){if(st.rg!=='All'&&p[1]!==st.rg)return false;if(st.ct!=='All'&&p[2]!==st.ct)return false;if(st.cl!=='All'&&p[5]!==st.cl)return false;
+ return P.slice().sort(function(a,b){return (a[1]==='Cuba'?0:1)-(b[1]==='Cuba'?0:1)}).filter(function(p){if(st.rg!=='All'&&p[1]!==st.rg)return false;if(st.ct!=='All'&&p[2]!==st.ct)return false;if(st.cl!=='All'&&p[5]!==st.cl)return false;
   if(!toks.length)return true;var h=(p[0]+' '+p[0].replace(/^10(A[A-Z])(\d)(\d{3}).*/,'$1 $2 $3')+' '+p[3]+' '+p[4]+' '+p[2]+' '+p[5]).toLowerCase();return toks.every(function(t){return h.indexOf(t)>-1})})}
-function init(){draw()}
+function init(){P.forEach(function(p){if(p[12])BEST[p[0]]=1});draw()}
 function draw(){var base=P.filter(function(p){return st.rg==='All'||p[1]===st.rg});
- chips('rg',['All'].concat(uniq(P.map(function(p){return p[1]}))),'rg');
+ chips('rg',['Cuba','All'].concat(uniq(P.map(function(p){return p[1]})).filter(function(r){return r!=='Cuba'})),'rg');
  chips('ct',['All'].concat(uniq(base.map(function(p){return p[2]}))),'ct');
  var cols=uniq(base.filter(function(p){return st.ct==='All'||p[2]===st.ct}).map(function(p){return p[5]}).filter(Boolean));
  document.getElementById('cl').innerHTML='';if(cols.length>1)chips('cl',['All'].concat(cols),'cl');
@@ -110,11 +111,11 @@ function book(){var sh=document.getElementById('sheet'),pn=document.getElementBy
 document.getElementById('ob').onclick=book;
 function oid(){var d=new Date();return 'EH'+String(d.getFullYear()).slice(2)+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 function review(){var s=sum(),sh=document.getElementById('sheet'),pn=document.getElementById('pane'),sv=JSON.parse(localStorage.getItem('ehgm_shop')||'{}');
- var h='<h2>Your order</h2>'+s.L.map(function(l){return '<div class="ln"><span>'+esc(l.p[3])+(l.p[5]?' ('+esc(l.p[5])+')':'')+'<br><small style="color:var(--mut)">'+esc(l.p[0])+' × '+l.q+'</small></span><span>'+(l.p[7]!=null?inr(l.q*l.p[7]):'—')+'</span></div>'}).join('')
+ var h='<h2>Your order</h2>'+s.L.map(function(l){return '<div class="ln"><span>'+esc(l.p[3])+(l.p[5]?' ('+esc(l.p[5])+')':'')+'<br><small style="color:var(--mut)">'+esc(l.p[0])+'</small><br><span class="qq"><button data-ql="-1" data-id="'+esc(l.p[0])+'">−</button><b>'+l.q+'</b><button data-ql="1" data-id="'+esc(l.p[0])+'">+</button></span></span><span style="text-align:right">'+(l.p[7]!=null?inr(l.q*l.p[7]):'—')+'<br><button class="rm" data-rm="'+esc(l.p[0])+'" title="Remove">✕ Remove</button></span></div>'}).join('')
  +'<div class="tot"><span>Total (items with rate)</span><span>'+inr(s.t)+'</span></div>'+(s.u?'<small style="color:var(--mut)">'+s.u+' item(s) have no listed rate; billed at Electric Hub rate.</small>':'')
  +sgHtml(s.L)+'<label>Shop name</label><input id="sn" value="'+esc(sv.sn||'')+'"><label>Your name</label><input id="pn" value="'+esc(sv.pn||'')+'"><label>Phone</label><input id="ph" inputmode="tel" value="'+esc(sv.ph||'')+'"><label>Town / area</label><input id="tw" value="'+esc(sv.tw||'')+'"><label>Note (optional)</label><textarea id="nt" rows="2"></textarea>'
  +'<button class="btn alt" id="sendwa">Send order on WhatsApp</button>'+(ACCESS_KEY?'<button class="btn" id="sendem">Send order by email</button>':'')+'<button class="btn ghost" id="cl2">Back</button><button class="btn ghost" id="clr">Clear order</button>';
- pn.innerHTML=h;sh.classList.add('on');pn.onclick=function(e){var b=e.target.closest('[data-sg]');if(!b)return;var id=b.dataset.sg;if(b.dataset.t==='range'){var l=s.L.filter(function(l){return l.p[3]===byId(id)[3]&&l.p[5]===byId(id)[5]&&l.p[1]!==byId(id)[1]})[0];if(l)delete cart[l.p[0]]}cart[id]=parseInt(b.dataset.q)||1;save();draw();review()};
+ pn.innerHTML=h;sh.classList.add('on');pn.onclick=function(e){var r=e.target.closest('[data-rm],[data-ql]');if(r){var id0=r.dataset.id||r.dataset.rm;if(r.dataset.rm)delete cart[id0];else{var nq=(cart[id0]||0)+parseInt(r.dataset.ql);if(nq>0)cart[id0]=nq;else delete cart[id0]}save();draw();if(Object.keys(cart).length)review();else sh.classList.remove('on');return}var b=e.target.closest('[data-sg]');if(!b)return;var id=b.dataset.sg;if(b.dataset.t==='range'){var l=s.L.filter(function(l){return l.p[3]===byId(id)[3]&&l.p[5]===byId(id)[5]&&l.p[1]!==byId(id)[1]})[0];if(l)delete cart[l.p[0]]}cart[id]=parseInt(b.dataset.q)||1;save();draw();review()};
  function get(){var o={sn:v('sn'),pn:v('pn'),ph:v('ph'),tw:v('tw'),nt:v('nt')};if(!o.sn||!o.ph){alert('Please enter shop name and phone.');return null}localStorage.setItem('ehgm_shop',JSON.stringify(o));return o}
  function v(i){return document.getElementById(i).value.trim()}
  function txt(o,id){var t='*GM Modular order '+id+'* (Electric Hub)\n'+o.sn+(o.pn?' - '+o.pn:'')+'\n'+o.ph+(o.tw?', '+o.tw:'')+'\n\n';s.L.forEach(function(l,i){t+=(i+1)+'. '+l.p[3]+(l.p[5]?' ('+l.p[5]+')':'')+' ['+l.p[0]+'] x '+l.q+(l.p[7]!=null?' @ '+l.p[7]:'')+'\n'});t+='\nTotal pcs '+s.n+(s.t?', listed value '+inr(s.t):'');if(o.nt)t+='\nNote: '+o.nt;return t}
