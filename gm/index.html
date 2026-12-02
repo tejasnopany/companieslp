@@ -122,7 +122,7 @@ function ph_(el){var c=el.getAttribute('data-c')||'';return '<div class=\'im ph\
 function qhtml(id,q){var i=esc(id);return q?'<button data-a="m" data-id="'+i+'">−</button><input inputmode="numeric" value="'+q+'" data-a="i" data-id="'+i+'"><button data-a="p" data-id="'+i+'">+</button>':'<button class="add" data-a="p" data-id="'+i+'">+ Add</button>'}
 function row(p){var id=p[0],q=cart[id]||0,pk=p[8]?'Pack '+esc(p[8]):'';
  var pr=(p[7]!=null?'<span class="rt">'+inr(p[7])+'</span><span class="lb"> your rate · incl. GST</span>':'<span class="rb">Rate on billing</span>');
- var pr2='<div class="pr2">'+(p[6]?'<span class="pill">MRP <b>'+inr(p[6])+'</b></span>':'')+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+'</div>';
+ var pr2='<div class="pr2">'+(p[6]?'<span class="pill">MRP <b>'+inr(p[6])+'</b></span>':'')+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+(p[9]===2?'<span class="pill">Approx. price, confirm on billing</span>':'')+'</div>';
  return '<div class="row'+(q?' in':'')+'">'+imgh(p)+'<div class="info"><div class="nm">'+esc(p[3])+'</div><div class="tg">'+(BEST[id]?'<span class="bs">★ Bestseller</span>':'')+(p[5]?'<span class="tag">'+esc(p[5])+'</span>':'')+'<span class="tag">'+esc(p[1])+'</span></div><div class="sub">'+(p[4]?esc(p[4])+' · ':'')+esc(id)+(pk?' · '+pk:'')+'</div><div class="pr">'+pr+'</div>'+pr2+'</div>'
  +'<div class="q">'+qhtml(id,q)+'</div></div>'}
 document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var id=b.dataset.id,q=cart[id]||0;q=b.dataset.a==='p'?q+1:Math.max(0,q-1);setq(id,q,b.closest('.row'))});
