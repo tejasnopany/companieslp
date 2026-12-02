@@ -66,7 +66,7 @@ header p{font-size:12.5px;opacity:.85;margin-top:8px;letter-spacing:.3px}
 .row{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;align-items:start;margin:0;padding:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04);transition:.15s}
 .row.in{border-color:var(--red);box-shadow:0 0 0 2px rgba(211,18,47,.15)}
 .im{width:76px;height:76px;border-radius:14px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:4px}
-.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#f7f7f9,#e9eaef);color:#9a9aa6;gap:2px;padding:0}.ph span{font-size:26px;line-height:1}.ph small{font-size:9.5px;text-transform:uppercase;letter-spacing:.6px}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#f7f7f9,#e9eaef);color:#9a9aa6;gap:2px;padding:0}.art{padding:6px !important}.ph span{font-size:26px;line-height:1}.ph small{font-size:9.5px;text-transform:uppercase;letter-spacing:.6px}
 @media(prefers-color-scheme:dark){.ph{background:linear-gradient(145deg,#26262d,#1d1d23)}.im{background:#fff}}
 .nm{font-size:15.5px;font-weight:700;line-height:1.25}.tg{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}.tag{margin:0;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--mut);font-weight:600}
 .bs{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:linear-gradient(90deg,#ffd45a,#ffb02e);color:#4a3000;margin:0}
@@ -116,9 +116,79 @@ function draw(){var base=P.filter(function(p){return st.rg==='All'||p[1]===st.rg
  if(f.length>st.lim)h+='<button class="more" id="more">Show more ('+(f.length-st.lim)+' left)</button>';
  document.getElementById('list').innerHTML=h;var m=document.getElementById('more');if(m)m.onclick=function(){st.lim+=120;draw()};bar()}
 var ICON={'Switches':'⏻','Cover Plates':'▭','Surface & Gang Boxes':'▣','MCBs':'⚡','Sockets & Jacks':'◉','Regulators & Dimmers':'◐','Other Accessories':'✦','Switch-Socket Units':'⏻'};
-function ph(p){return '<div class="im ph"><span>'+(ICON[p[2]]||'◆')+'</span><small>'+esc((p[2]||'').split(' ')[0])+'</small></div>'}
-function imgh(p){return p[11]?'<img class="im" loading="lazy" src="'+IMG+p[11]+'" alt="" onerror="this.outerHTML=ph_(this)" data-c="'+esc(p[2]||'')+'">':ph(p)}
-function ph_(el){var c=el.getAttribute('data-c')||'';return '<div class=\'im ph\'><span>'+(ICON[c]||'◆')+'</span><small>'+c.split(' ')[0]+'</small></div>'}
+/* generated product illustrations */
+function cHex(c){c=(c||'').toLowerCase();
+ if(/wood|wenge|walnut|teak|oak|tulip|chocolate/.test(c))return['#8a5a3a','#6b4129'];
+ if(/rose|copper|bronze|hawana|hue/.test(c)&&!/silver hue/.test(c))return['#c98b6b','#a76a4c'];
+ if(/gold|champ|brass/.test(c))return['#d8b86a','#b8963f'];
+ if(/crimson|red|burgundy|maroon/.test(c))return['#c4283c','#97182a'];
+ if(/blue|teal|turq|aqua/.test(c))return['#4f86c6','#356aa8'];
+ if(/green|sage|olive/.test(c))return['#6aa37a','#4a8160'];
+ if(/black|carbon|currant|slate|onyx|graphite|magnesia|charcoal|noir|bold/.test(c))return['#3b3d44','#25262b'];
+ if(/silver|titanium|steel|chrome|sterling|metalik grey/.test(c))return['#c4c7cf','#9da1ab'];
+ if(/grey|gray|ash|ice|sand|sive/.test(c))return['#a9adb7','#868a95'];
+ if(/ivory|cream|beige|pearl/.test(c))return['#efe6d2','#d9ccae'];
+ return['#f4f4f6','#d9dbe2']}
+function artKind(p){var c=p[2]||'',n=(p[3]||'').toLowerCase();
+ if(c==='Cover Plates')return'plate';if(c==='Surface & Gang Boxes')return'box';
+ if(c==='Fans'||/fan\b|farrata|exhaust|exaust/.test(n)&&!/regulator/.test(n))return'fan';
+ if(c==='Pipes & Fittings')return/bend|elbow|tee|box/.test(n)?'bend':'pipe';
+ if(c==='Wires'||/wire|cable/.test(n))return'wire';if(c==='Casing')return'casing';if(c==='DBs')return'db';
+ if(/mcb|rccb|isolator|fuse unit|kat|enclosure|rotary/.test(n)||c==='MCBs'||c==='MCBs, Enclosures & Fuses')return/kit|kat|enclosure/.test(n)?'kitkat':'mcb';
+ if(/regulator|dimmer/.test(n)||c==='Regulators & Dimmers')return'reg';
+ if(/socket|jack|tv|usb|charger|plug|adaptor/.test(n)||c==='Sockets & Jacks')return/usb|charger/.test(n)?'usb':(/plug|adaptor/.test(n)?'plug':'socket');
+ if(/bell|chime|musical/.test(n))return'bell';if(/blank|dummy/.test(n))return'blank';
+ if(/strip|spike/.test(n))return'strip';if(/holder|rose|batten/.test(n))return'holder';
+ if(/mosquito|night|lamp/.test(n))return'night';
+ if(p[1]==='LED'||/led|light|lamp|downlight|panel|flood|cob|strip|driver|power supply|street/.test(n+' '+c.toLowerCase())){
+  if(/tube|batten|linear|profile|glaze|tubelight/.test(n+c.toLowerCase()))return'tube';
+  if(/flood|street|facade|wave|figo|trio/.test(n+c.toLowerCase()))return'flood';
+  if(/strip|rope/.test(n+c.toLowerCase()))return'ledstrip';
+  if(/power supply|driver/.test(n+c.toLowerCase()))return'psu';
+  if(/panel|2x2|yolo|kiko|plano|g-lo/.test(n+c.toLowerCase()))return'panel';
+  if(/bulb|lamp/.test(n)&&!/down/.test(n))return'bulb';return'down'}
+ return'switch'}
+function artSvg(p){var k=artKind(p),h=cHex(p[5]),f=h[0],s=h[1],n=p[3]||'',m=0,mm=n.match(/(\d+)\s*m\b/i);if(mm)m=+mm[1];
+ var dark=/3b3d|25262|8a5a|6b41|c428|9718/.test(f+s),ink=dark?'#e9e9ee':'#555963',o='';
+ var g='<defs><linearGradient id="g'+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+f+'"/><stop offset="1" stop-color="'+s+'"/></linearGradient></defs>';
+ var R=function(x,y,w,h_,r,fill,st){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h_+'" rx="'+r+'" fill="'+fill+'"'+(st?' stroke="'+st+'" stroke-width="1.2"':'')+'/>'};
+ var body=R(0,0,100,100,0,'none');
+ if(k==='plate'){var mods=m||1,w=Math.min(94,34+Math.min(mods,18)*5),hh=mods>=12?70:mods>=8?62:mods>=6?56:mods>=3?52:50;
+  var x=(100-w)/2,y=(100-hh)/2;body=R(x,y,w,hh,4,'url(#g)','rgba(0,0,0,.18)');
+  var cols=Math.min(mods,mods>8?8:mods),cw=(w-8)/cols;for(var i=0;i<Math.min(cols,6);i++)body+=R(x+4+i*cw+cw*.15,y+hh/2-10,cw*.7,20,3,dark?'rgba(255,255,255,.14)':'rgba(0,0,0,.10)');
+  if(mods>=6)body+=R(x+4,y+4,w-8,3,1.5,dark?'rgba(255,255,255,.18)':'rgba(0,0,0,.08)')}
+ else if(k==='switch'){body=R(26,18,48,64,6,'url(#g)','rgba(0,0,0,.18)')+R(35,28,30,44,4,dark?'rgba(255,255,255,.16)':'rgba(0,0,0,.09)')+R(37,31,26,20,3,dark?'rgba(255,255,255,.25)':'rgba(255,255,255,.9)')}
+ else if(k==='blank'){body=R(26,18,48,64,6,'url(#g)','rgba(0,0,0,.18)')+'<circle cx="50" cy="50" r="3" fill="'+ink+'" opacity=".4"/>'}
+ else if(k==='socket'){body=R(26,18,48,64,6,'url(#g)','rgba(0,0,0,.18)')+'<circle cx="50" cy="50" r="20" fill="'+(dark?'rgba(255,255,255,.12)':'rgba(0,0,0,.08)')+'"/>'+R(46,34,8,10,2,ink)+R(35,52,8,10,2,ink)+R(57,52,8,10,2,ink)}
+ else if(k==='reg'){body=R(26,18,48,64,6,'url(#g)','rgba(0,0,0,.18)')+'<circle cx="50" cy="50" r="17" fill="'+(dark?'#555a66':'#fff')+'" stroke="'+ink+'" stroke-width="1.5"/><path d="M50 50 L50 36" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/>'}
+ else if(k==='usb'){body=R(26,18,48,64,6,'url(#g)','rgba(0,0,0,.18)')+R(38,34,24,8,2,ink)+R(38,48,24,8,2,ink)+'<text x="50" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="'+ink+'">USB</text>'}
+ else if(k==='plug'){body=R(30,40,40,40,8,'url(#g)','rgba(0,0,0,.2)')+R(38,16,6,26,2,'#b0b3bb')+R(56,16,6,26,2,'#b0b3bb')+R(47,26,6,16,2,'#b0b3bb')}
+ else if(k==='bell'){body='<path d="M30 70 Q30 30 50 28 Q70 30 70 70 Z" fill="url(#g)" stroke="rgba(0,0,0,.2)"/>'+R(26,68,48,8,3,s)+'<circle cx="50" cy="22" r="5" fill="'+s+'"/>'}
+ else if(k==='mcb'){body=R(34,12,32,76,5,'#e8e9ee','rgba(0,0,0,.25)')+R(42,24,16,26,3,'#2b2d33')+R(44,26,12,10,2,'#d3122f')+R(40,60,20,14,2,'#fff','rgba(0,0,0,.2)')+'<path d="M40 66H60" stroke="#999"/>'}
+ else if(k==='kitkat'){body=R(24,22,52,56,6,'#d8dbe2','rgba(0,0,0,.25)')+R(34,32,32,36,4,'#a7acb7')+'<circle cx="50" cy="50" r="6" fill="#d3122f"/>'}
+ else if(k==='db'){body=R(16,14,68,72,4,'#dfe2e8','rgba(0,0,0,.28)')+R(22,22,56,56,2,'#b9bdc7');for(var i=0;i<6;i++)body+=R(26+i*8.4,34,6,28,1.5,i%2?'#2b2d33':'#4a4d55')}
+ else if(k==='box'||k==='ledbox'){var bw=Math.min(84,24+(m||2)*4);body=R((100-bw)/2,30,bw,44,3,'#c9ccd4','rgba(0,0,0,.28)')+R((100-bw)/2+5,36,bw-10,32,2,'#9ea3af')}
+ else if(k==='fan'){body='<circle cx="50" cy="50" r="38" fill="#eceef2" stroke="rgba(0,0,0,.25)" stroke-width="2"/>';for(var i=0;i<4;i++)body+='<ellipse cx="50" cy="28" rx="9" ry="20" fill="#6b7280" transform="rotate('+(i*90+20)+' 50 50)"/>';body+='<circle cx="50" cy="50" r="7" fill="#444"/>'}
+ else if(k==='pipe'){body=R(10,36,80,12,6,'#9aa3af','rgba(0,0,0,.2)')+R(10,56,80,12,6,'#c3c9d2','rgba(0,0,0,.2)')+'<ellipse cx="14" cy="42" rx="4" ry="6" fill="#6f7886"/><ellipse cx="14" cy="62" rx="4" ry="6" fill="#8d95a2"/>'}
+ else if(k==='bend'){body='<path d="M20 20 H52 Q70 20 70 38 V80" fill="none" stroke="#9aa3af" stroke-width="14" stroke-linecap="round"/>'}
+ else if(k==='wire'){body='<ellipse cx="50" cy="52" rx="34" ry="30" fill="none" stroke="#d3122f" stroke-width="9"/><ellipse cx="50" cy="52" rx="20" ry="16" fill="none" stroke="#e6a817" stroke-width="7"/>'}
+ else if(k==='casing'){body=R(12,42,76,18,3,'#e8eaee','rgba(0,0,0,.28)')+R(16,46,68,10,2,'#cfd3da')}
+ else if(k==='strip'){body=R(10,38,80,24,5,'url(#g)','rgba(0,0,0,.2)');for(var i=0;i<4;i++)body+='<circle cx="'+(22+i*19)+'" cy="50" r="6" fill="'+ink+'" opacity=".5"/>'}
+ else if(k==='holder'){body='<circle cx="50" cy="50" r="30" fill="url(#g)" stroke="rgba(0,0,0,.2)"/><circle cx="50" cy="50" r="10" fill="'+ink+'" opacity=".5"/>'}
+ else if(k==='night'){body='<circle cx="50" cy="50" r="26" fill="#ffe9a8" stroke="#e0b84a"/><circle cx="50" cy="50" r="12" fill="#fff6d6"/>'}
+ else if(k==='tube'){body=R(8,42,84,16,8,'#f6f7fb','rgba(0,0,0,.25)')+R(8,48,84,4,2,'#fff7c6')}
+ else if(k==='down'){body='<circle cx="50" cy="50" r="34" fill="#dfe2e8" stroke="rgba(0,0,0,.25)" stroke-width="2"/><circle cx="50" cy="50" r="22" fill="#fff7c6" stroke="#e8d47a"/>'}
+ else if(k==='panel'){body=R(16,16,68,68,4,'#e8eaee','rgba(0,0,0,.25)')+R(23,23,54,54,2,'#fff7c6')}
+ else if(k==='flood'){body=R(22,24,56,40,5,'#4b4f58','rgba(0,0,0,.3)')+R(28,30,44,28,3,'#fff3b0')+R(40,64,20,10,2,'#2b2d33')}
+ else if(k==='ledstrip'){body=R(8,42,84,14,4,'#f1f2f6','rgba(0,0,0,.25)');for(var i=0;i<8;i++)body+='<circle cx="'+(15+i*10)+'" cy="49" r="3" fill="#ffd23f"/>'}
+ else if(k==='psu'){body=R(16,34,68,32,4,'#aeb3bd','rgba(0,0,0,.3)')+'<text x="50" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#2b2d33">12V</text>'}
+ else if(k==='bulb'){body='<circle cx="50" cy="40" r="24" fill="#fff3b0" stroke="#e0b84a"/>'+R(40,62,20,18,3,'#aeb3bd')}
+ else{body=R(26,18,48,64,6,'url(#g)','rgba(0,0,0,.18)')}
+ var gid='g'+(window._gc=(window._gc||0)+1);return('<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">'+g+body+'</svg>').split('url(#g)').join('url(#'+gid+')').split('id="g"').join('id="'+gid+'"')}
+function ph(p){return'<div class="im ph art">'+artSvg(p).replace(/id="g"/g,'id="g"')+'</div>'}
+function ph_(el){var id=el.getAttribute('data-id'),p=P.filter(function(x){return x[0]===id})[0];return p?ph(p):'<div class="im ph"></div>'}
+
+function imgh(p){return p[11]?'<img class="im" loading="lazy" src="'+IMG+p[11]+'" alt="" onerror="this.outerHTML=ph_(this)" data-c="'+esc(p[2]||'')+'" data-id="'+esc(p[0])+'">':ph(p)}
 function qhtml(id,q){var i=esc(id);return q?'<button data-a="m" data-id="'+i+'">−</button><input inputmode="numeric" value="'+q+'" data-a="i" data-id="'+i+'"><button data-a="p" data-id="'+i+'">+</button>':'<button class="add" data-a="p" data-id="'+i+'">+ Add</button>'}
 function row(p){var id=p[0],q=cart[id]||0,pk=p[8]?'Pack '+esc(p[8]):'';
  var pr=(p[7]!=null?'<span class="rt">'+inr(p[7])+'</span><span class="lb"> your rate · incl. GST</span>':'<span class="rb">Rate on billing</span>');
