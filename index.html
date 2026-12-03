@@ -111,6 +111,14 @@
       .x-cover img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top center !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
       @media (max-width: 900px) { .main .section > .cards { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 20px 14px !important; } }
 
+      /* Brand strip (Electric Hub brands) */
+      .brand-logos { margin: 0 auto; }
+      .brand-logos li a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: inherit; }
+      .brand-logos li a .x-logo__tile { transition: transform .15s ease; }
+      .brand-logos li a:hover .x-logo__tile { transform: translateY(-2px); }
+      .h-logo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .h-logo img { height: 36px; width: auto; max-width: 130px; object-fit: contain; }
+      @media (max-width: 760px) { .h-logo img { height: 28px; max-width: 104px; } }
       /* New arrivals */
       .na-rt { margin:6px 0 0; font-size:14px; font-weight:600; }
       .na-card .na-rate { width:100%; }
@@ -166,6 +174,20 @@
             <li><span class="x-logo__tile"><img src="logo_ehub.png" alt="Electric Hub logo" /></span><span class="x-logo__cap">Electric Hub</span></li>
             <li><span class="x-logo__tile"><img src="logo_sangam.png" alt="Sangam logo" /></span><span class="x-logo__cap">Sangam</span></li>
             <li><span class="x-logo__tile"><img src="logo_newsangam.png" alt="New Sangam logo" /></span><span class="x-logo__cap">New Sangam</span></li>
+          </ul>
+        </section>
+
+        <section class="section" aria-label="Brands we stock">
+          <div class="head">
+            <p class="head__eyebrow">Brands we stock</p>
+            <h2>Our brands</h2>
+            <p class="head__sub">GM Modular, Polycab, Anchor by Panasonic and Usha. Tap a logo to jump to its price lists.</p>
+          </div>
+          <ul class="x-logos brand-logos" aria-label="Brands">
+            <li><a href="#gm" aria-label="GM Modular price lists"><span class="x-logo__tile"><img src="brand_gm.png" alt="GM Modular logo" /></span><span class="x-logo__cap">GM Modular</span></a></li>
+            <li><a href="#polycab" aria-label="Polycab price lists"><span class="x-logo__tile"><img src="brand_polycab.png" alt="Polycab logo" /></span><span class="x-logo__cap">Polycab</span></a></li>
+            <li><a href="#anchor" aria-label="Anchor by Panasonic price lists"><span class="x-logo__tile"><img src="brand_anchor.png" alt="Anchor by Panasonic logo" /></span><span class="x-logo__cap">Anchor</span></a></li>
+            <li><span class="x-logo__tile"><img src="brand_usha.png" alt="Usha logo" /></span><span class="x-logo__cap">Usha</span></li>
           </ul>
         </section>
 
@@ -524,7 +546,7 @@
         <section class="section" id="gm" data-nav="GM Modular">
           <div class="head">
             <p class="head__eyebrow">Brand</p>
-            <h2>GM Modular</h2>
+            <h2 class="h-logo"><img src="brand_gm.png" alt="" />GM Modular</h2>
             <p class="head__sub">13 price lists and catalogues.</p>
             <p style="margin:14px 0 0"><a href="gm/" style="display:inline-block;background:#e0252c;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:12px;box-shadow:0 4px 14px rgba(224,37,44,.35)">GM Modular Retailer Order → browse items &amp; send your order</a></p>
           </div>
@@ -685,7 +707,7 @@
         <section class="section" id="polycab" data-nav="Polycab">
           <div class="head">
             <p class="head__eyebrow">Brand</p>
-            <h2>Polycab</h2>
+            <h2 class="h-logo"><img src="brand_polycab.png" alt="" />Polycab</h2>
             <p class="head__sub">Polycab price lists.</p>
           </div>
           <div class="cards">
@@ -734,7 +756,7 @@
         <section class="section" id="anchor" data-nav="Anchor">
           <div class="head">
             <p class="head__eyebrow">Brand</p>
-            <h2>Anchor by Panasonic</h2>
+            <h2 class="h-logo"><img src="brand_anchor.png" alt="" />Anchor by Panasonic</h2>
             <p class="head__sub">Anchor price lists.</p>
           </div>
           <div class="cards">
