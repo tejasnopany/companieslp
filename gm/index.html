@@ -220,10 +220,10 @@ function cardHtml(f,fi){
   }
   var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span><span class="lb">your rate · incl. GST</span>':'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
   var pills='<div class="pills">'+(p[6]?'<span class="pill">MRP <s>'+inr(p[6])+'</s></span>':'')+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+(p[9]===1?'<span class="pill warn">◆ price may vary</span>':'')+(p[9]===2?'<span class="pill warn">Approx. · confirm on billing</span>':'')+'</div>';
-  var cols=f.vars.length>1?'<div class="crow" role="group" aria-label="Choose colour">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+fi+'" class="'+(v===p?'on':'')+'">'+esc(v[5]||'Default')+'</button>'}).join('')+'</div>':'';
+  var cols=f.vars.length>1?'<div class="crow" role="group" aria-label="Choose colour">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'">'+esc(v[5]||'Default')+'</button>'}).join('')+'</div>':'';
   var codes='';
   if(f.vars.length>1){
-    codes='<button type="button" class="morecodes" data-tog="'+fi+'">'+(openFam[f.k]?'Hide':'Show all '+f.vars.length+' codes')+'</button>'+
+    codes='<button type="button" class="morecodes" data-tog="'+esc(f.k)+'">'+(openFam[f.k]?'Hide':'Show all '+f.vars.length+' codes')+'</button>'+
     '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;return '<div class="cv"><span><b>'+esc(v[5]||'Default')+'</b> · '+esc(v[0])+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):'')+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
   }
   return '<article class="card'+(q?' in':'')+'"><div style="position:relative">'+img+'</div>'+
@@ -287,9 +287,9 @@ function refreshQty(id){
 function setq(id,q){if(q)cart[id]=q;else delete cart[id];save();refreshQty(id)}
 document.getElementById('list').addEventListener('click',function(e){
   var cb=e.target.closest('button[data-col]');
-  if(cb){var fi=+cb.dataset.fam,f=filteredFams()[fi];if(f){sel[f.k]=+cb.dataset.col;draw()}return}
+  if(cb){var f=FAMS.find(function(x){return x.k===cb.dataset.fam});if(f){sel[f.k]=+cb.dataset.col;draw()}return}
   var tg=e.target.closest('button[data-tog]');
-  if(tg){var f2=filteredFams()[+tg.dataset.tog];if(f2){openFam[f2.k]=!openFam[f2.k];tg.closest('.card').classList.toggle('open',!!openFam[f2.k]);tg.textContent=openFam[f2.k]?'Hide':'Show all '+f2.vars.length+' codes'}return}
+  if(tg){var f2=FAMS.find(function(x){return x.k===tg.dataset.tog});if(f2){openFam[f2.k]=!openFam[f2.k];tg.closest('.card').classList.toggle('open',!!openFam[f2.k]);tg.textContent=openFam[f2.k]?'Hide':'Show all '+f2.vars.length+' codes'}return}
   var b=e.target.closest('button[data-a]'); if(!b)return;
   var id=b.dataset.id,q=cart[id]||0; q=b.dataset.a==='p'?q+1:Math.max(0,q-1); setq(id,q);
 });
