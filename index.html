@@ -110,6 +110,26 @@
       .x-cover { margin: 0 0 14px !important; padding: 0 !important; height: auto !important; aspect-ratio: 1 / 1.414 !important; width: 100% !important; border-radius: 8px !important; overflow: hidden !important; background: #eee !important; border: 0 !important; box-shadow: none !important; display:block !important; }
       .x-cover img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top center !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
       @media (max-width: 900px) { .main .section > .cards { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 20px 14px !important; } }
+
+      /* New arrivals */
+      .na-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; max-width:1000px; }
+      .na-card { background:var(--fill-tertiary); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+      .na-card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#000; }
+      .na-body { padding:16px 18px 18px; display:grid; gap:8px; }
+      .na-tag { display:inline-block; width:fit-content; padding:3px 9px; border-radius:999px; background:var(--fill-system-orange); color:#fff; font:var(--type-tag); letter-spacing:.02em; }
+      .na-card h3, .na-range h3 { margin:0; font:var(--type-heading); }
+      .na-card p, .na-range p { margin:0; font:var(--type-small); color:var(--text-secondary); }
+      .na-card ul { margin:0; padding-left:18px; font:var(--type-small); display:grid; gap:3px; }
+      .na-note { font:var(--type-caption); color:var(--text-secondary); }
+      .na-sub { margin:34px 0 14px; font:var(--type-heading); }
+      .na-ranges { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; max-width:1000px; }
+      .na-range { background:var(--fill-tertiary); border-radius:12px; padding:16px 18px 14px; display:grid; gap:8px; align-content:start; }
+      .na-rate { width:100%; border-collapse:collapse; font:var(--type-small); margin-top:4px; }
+      .na-rate th { text-align:left; font:var(--type-tag); color:var(--text-secondary); padding:6px 0; border-bottom:1px solid var(--stroke-primary); }
+      .na-rate th:last-child, .na-rate td:last-child { text-align:right; }
+      .na-rate td { padding:6px 0; border-bottom:1px solid var(--stroke-secondary); font-variant-numeric:tabular-nums; }
+      @media (max-width:900px) { .na-ranges { grid-template-columns:1fr; } }
+      @media (max-width:640px) { .na-grid { grid-template-columns:1fr; } }
     </style>
   </head>
   <body>
@@ -136,6 +156,65 @@
           <input id="q" type="search" placeholder="Type a name, e.g. wires, MCB, fans" autocomplete="off" />
           <p class="fineprint" id="q-status" aria-live="polite"></p>
         </div>
+
+        <section class="section" id="new" data-nav="New arrivals">
+          <div class="head">
+            <p class="head__eyebrow">Just in</p>
+            <h2>New arrivals</h2>
+            <p class="head__sub">New launches and newly listed products. Full rates are in the price lists below.</p>
+          </div>
+          <div class="na-grid">
+            <article class="na-card">
+              <img src="new/lifesure-hr.jpg" alt="Havells Lifesure HR wire coil and pack" width="1024" height="576" loading="lazy" />
+              <div class="na-body">
+                <span class="na-tag">New launch</span>
+                <h3>Havells Lifesure HR</h3>
+                <p>Pure copper house wire for dependable everyday wiring.</p>
+                <ul>
+                  <li>99.97% pure copper conductor</li>
+                  <li>Heat resistant up to 95 °C</li>
+                  <li>Heat Resistant Flame Retardant (HRFR) insulation</li>
+                  <li>Flexible, with strong conductivity</li>
+                </ul>
+                <p class="na-note">Rates: ask at the counter. They will be added once the list is issued.</p>
+              </div>
+            </article>
+            <article class="na-card">
+              <img src="new/lifebeam-hffr.jpg" alt="Havells Lifebeam HFFR wires in red, yellow and blue with pack" width="1024" height="576" loading="lazy" />
+              <div class="na-body">
+                <span class="na-tag">New launch</span>
+                <h3>Havells Lifebeam HFFR</h3>
+                <p>Modern wires for modern homes, built to resist fire.</p>
+                <ul>
+                  <li>Halogen Free Flame Retardant (HFFR) insulation</li>
+                  <li>Rated up to 125 °C</li>
+                  <li>Zero toxic gases and low smoke in fire</li>
+                  <li>Resists fire, pests and moisture</li>
+                </ul>
+                <p class="na-note">Rates: ask at the counter. They will be added once the list is issued.</p>
+              </div>
+            </article>
+          </div>
+          <h3 class="na-sub">New wire ranges in the 27 Nov 2026 lists</h3>
+          <div class="na-ranges">
+            <div class="na-range">
+              <h3>Havells HFFR e-Beam</h3>
+              <p>Halogen free flame retardant, electron beam insulated, 90 m coil, any colour.</p>
+              <table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.75 sq mm</td><td>₹2,270</td></tr><tr><td>1 sq mm</td><td>₹2,915</td></tr><tr><td>1.5 sq mm</td><td>₹4,275</td></tr><tr><td>2.5 sq mm</td><td>₹6,815</td></tr><tr><td>4 sq mm</td><td>₹10,625</td></tr><tr><td>6 sq mm</td><td>₹15,875</td></tr></tbody></table>
+            </div>
+            <div class="na-range">
+              <h3>Havells HRFR 90 m</h3>
+              <p>Heat resistant flame retardant PVC insulated, 90 m coil, any colour.</p>
+              <table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.5 sq mm</td><td>₹1,580</td></tr><tr><td>0.75 sq mm</td><td>₹2,180</td></tr><tr><td>1 sq mm</td><td>₹2,795</td></tr><tr><td>1.5 sq mm</td><td>₹4,100</td></tr><tr><td>2.5 sq mm</td><td>₹6,530</td></tr><tr><td>4 sq mm</td><td>₹10,210</td></tr><tr><td>6 sq mm</td><td>₹15,255</td></tr></tbody></table>
+            </div>
+            <div class="na-range">
+              <h3>Polycab Primma e-Beam</h3>
+              <p>Crosslinked HR FR lead-free PVC insulated, 90 m coil, any colour.</p>
+              <table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.75 sq mm</td><td>₹2,200</td></tr><tr><td>1 sq mm</td><td>₹2,880</td></tr><tr><td>1.5 sq mm</td><td>₹4,215</td></tr><tr><td>2.5 sq mm</td><td>₹6,655</td></tr><tr><td>4 sq mm</td><td>₹9,995</td></tr><tr><td>6 sq mm</td><td>₹14,945</td></tr></tbody></table>
+            </div>
+          </div>
+          <p class="na-note" style="margin-top:14px">List prices as printed in the Havells and Polycab wire lists w.e.f. 27 Nov 2026. See the Wires lists below for all sizes, colours and terms.</p>
+        </section>
 
         <section class="section" id="ours" data-nav="Our lists">
           <div class="head">
