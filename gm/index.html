@@ -218,7 +218,7 @@ function cardHtml(f,fi){
   }else{
     img='<div class="noph"><span class="init">'+esc((f.range||'G').charAt(0))+'</span><span class="tx">Photo not yet listed by GM</span></div>'+(f.best?'<div class="phwrap"><span class="bs">★ Bestseller</span></div>':'');
   }
-  var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span><span class="lb">your rate · incl. GST</span>':'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
+  var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span><span class="lb">incl. GST</span>':'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
   var pills='<div class="pills">'+(p[6]?'<span class="pill">MRP <s>'+inr(p[6])+'</s></span>':'')+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+(p[9]===1?'<span class="pill warn">◆ price may vary</span>':'')+(p[9]===2?'<span class="pill warn">Approx. · confirm on billing</span>':'')+'</div>';
   var cols=f.vars.length>1?'<div class="crow" role="group" aria-label="Choose colour">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'">'+esc(v[5]||'Default')+'</button>'}).join('')+'</div>':'';
   var codes='';
