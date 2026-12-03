@@ -135,6 +135,19 @@
       .na-rate td { padding:6px 0; border-bottom:1px solid var(--stroke-secondary); font-variant-numeric:tabular-nums; }
       @media (max-width:900px) { .na-ranges { grid-template-columns:1fr; } }
       @media (max-width:640px) { .na-grid { grid-template-columns:1fr; } }
+      .na-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px !important; }
+      .na-card { flex-direction:row !important; align-items:stretch; }
+      .na-card > img, .main .na-card > img { width:132px !important; min-width:132px; height:auto !important; object-fit:contain !important; align-self:center; }
+      .na-card > .na-art { width:132px; min-width:132px; aspect-ratio:auto; font:var(--type-tag); }
+      .na-body { padding:10px 12px !important; gap:6px !important; align-content:start; flex:1; min-width:0; }
+      .na-card h3 { font-size:15px !important; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+      .na-tag { padding:1px 7px !important; font-size:11px !important; }
+      .na-chips { display:flex; flex-wrap:wrap; gap:4px; }
+      .na-chip { padding:2px 8px; border-radius:999px; background:rgba(255,255,255,.7); border:1px solid rgba(0,0,0,.1); line-height:1.3; font:var(--type-caption); font-weight:600; }
+      .na-line { font:var(--type-caption) !important; }
+      .na-det summary { cursor:pointer; font:var(--type-small); font-weight:600; color:var(--text-secondary); padding:2px 0; }
+      .na-det[open] summary { margin-bottom:4px; }
+      @media (max-width:640px) { .na-grid { grid-template-columns:1fr; } .na-card > img, .main .na-card > img, .na-card > .na-art { width:104px !important; min-width:104px; } .na-card > img, .main .na-card > img { object-position:center; } }
     </style>
   </head>
   <body>
@@ -166,78 +179,16 @@
           <div class="head">
             <p class="head__eyebrow">Just in</p>
             <h2>New arrivals</h2>
-            <p class="head__sub">New launches and newly listed products. Full rates are in the price lists below.</p>
+            <p class="head__sub">New launches and newly listed products. Tap a card for list prices.</p>
           </div>
           <div class="na-grid">
-            <article class="na-card">
-              <img src="new/lifesure-hr.jpg?v=2" alt="Havells Lifesure HR 1.0 sq mm 90 m pack, front" width="1024" height="576" loading="lazy" />
-              <div class="na-body">
-                <span class="na-tag">New launch</span>
-                <h3>Havells Lifesure HR</h3>
-                
-                <ul>
-                  <li>99.97% pure copper conductor</li>
-                  <li>Overload temperature up to 95 °C</li>
-                  <li>Heat Resistant Flame Retardant (HRFR) insulation</li>
-                  <li>Extra flexible</li>
-                  <li>Flame-retardant claim based on oxygen index above 29%</li>
-                  <li>Anti-termite and rodent feature valid 12 months from date of manufacture</li>
-                </ul>
-                <h4 class="na-rt">HRFR 90 m, list price</h4><table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.5 sq mm</td><td>₹1,580</td></tr><tr><td>0.75 sq mm</td><td>₹2,180</td></tr><tr><td>1 sq mm</td><td>₹2,795</td></tr><tr><td>1.5 sq mm</td><td>₹4,100</td></tr><tr><td>2.5 sq mm</td><td>₹6,530</td></tr><tr><td>4 sq mm</td><td>₹10,210</td></tr><tr><td>6 sq mm</td><td>₹15,255</td></tr></tbody></table><p class="na-note">List price per 90 m coil, any colour (Havells list w.e.f. 27 Nov 2026).</p>
-              </div>
-            </article>
-            <article class="na-card">
-              <img src="new/lifebeam-hffr.jpg" alt="Havells Lifebeam HFFR wires in red, yellow and blue with pack" width="1024" height="576" loading="lazy" />
-              <div class="na-body">
-                <span class="na-tag">New launch</span>
-                <h3>Havells Lifebeam HFFR</h3>
-                <p>Modern wires for modern homes, built to resist fire.</p>
-                <ul>
-                  <li>Halogen Free Flame Retardant (HFFR) insulation</li>
-                  <li>Overload temperature up to 125 °C</li>
-                  <li>Up to 190% of the current carrying capacity of standard PVC insulated wires of the same size</li>
-                  <li>Flame-retardant claim based on oxygen index above 29%</li>
-                  <li>Anti-termite and rodent feature valid 12 months from date of manufacture</li>
-                </ul>
-                <h4 class="na-rt">HFFR e-Beam 90 m, list price</h4><table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.75 sq mm</td><td>₹2,270</td></tr><tr><td>1 sq mm</td><td>₹2,915</td></tr><tr><td>1.5 sq mm</td><td>₹4,275</td></tr><tr><td>2.5 sq mm</td><td>₹6,815</td></tr><tr><td>4 sq mm</td><td>₹10,625</td></tr><tr><td>6 sq mm</td><td>₹15,875</td></tr></tbody></table><p class="na-note">List price per 90 m coil, any colour (Havells list w.e.f. 27 Nov 2026).</p>
-              </div>
-            </article>
-            <article class="na-card">
-              <div class="na-art na-art--a"><span>Life Line Advanced</span></div>
-              <div class="na-body">
-                <span class="na-tag">New launch</span>
-                <h3>Havells Life Line Advanced</h3>
-                <ul>
-                  <li>Flame-retardant claim based on oxygen index above 29%</li>
-                  <li>Overload temperature up to 95 °C</li>
-                  <li>Anti-termite and rodent feature valid 12 months from date of manufacture</li>
-                </ul>
-                <p class="na-note">Rates: to be announced once Havells issues the list.</p>
-              </div>
-            </article>
-            <article class="na-card">
-              <div class="na-art na-art--b"><span>Life Safe Max</span></div>
-              <div class="na-body">
-                <span class="na-tag">New launch</span>
-                <h3>Havells Life Safe Max</h3>
-                <ul>
-                  <li>Flame-retardant claim based on oxygen index above 30%</li>
-                  <li>Overload temperature up to 105 °C</li>
-                  <li>Anti-termite and rodent feature valid 12 months from date of manufacture</li>
-                </ul>
-                <p class="na-note">Rates: to be announced once Havells issues the list.</p>
-              </div>
-            </article>
+            <article class="na-card"><img src="new/lifebeam-hffr.jpg" alt="Havells Lifebeam HFFR wires" width="1024" height="576" loading="lazy" /><div class="na-body"><h3>Havells Lifebeam HFFR<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">HFFR</span><span class="na-chip">125 °C</span><span class="na-chip">OI &gt;29%</span><span class="na-chip">190% capacity*</span></div><p class="na-line">*Up to 190% of the current capacity of standard PVC wires of the same size.</p><details class="na-det"><summary>List price, HFFR e-Beam 90 m</summary><table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.75 sq mm</td><td>₹2,270</td></tr><tr><td>1 sq mm</td><td>₹2,915</td></tr><tr><td>1.5 sq mm</td><td>₹4,275</td></tr><tr><td>2.5 sq mm</td><td>₹6,815</td></tr><tr><td>4 sq mm</td><td>₹10,625</td></tr><tr><td>6 sq mm</td><td>₹15,875</td></tr></tbody></table><p class="na-note">List price per 90 m coil, any colour (w.e.f. 27 Nov 2026).</p></details></div></article>
+            <article class="na-card"><div class="na-art na-art--b"><span>Life Safe Max</span></div><div class="na-body"><h3>Havells Life Safe Max<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">105 °C</span><span class="na-chip">OI &gt;30%</span></div><p class="na-note">Rates to be announced.</p></div></article>
+            <article class="na-card"><div class="na-art na-art--a"><span>Life Line Advanced</span></div><div class="na-body"><h3>Havells Life Line Advanced<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">95 °C</span><span class="na-chip">OI &gt;29%</span></div><p class="na-note">Rates to be announced.</p></div></article>
+            <article class="na-card"><img src="new/lifesure-hr.jpg?v=2" alt="Havells Lifesure HR 1.0 sq mm 90 m pack, front" width="1024" height="576" loading="lazy" /><div class="na-body"><h3>Havells Lifesure HR<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">HRFR</span><span class="na-chip">95 °C</span><span class="na-chip">OI &gt;29%</span><span class="na-chip">Extra flexible</span></div><p class="na-line">99.97% pure copper conductor.</p><details class="na-det"><summary>List price, HRFR 90 m</summary><table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.5 sq mm</td><td>₹1,580</td></tr><tr><td>0.75 sq mm</td><td>₹2,180</td></tr><tr><td>1 sq mm</td><td>₹2,795</td></tr><tr><td>1.5 sq mm</td><td>₹4,100</td></tr><tr><td>2.5 sq mm</td><td>₹6,530</td></tr><tr><td>4 sq mm</td><td>₹10,210</td></tr><tr><td>6 sq mm</td><td>₹15,255</td></tr></tbody></table><p class="na-note">List price per 90 m coil, any colour (w.e.f. 27 Nov 2026).</p></details></div></article>
+            <article class="na-card"><div class="na-body"><h3>Polycab Primma e-Beam<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">Crosslinked HR FR lead-free PVC</span></div><details class="na-det"><summary>List price, 90 m coil</summary><table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.75 sq mm</td><td>₹2,200</td></tr><tr><td>1 sq mm</td><td>₹2,880</td></tr><tr><td>1.5 sq mm</td><td>₹4,215</td></tr><tr><td>2.5 sq mm</td><td>₹6,655</td></tr><tr><td>4 sq mm</td><td>₹9,995</td></tr><tr><td>6 sq mm</td><td>₹14,945</td></tr></tbody></table><p class="na-note">Any colour (Polycab list w.e.f. 27 Nov 2026).</p></details></div></article>
           </div>
-          <h3 class="na-sub">Also new in the 27 Nov 2026 lists</h3>
-          <div class="na-ranges">
-            <div class="na-range">
-              <h3>Polycab Primma e-Beam</h3>
-              <p>Crosslinked HR FR lead-free PVC insulated, 90 m coil, any colour.</p>
-              <table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.75 sq mm</td><td>₹2,200</td></tr><tr><td>1 sq mm</td><td>₹2,880</td></tr><tr><td>1.5 sq mm</td><td>₹4,215</td></tr><tr><td>2.5 sq mm</td><td>₹6,655</td></tr><tr><td>4 sq mm</td><td>₹9,995</td></tr><tr><td>6 sq mm</td><td>₹14,945</td></tr></tbody></table>
-            </div>
-          </div>
-          <p class="na-note" style="margin-top:14px">Launch details are from the Havells launch note (footnotes apply, liability limited to repair or replacement of the product). List prices as printed in the Havells and Polycab wire lists w.e.f. 27 Nov 2026. See the Wires lists below for all sizes, colours and terms.</p>
+          <p class="na-note" style="margin-top:12px">Havells launches: anti-termite and rodent feature valid 12 months from date of manufacture. OI = oxygen index. Details from the Havells launch note (footnotes apply). See the Wires lists below for all sizes and terms.</p>
         </section>
 
         <section class="section" id="ours" data-nav="Our lists">
