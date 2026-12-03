@@ -222,7 +222,11 @@ function ledNormName(n){
 }
 function ledVarLabel(v){
   var a=v._w!=null?v._w+'W':'',b=v._k!=null?(v._k/1000)+'K':'';
-  return (a&&b?a+' \u00b7 '+b:a||b)||v[5]||'Default';
+  return (a&&b?a+' \u00b7 '+b:a||b)||colLabel(v[5])||'Default';
+}
+function colLabel(c){
+  if(!c)return c;
+  return String(c).replace(/Electric Grey/g,'\u0001').replace(/Graphite Magnesia/g,'\u0002').replace(/^Graphite$/,'\u0002').replace(/^Grey$/,'Black').replace(/\u0001/g,'Black').replace(/\u0002/g,'Grey');
 }
 function selVar(f){
   if(f.led&&((f.watts&&f.watts.length>1)||(f.ccts&&f.ccts.length>1))){
@@ -251,7 +255,7 @@ function cardHtml(f,fi){
   var img;
   if(src){
     var tag=(kind==='sibling'||kind==='local')?'<span class="tag-ph">Range style photo</span>':'';
-    img='<div class="phwrap"><img class="ph" loading="lazy" src="'+esc(src)+'" alt="'+esc(p[3]+(p[5]?' · '+p[5]:''))+'" onerror="this.remove()">'+tag+(f.best?'<span class="bs">★ Bestseller</span>':'')+'</div>';
+    img='<div class="phwrap"><img class="ph" loading="lazy" src="'+esc(src)+'" alt="'+esc(p[3]+(p[5]?' · '+colLabel(p[5]):''))+'" onerror="this.remove()">'+tag+(f.best?'<span class="bs">★ Bestseller</span>':'')+'</div>';
   }else{
     img='<div class="noph"><span class="init">'+esc((f.range||'G').charAt(0))+'</span><span class="tx">Photo not yet listed by GM</span></div>'+(f.best?'<div class="phwrap"><span class="bs">★ Bestseller</span></div>':'');
   }
@@ -263,12 +267,12 @@ function cardHtml(f,fi){
     if(f.watts.length>1)cols+='<div class="crow" role="group" aria-label="Choose wattage">'+f.watts.map(function(w){return '<button type="button" data-watt="'+w+'" data-fam="'+esc(f.k)+'" class="'+(w===curW?'on':'')+'">'+w+'W</button>'}).join('')+'</div>';
     if(f.ccts.length>1)cols+='<div class="crow" role="group" aria-label="Choose colour temperature">'+f.ccts.map(function(c){return '<button type="button" data-cct="'+c+'" data-fam="'+esc(f.k)+'" class="'+(c===curC?'on':'')+'">'+(c/1000)+'K</button>'}).join('')+'</div>';
   }else if(f.vars.length>1){
-    cols='<div class="crow" role="group" aria-label="Choose colour">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'">'+esc(v[5]||'Default')+'</button>'}).join('')+'</div>';
+    cols='<div class="crow" role="group" aria-label="Choose colour">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'">'+esc(colLabel(v[5])||'Default')+'</button>'}).join('')+'</div>';
   }
   var codes='';
   if(f.vars.length>1){
     codes='<button type="button" class="morecodes" data-tog="'+esc(f.k)+'">'+(openFam[f.k]?'Hide':'Show all '+f.vars.length+' codes')+'</button>'+
-    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=f.led?ledVarLabel(v):(v[5]||'Default');return '<div class="cv"><span><b>'+esc(vl)+'</b> · '+esc(v[0])+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):'')+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
+    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=f.led?ledVarLabel(v):(colLabel(v[5])||'Default');return '<div class="cv"><span><b>'+esc(vl)+'</b> · '+esc(v[0])+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):'')+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
   }
   return '<article class="card'+(q?' in':'')+'"><div style="position:relative">'+img+'</div>'+
    '<div class="nm">'+esc(f.name)+'</div><div class="tg"><span class="tag">'+esc(f.range)+'</span><span class="tag">'+esc(f.cat)+'</span>'+(f.sub?'<span class="tag">'+esc(f.sub)+'</span>':'')+'</div>'+
