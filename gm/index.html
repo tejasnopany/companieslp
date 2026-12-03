@@ -9,7 +9,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="GM Modular retailer order form — Electric Hub, Motihari. Search by item or code, add to order, send on WhatsApp.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff"><script>try{var _s=localStorage.getItem('eh-theme');if(!_s)_s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=_s;if(_s=='dark')document.currentScript.previousElementSibling.content='#101216'}catch(e){}</script>
 <title>GM Modular – Electric Hub, Motihari · Retailer Order</title>
 <style>
 :root{--red:#d3122f;--red-dk:#a50e26;--ink:#14161a;--mut:#66707c;--bg:#f6f7f9;--card:#fff;--line:#e5e8ed;--ok:#1f9d55;--amber:#b7791f;--amberbg:#fff6e0;--r:18px}
@@ -125,6 +125,24 @@ footer{max-width:1180px;margin:20px auto 0;padding:20px 16px 10px;color:var(--mu
 footer .fbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 footer .fbtns a{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 16px;font-weight:700;color:var(--ink);text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
 @media(max-width:560px){.tbtns a.hide-m,.tbtns button.hide-m{display:none}.tt h1{font-size:16px}.topin{flex-wrap:wrap}.tbtns{width:100%}.tbtns a,.tbtns button{flex:1;justify-content:center}.srch{flex-direction:column}#srt{width:100%}.sub{flex-direction:column;align-items:flex-start}.act .add{padding:12px 18px}.list{padding:8px 10px;gap:10px}.card{padding:10px}}
+[data-theme="dark"]{--ink:#e8eaee;--mut:#9aa4b0;--bg:#101216;--card:#1a1d23;--line:#2c313a;--amberbg:#3a2f14}
+[data-theme="dark"] .top,[data-theme="dark"] .tbtns a,[data-theme="dark"] .tbtns button,[data-theme="dark"] .swrap input,[data-theme="dark"] #srt,[data-theme="dark"] .chips button,[data-theme="dark"] .crow button,[data-theme="dark"] .q button,[data-theme="dark"] .q input,[data-theme="dark"] .more,[data-theme="dark"] .pane input,[data-theme="dark"] .pane textarea,[data-theme="dark"] .sg,[data-theme="dark"] .qq button,[data-theme="dark"] footer .fbtns a,[data-theme="dark"] .btn.ghost{background:#1a1d23;color:var(--ink)}
+[data-theme="dark"] .tbtns a.wa{background:var(--ok);border-color:var(--ok);color:#fff}
+[data-theme="dark"] .bar{background:rgba(16,18,22,.93)}
+[data-theme="dark"] .chips button.on,[data-theme="dark"] .crow button.on{background:#e8eaee;border-color:#e8eaee;color:#14161a}
+[data-theme="dark"] #rg button.on{background:var(--red);border-color:var(--red);color:#fff}
+[data-theme="dark"] #rg button.hot{color:#ff8fa0}
+[data-theme="dark"] #rg button.hot.on{background:var(--red);color:#fff}
+[data-theme="dark"] .note{background:var(--amberbg);border-color:#5a4a1f;color:#e8d9a0}
+[data-theme="dark"] .note button{color:#e8d9a0}
+[data-theme="dark"] .ph{background:#fff}
+[data-theme="dark"] .phwrap:empty::after{background:#22262d}
+[data-theme="dark"] .noph{background:linear-gradient(135deg,#22262d,#1a1d23)}
+[data-theme="dark"] .noph .init{color:#4a5260}
+[data-theme="dark"] .tag-ph{background:rgba(26,29,35,.94)}
+[data-theme="dark"] .card{box-shadow:0 2px 10px rgba(0,0,0,.35)}
+[data-theme="dark"] .skel{background:linear-gradient(100deg,var(--line) 40%,#3a404a 50%,var(--line) 60%);background-size:200% 100%}
+[data-theme="dark"] .sg .it button{background:#1a1d23;color:#ff8fa0}
 </style></head><body>
 <div class="top">
   <div class="topin">
@@ -134,7 +152,7 @@ footer .fbtns a{border:1.5px solid var(--line);background:#fff;border-radius:13p
       <a class="hide-m" href="../">Price lists</a>
       <a href="tel:+918310462391">Call</a>
       <a class="wa" href="https://wa.me/918310462391" target="_blank" rel="noopener">WhatsApp</a>
-      <button id="ob" type="button">Order book</button>
+      <button id="thm" type="button" aria-label="Toggle dark mode" title="Dark / light">◐</button><button id="ob" type="button">Order book</button>
     </div>
   </div>
   <p id="meta"></p>
@@ -418,5 +436,6 @@ function load(){
 }
 document.getElementById('pnotex').onclick=function(){document.getElementById('pnote').classList.remove('show');try{sessionStorage.setItem('ehgm_note_off','1')}catch(e){}};
 document.getElementById('sheet').addEventListener('click',function(e){if(e.target.id==='sheet')this.classList.remove('on')});
+document.getElementById('thm').onclick=function(){var d=document.documentElement,n=d.dataset.theme=='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('eh-theme',n)}catch(e){};document.querySelector('meta[name=theme-color]').content=n=='dark'?'#101216':'#ffffff'};
 load();
 </script></body></html>
