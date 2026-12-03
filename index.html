@@ -114,7 +114,7 @@
       /* New arrivals */
       .na-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; max-width:1000px; }
       .na-card { background:var(--fill-tertiary); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
-      .na-card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#000; }
+      .main .na-card img { width:100% !important; height:auto !important; aspect-ratio:auto !important; object-fit:contain !important; display:block; background:#000; border-radius:0 !important; }
       .na-body { padding:16px 18px 18px; display:grid; gap:8px; }
       .na-tag { display:inline-block; width:fit-content; padding:3px 9px; border-radius:999px; background:var(--fill-system-orange); color:#fff; font:var(--type-tag); letter-spacing:.02em; }
       .na-card h3, .na-range h3 { margin:0; font:var(--type-heading); }
