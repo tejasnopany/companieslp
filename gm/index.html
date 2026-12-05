@@ -422,7 +422,7 @@ function load(){
   .then(function(rs){
     P=rs[0]; if(rs[1]&&rs[1].map)IMGMAP=rs[1].map;
     P.forEach(function(p){if(p[12])BEST[p[0]]=1});
-    document.getElementById('meta').textContent=P.length+' items · Cuba / GX / FourFive / G-Magic / G-Nine / LED / GM Electricals · photos: GM Modular official';
+    document.getElementById('meta').textContent=P.length+' items · Cuba / GX / FourFive / G-Magic / LED / GM Electricals · photos: GM Modular official';
     document.getElementById('fnote').textContent=PRICE_NOTE;
     var n=document.getElementById('pnote'); document.getElementById('pnotetx').textContent=PRICE_NOTE;
     try{if(sessionStorage.getItem('ehgm_note_off'))n.classList.remove('show')}catch(e){n.classList.add('show')}
