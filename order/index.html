@@ -256,6 +256,27 @@ footer a{color:var(--red2);display:inline-block;min-height:44px;padding:12px 2px
   <div class="chips" id="chips" role="tablist"></div>
 </div>
 
+<!-- ELECON2026 announcement: remove this whole block (div#elecon + its script) after 21 Dec 2026. It also auto-hides from 22 Dec 2026 IST. -->
+<div id="elecon" style="max-width:1120px;margin:12px auto 0;padding:0 12px">
+  <div style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+    <a href="img/elecon2026.webp" target="_blank" rel="noopener" style="flex:none" aria-label="Open the full Elecon 2026 invitation"><img src="img/elecon2026.webp" alt="GM Elecon 2026 invitation" style="width:86px;height:auto;border-radius:8px;display:block"></a>
+    <div style="font-size:13.5px;line-height:1.45;color:#374151">
+      <b style="font-size:14.5px;color:#111827">GM Experience Booth - Elecon 2026, Patna</b><br>
+      18-21 December 2026 · 9:00 AM to 6:00 PM · Stall C-03<br>
+      Millar High School Grounds, Veer Chand Patel Path, Patna - 800 001.
+      <a href="img/elecon2026.webp" target="_blank" rel="noopener" style="color:#c81e1e;font-weight:600;white-space:nowrap">View invitation</a>
+    </div>
+    <button id="eleconx" type="button" aria-label="Dismiss announcement" style="margin-left:auto;flex:none;border:0;background:#f3f4f6;color:#6b7280;width:28px;height:28px;border-radius:50%;font-size:15px;cursor:pointer">×</button>
+  </div>
+</div>
+<script>
+(function(){var e=document.getElementById('elecon');if(!e)return;
+ if(new Date()>=new Date('2026-12-22T00:00:00+05:30')){e.remove();return}
+ try{if(sessionStorage.getItem('elecon_off')){e.remove();return}}catch(_){}
+ document.getElementById('eleconx').onclick=function(){e.remove();try{sessionStorage.setItem('elecon_off','1')}catch(_){}}})();
+</script>
+<!-- ELECON2026 end -->
+
 <main>
   <section id="vShop">
     <div class="meta"><div class="cnt" id="meta">Loading price list…</div><button class="sortb" id="sortb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span id="sortl">Popular</span></button></div>
