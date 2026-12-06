@@ -244,7 +244,7 @@ function ledVarLabel(v){
 }
 function colLabel(c){
   if(!c)return c;
-  return String(c).replace(/Electric Grey/g,'\u0001').replace(/Graphite Magnesia/g,'\u0002').replace(/^Graphite$/,'\u0002').replace(/^Grey$/,'Black').replace(/\u0001/g,'Black').replace(/\u0002/g,'Grey');
+  return String(c).replace(/Electric Grey/g,'Black').replace(/^Grey$/,'Black').replace(/^White$/,'Glossy White').replace(/^Graphite( Magnesia)?$/,'Graphite Magnesia');
 }
 function selVar(f){
   if(f.led&&((f.watts&&f.watts.length>1)||(f.ccts&&f.ccts.length>1))){
