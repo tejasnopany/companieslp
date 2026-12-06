@@ -970,6 +970,7 @@ var tmr; $('q').addEventListener('input', function(){
 });
 $('q').addEventListener('keydown', function(e){ if (e.key === 'Enter') this.blur(); });
 $('qx').onclick = function(){ $('q').value = ''; q = ''; this.style.display = 'none'; shown = PAGE; render(); $('q').focus(); };
+(function(){ try{ var v = new URLSearchParams(location.search).get('q'); if (v) { $('q').value = v; $('qx').style.display = 'block'; q = v.trim(); shown = PAGE; render(); } }catch(e){} })();
 
 function cartLines(){
   return Object.keys(cart).map(function(k){
