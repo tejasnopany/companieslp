@@ -31,7 +31,7 @@
       .x-tile { display: flex; flex-direction: column; gap: 6px; }
       .x-tile h3 { margin-bottom: 0; }
       .x-tile .links { margin-top: auto; padding-top: 12px; }
-      .x-tile[hidden], .section[hidden] { display: none; }
+      .x-tile[hidden], .section[hidden], .na-card[hidden] { display: none; }
       /* Catalogue grid: 4-5 per row on wide screens, 2 on phones, equal-height cards */
       .main .section > .cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); align-items: stretch; gap: 16px; }
       .main .section > .cards > .x-tile { padding: 0 20px 20px; overflow: hidden; }
@@ -194,7 +194,7 @@
 
         <div class="x-search" role="search">
           <label for="q">Find a price list</label>
-          <input id="q" type="search" placeholder="Type a name, e.g. wires, MCB, fans" autocomplete="off" />
+          <input id="q" type="search" placeholder="Try geyser, pankha, wires, MCB, fans…" autocomplete="off" />
           <p class="fineprint" id="q-status" aria-live="polite"></p>
         </div>
 
@@ -785,7 +785,7 @@
         </section>
 
         <!-- More brands (e.g. Polycab) or our own uploaded PDFs: add a new section here, same tile markup. -->
-        <p class="fineprint" id="q-empty" hidden>No price list matches that name. Try a shorter word.</p>
+        <p class="fineprint" id="q-empty" hidden>No price list matches. Try a related word - geyser, pankha, wire, bulb, chimney.</p>
       </main>
       <footer class="foot">
         <p>Havells Galaxy - Sangam would love your feedback. <a href="https://search.google.com/local/writereview?placeid=ChIJG54YnOA0kzkRusq9XDjEPQk" target="_blank" rel="noopener">Post a review to our profile</a>.</p>
@@ -799,25 +799,156 @@
         var input = document.getElementById("q");
         var status = document.getElementById("q-status");
         var empty = document.getElementById("q-empty");
-        var tiles = Array.prototype.slice.call(document.querySelectorAll(".x-tile"));
+
+        // Known multi-word terms are joined into one token before matching,
+        // so "water heater" is searched as one idea, not two loose words.
+        var PHRASES = ["water heater", "air cooler", "ceiling fan", "water purifier", "room heater", "distribution board", "switch plate", "cover plate", "change over", "immersion rod"];
+        function norm(s) {
+          s = " " + s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ") + " ";
+          PHRASES.forEach(function (p) { s = s.split(" " + p + " ").join(" " + p.replace(/ /g, "_") + " "); });
+          return s;
+        }
+
+        // Trade-term aliases, incl. Hinglish: any word in a row matches the whole row.
+        var ALIASES = [
+          ["geyser", "gezer", "gyser", "water_heater", "heater"],
+          ["fan", "pankha", "ceiling_fan", "bldc"],
+          ["mcb", "breaker", "switchgear"],
+          ["rccb", "elcb", "rcbo"],
+          ["db", "distribution_board"],
+          ["wire", "cable", "taar", "conductor", "wiring"],
+          ["bulb", "lamp", "batti", "led", "light", "batten", "lighting"],
+          ["cooler", "air_cooler"],
+          ["chimney", "hood"],
+          ["hob", "cooktop", "stove"],
+          ["switch", "socket", "plate"],
+          ["pipe", "conduit", "fitting"],
+          ["torch", "lantern", "emergency"],
+          ["purifier", "water_purifier", "ro"],
+          ["pump", "motor"],
+          ["changeover"],
+          ["grooming", "trimmer", "shaver", "dryer"],
+          ["regulator", "dimmer"],
+          ["catalogue", "catalog", "brochure"],
+          ["immersion_rod", "immersion"]
+        ];
+        var ALIAS_OF = {};
+        ALIASES.forEach(function (row) {
+          row.forEach(function (w) {
+            if (!ALIAS_OF[w]) ALIAS_OF[w] = [];
+            ALIAS_OF[w] = ALIAS_OF[w].concat(row);
+          });
+        });
+        function expand(tok) {
+          var out = [tok];
+          Object.keys(ALIAS_OF).forEach(function (k) {
+            if (k === tok || (tok.length >= 3 && k.indexOf(tok) === 0) || (k.length >= 3 && tok.indexOf(k) === 0)) out = out.concat(ALIAS_OF[k]);
+          });
+          return out;
+        }
+
+        // Edit distance, capped at 2 (only used for words of 5+ letters).
+        function lev1(a, b) {
+          if (Math.abs(a.length - b.length) > 1) return 2;
+          var prev = [], cur = [], i, j;
+          for (j = 0; j <= b.length; j++) prev[j] = j;
+          for (i = 1; i <= a.length; i++) {
+            cur[0] = i;
+            for (j = 1; j <= b.length; j++) {
+              cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+            }
+            prev = cur; cur = [];
+          }
+          return prev[b.length];
+        }
+        function wordHit(words, w) {
+          for (var i = 0; i < words.length; i++) {
+            var tw = words[i];
+            if (tw === w) return true;
+            if (w.length >= 3 && tw.indexOf(w) === 0) return true;       // wire -> wires
+            if (tw.length >= 3 && w.indexOf(tw) === 0) return true;       // wires -> wire
+            if (w.length >= 5 && tw.length >= 5 && lev1(tw, w) <= 1) return true; // typos
+          }
+          return false;
+        }
+        function tokenScore(card, tok) {
+          var forms = expand(tok);
+          var best = 0;
+          forms.forEach(function (w) {
+            if (wordHit(card.titleWords, w)) best = Math.max(best, 3);
+            else if (wordHit(card.brandWords, w)) best = Math.max(best, 2);
+            else if (wordHit(card.descWords, w)) best = Math.max(best, 1);
+          });
+          return best;
+        }
+
+        function wordsOf(s) { return norm(s).trim().split(/\s+/).filter(Boolean); }
+
+        // Searchable cards: price-list tiles + new-arrival cards.
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".x-tile, .na-card")).map(function (el) {
+          var sec = el.closest(".section");
+          var h = el.querySelector("h3");
+          var ps = Array.prototype.slice.call(el.querySelectorAll("p, .na-chip, .x-date, summary, td, th")).map(function (n) { return n.textContent; }).join(" ");
+          var brand = sec ? (sec.querySelector("h2") ? sec.querySelector("h2").textContent : "") + " " + (sec.getAttribute("data-nav") || "") : "";
+          return {
+            el: el,
+            sec: sec,
+            parent: el.parentNode,
+            titleWords: wordsOf(h ? h.textContent : ""),
+            brandWords: wordsOf(brand),
+            descWords: wordsOf(ps + " " + (el.querySelector(".x-cover") ? (el.querySelector(".x-cover").getAttribute("aria-label") || "") : ""))
+          };
+        });
         var sections = Array.prototype.slice.call(document.querySelectorAll(".main .section"));
+        var main = document.querySelector(".main");
+        var origSectionOrder = sections.slice();
+        var origCardOrder = cards.slice();
+
         input.addEventListener("input", function () {
-          var q = input.value.trim().toLowerCase();
+          var toks = wordsOf(input.value);
           var shown = 0;
-          tiles.forEach(function (t) {
-            var sec = t.closest(".section");
-            var brand = sec ? sec.querySelector("h2").textContent : "";
-            var name = (brand + " " + t.querySelector("h3").textContent + " " + t.querySelector("p").textContent).toLowerCase();
-            var hit = !q || name.indexOf(q) !== -1;
-            t.hidden = !hit;
-            if (hit) shown++;
+          if (!toks.length) {
+            // restore original order
+            origSectionOrder.forEach(function (s) { main.insertBefore(s, empty); s.hidden = false; });
+            origCardOrder.forEach(function (c) { c.parent.appendChild(c.el); c.el.hidden = false; });
+            empty.hidden = true;
+            status.textContent = "";
+            return;
+          }
+          cards.forEach(function (c) {
+            var score = 0, ok = true;
+            for (var i = 0; i < toks.length; i++) {
+              var s = tokenScore(c, toks[i]);
+              if (!s) { ok = false; break; }
+              score += s;
+            }
+            c.score = ok ? score : -1;
+            c.el.hidden = !ok;
+            if (ok) shown++;
           });
+          // rank cards inside their grid, best first
+          var parents = [];
+          cards.forEach(function (c) {
+            if (c.score < 0) return;
+            var p = null;
+            for (var i = 0; i < parents.length; i++) if (parents[i].node === c.parent) p = parents[i];
+            if (!p) { p = { node: c.parent, list: [] }; parents.push(p); }
+            p.list.push(c);
+          });
+          parents.forEach(function (p) {
+            p.list.sort(function (a, b) { return b.score - a.score || origCardOrder.indexOf(a) - origCardOrder.indexOf(b); });
+            p.list.forEach(function (c) { c.parent.appendChild(c.el); });
+          });
+          // hide empty sections, rank sections by their best card
           sections.forEach(function (s) {
-            if (!s.querySelector(".x-tile")) return;
-            s.hidden = !s.querySelector(".x-tile:not([hidden])");
+            var best = -1;
+            cards.forEach(function (c) { if (c.sec === s && c.score >= 0) best = Math.max(best, c.score); });
+            s.score = best;
+            s.hidden = best < 0;
           });
+          sections.slice().sort(function (a, b) { return b.score - a.score || origSectionOrder.indexOf(a) - origSectionOrder.indexOf(b); }).forEach(function (s) { main.insertBefore(s, empty); });
           empty.hidden = shown !== 0;
-          status.textContent = q ? shown + " of " + tiles.length + " price lists" : "";
+          status.textContent = shown + " of " + cards.length + " price lists";
         });
       })();
     </script>
