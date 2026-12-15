@@ -294,12 +294,14 @@ function subOf(p,g){
   if(g==='Accessories'){if(r==='G-Magic')return 'G-Magic';return c||'Other';}
   return c||'Other';
 }
+function serLab(t){t=ampStrip(String(t||'')).replace(/\b(switches|switch|sockets|socket|mcbs?|& jacks)\b/ig,'').replace(/\s+module\b/ig,'M').replace(/\s{2,}/g,' ').trim();return t.replace(/\b[a-z]/g,function(m){return m.toUpperCase()})}
 function buildFamilies(){
+  P=P.filter(function(p){return !(p[1]==='GX'&&/\b(axon|axela)\b/i.test(p[4]||''))});
   P.forEach(function(p){p._g=grpOf(p);p._c=subOf(p,p._g)});
   var map={},order=[];
   P.forEach(function(p){
     var led=p[1]==='LED';
-    var k=led?[p[1],p[2],ledNormName(p[3]).toLowerCase(),p[4]].join('|'):[p[1],p[2],ampStrip(p[3]).toLowerCase(),ampStrip(p[4]).toLowerCase()].join('|');
+    var k=led?[p[1],p[2],ledNormName(p[3]).toLowerCase(),p[4]].join('|'):[p[1],p[2],cleanName(ampStrip(p[3])).toLowerCase().replace(/^[\s&\/]+/,'')].join('|');
     if(!map[k]){map[k]={k:k,range:p[1],cat:p[2],name:led?ledNormName(p[3]):ampStrip(p[3]),sub:led?p[4]:ampStrip(p[4]),vars:[],led:led};order.push(map[k]);}
     map[k].vars.push(p);map[k].grp=map[k].grp||p._g;map[k].c2=map[k].c2||p._c;
   });
@@ -316,10 +318,11 @@ function buildFamilies(){
       f.ccts=uniq(f.vars.map(function(v){return v._k}).filter(function(x){return x!=null})).sort(function(a,b){return a-b});
     }
     if(!f.led){
-      f.vars.forEach(function(v){v._a=ampOf(v)||'Std'});
-      var al=uniq(f.vars.map(function(v){return v._a}));
+      var subs=uniq(f.vars.map(function(v){return serLab(v[4])}));
+      f.vars.forEach(function(v){var a=ampOf(v);v._a=subs.length>1?((serLab(v[4])||'Standard').replace(/^(\d)/,'Standard $1'))+(a?' · '+a.toUpperCase().replace('AX','Ax'):''):(a||'Std')});
+      var al=uniq(f.vars.map(function(v){return v._a}));f.multi=subs.length>1;
       if(al.length>1){
-        al.sort(function(a,b){return (parseFloat(a.replace(/^[BCD]/,''))||0)-(parseFloat(b.replace(/^[BCD]/,''))||0)});
+        al.sort(function(a,b){if(subs.length>1)return a.localeCompare(b,undefined,{numeric:true});return (parseFloat(a.replace(/^[BCD]/,''))||0)-(parseFloat(b.replace(/^[BCD]/,''))||0)});
         f.amps=al;
         f.vars.sort(function(a,b){return al.indexOf(a._a)-al.indexOf(b._a)});
       }else{f.name=f.vars[0][3];f.sub=f.vars[0][4];}
@@ -419,7 +422,7 @@ function cardHtml(f,fi){
   }else if(f.vars.length>1){
     cols='<div class="crow" role="group" aria-label="Choose colour">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'">'+esc(colLabel(v[5])||'Default')+'</button>'}).join('')+'</div>';
   }
-  var sub=cleanSub(f.sub);
+  var sub=f.multi?'':cleanSub(f.sub);
   var meta='<div class="meta"><b>'+esc(f.range)+'</b> · '+esc(sub&&sub.toLowerCase()!==cleanName(f.name).toLowerCase()?sub:f.cat)+(f.vars.length===1&&p[5]?' · '+esc(colLabel(p[5])):'')+'</div>';
   var note=src&&m.t?'<div class="phnote">Photo: '+esc(m.t)+'</div>':'';
   var codes='';
