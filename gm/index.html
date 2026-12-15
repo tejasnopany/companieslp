@@ -252,7 +252,7 @@ function imgFor(p){
   return CDN+m.i;
 }
 function kindFor(p){var m=IMGMAP[p[0]];return m?m.k:'empty'}
-var GROUPS=[['All','▦'],['Cuba','🎛️'],['Four Five','🔲'],['GX','🔳'],['Lights','💡'],['Accessories','🔌'],['Fans','🌀'],['Appliances','🍳'],['MCB & Switchgear','⚡']];
+var GROUPS=[['All','▦'],['Cuba','🎛️'],['Four Five','🔲'],['GX','🔳'],['Lights','💡'],['Accessories','🔌'],['Fans','<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-.12em"><path d="M3 4h18"/><path d="M12 4v4"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><path d="M10.5 10C7 10 3.5 11 2.5 12.2c2.5.6 6 .3 8.3-1"/><path d="M13.5 10c3.5 0 7 1 8 2.2-2.5.6-6 .3-8.3-1"/><path d="M12 11.6v3.4"/><path d="M10 16h4"/></svg>'],['Appliances','🍳'],['MCB & Switchgear','⚡']];
 function grpOf(p){
   var r=p[1],c=p[2]||'',n=p[3]||'';
   if(/MCB|RCCB|Isolator|Switchgear|Fuse/i.test(c))return 'MCB & Switchgear';
