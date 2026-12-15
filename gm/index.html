@@ -143,6 +143,20 @@ footer .fbtns a{border:1.5px solid var(--line);background:#fff;border-radius:13p
 [data-theme="dark"] .card{box-shadow:0 2px 10px rgba(0,0,0,.35)}
 [data-theme="dark"] .skel{background:linear-gradient(100deg,var(--line) 40%,#3a404a 50%,var(--line) 60%);background-size:200% 100%}
 [data-theme="dark"] .sg .it button{background:#1a1d23;color:#ff8fa0}
+
+/* v4 big photos */
+.list{grid-template-columns:1fr 1fr!important;gap:10px}
+@media(min-width:760px){.list{grid-template-columns:repeat(3,1fr)!important}}
+@media(min-width:1120px){.list{grid-template-columns:repeat(4,1fr)!important}}
+.card,.card.in,.card.open{grid-template-columns:1fr!important;gap:0!important;padding:8px!important}
+.pic{width:100%!important;height:auto!important;aspect-ratio:1/1;border-radius:12px;margin-bottom:9px}
+.ph{padding:8px}
+.nm{font-size:14px}
+.rt{font-size:18px}
+.act{flex-wrap:wrap;gap:8px}
+.act .code{flex:1 1 100%}
+.q{flex:1 1 100%}
+.q .add{width:100%!important}
 </style></head><body>
 <div class="top">
   <div class="topin">
