@@ -200,7 +200,7 @@ var WA='918310462391', ACCESS_KEY='5fcadb36-f990-4e61-94e3-00e8642ea504', ENDPOI
 var PRICE_NOTE='Rates: GM DBP, GST inclusive (list effective Apr 2026; FR Gold wires: 19 Nov 2026 list, LP -40%). Status: current except items marked ◆ — GM revised MRPs in Oct 2026, so ◆ items may bill slightly higher. Final rate is as billed by Electric Hub. Catalogue last updated 8 Dec 2026.';
 var CDN='https://gmmodular.com/public/live/products/product_thumb/';
 var IMGMAP={};
-var BEST={},P=[],FAMS=[],cart={},sel={},openFam={},selw={},selc={};
+var BEST={},P=[],FAMS=[],cart={},sel={},openFam={},selw={},selc={},sela={};
 var st={rg:'All',ct:'All',q:'',lim:60,srt:'0'};
 try{cart=JSON.parse(localStorage.getItem('ehgm_cart')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('ehgm_cart',JSON.stringify(cart))}catch(e){}}
@@ -218,8 +218,8 @@ function buildFamilies(){
   var map={},order=[];
   P.forEach(function(p){
     var led=p[1]==='LED';
-    var k=led?[p[1],p[2],ledNormName(p[3]).toLowerCase(),p[4]].join('|'):[p[1],p[2],p[3],p[4]].join('|');
-    if(!map[k]){map[k]={k:k,range:p[1],cat:p[2],name:led?ledNormName(p[3]):p[3],sub:p[4],vars:[],led:led};order.push(map[k]);}
+    var k=led?[p[1],p[2],ledNormName(p[3]).toLowerCase(),p[4]].join('|'):[p[1],p[2],ampStrip(p[3]).toLowerCase(),ampStrip(p[4]).toLowerCase()].join('|');
+    if(!map[k]){map[k]={k:k,range:p[1],cat:p[2],name:led?ledNormName(p[3]):ampStrip(p[3]),sub:led?p[4]:ampStrip(p[4]),vars:[],led:led};order.push(map[k]);}
     map[k].vars.push(p);
   });
   order.forEach(function(f){
@@ -234,9 +234,30 @@ function buildFamilies(){
       f.watts=uniq(f.vars.map(function(v){return v._w}).filter(function(x){return x!=null})).sort(function(a,b){return a-b});
       f.ccts=uniq(f.vars.map(function(v){return v._k}).filter(function(x){return x!=null})).sort(function(a,b){return a-b});
     }
+    if(!f.led){
+      f.vars.forEach(function(v){v._a=ampOf(v)||'Std'});
+      var al=uniq(f.vars.map(function(v){return v._a}));
+      if(al.length>1){
+        al.sort(function(a,b){return (parseFloat(a.replace(/^[BCD]/,''))||0)-(parseFloat(b.replace(/^[BCD]/,''))||0)});
+        f.amps=al;
+        f.vars.sort(function(a,b){return al.indexOf(a._a)-al.indexOf(b._a)});
+      }else{f.name=f.vars[0][3];f.sub=f.vars[0][4];}
+    }
     f.best=f.vars.some(function(v){return BEST[v[0]]});
   });
   FAMS=order;
+}
+var AMP_RE=/\b(\d+(?:\.\d+)?)\s*A(?:x|X|mps?)?\b/;
+function ampOf(p){
+  var m=AMP_RE.exec(p[3]||'')||AMP_RE.exec(p[4]||'');
+  if(m)return m[1]+(/x$/i.test(m[0])?'AX':'A');
+  m=/\b([BCD])(\d{1,3})\b/.exec(p[3]||''); if(m&&/MCB|RCBO/i.test(p[3]+' '+p[2]))return m[1]+m[2];
+  return null;
+}
+function ampStrip(n){
+  var x=String(n||'').replace(/\b\d+(?:\.\d+)?\s*A(?:x|X|mps?)?\b\/?/g,'');
+  if(/MCB|RCBO/i.test(x))x=x.replace(/\b[BCD]\d{1,3}\b/,'');
+  return x.replace(/\s{2,}/g,' ').replace(/^\s*[\/\-]\s*/,'').trim();
 }
 function ledInfo(p){
   var m=/\((\d{4})\s*K\)/i.exec(p[3]||'');
@@ -274,6 +295,12 @@ function selVar(f){
     return best||f.vars[0];
   }
   var idx=sel[f.k];
+  if(f.amps){
+    var a=sela[f.k]||f.amps[0];
+    if(idx!=null&&f.vars[idx]&&f.vars[idx]._a===a)return f.vars[idx];
+    var pool=f.vars.filter(function(v){return v._a===a});
+    var pi=pool.findIndex(function(v){return imgFor(v)}); return pool[pi>-1?pi:0];
+  }
   if(idx!=null&&f.vars[idx])return f.vars[idx];
   var ei=f.vars.findIndex(function(v){return imgFor(v)}); if(ei>-1)return f.vars[ei];
   return f.vars[0];
@@ -303,6 +330,11 @@ function cardHtml(f,fi){
     var curW=selw[f.k]!=null?selw[f.k]:f.watts[0], curC=selc[f.k]!=null?selc[f.k]:f.ccts[0];
     if(f.watts.length>1)cols+='<div class="crow" role="group" aria-label="Choose wattage">'+f.watts.map(function(w){return '<button type="button" data-watt="'+w+'" data-fam="'+esc(f.k)+'" class="'+(w===curW?'on':'')+'">'+w+'W</button>'}).join('')+'</div>';
     if(f.ccts.length>1)cols+='<div class="crow" role="group" aria-label="Choose colour temperature">'+f.ccts.map(function(c){return '<button type="button" data-cct="'+c+'" data-fam="'+esc(f.k)+'" class="'+(c===curC?'on':'')+'">'+(c/1000)+'K</button>'}).join('')+'</div>';
+  }else if(f.amps){
+    var curA=p._a;
+    cols='<div class="crow" role="group" aria-label="Choose rating">'+f.amps.map(function(a){return '<button type="button" data-amp="'+esc(a)+'" data-fam="'+esc(f.k)+'" class="'+(a===curA?'on':'')+'">'+esc(a)+'</button>'}).join('')+'</div>';
+    var cv=[];f.vars.forEach(function(v,vi){if(v._a===curA)cv.push([v,vi])});
+    if(cv.length>1)cols+='<div class="crow" role="group" aria-label="Choose colour">'+cv.map(function(x){return '<button type="button" data-col="'+x[1]+'" data-fam="'+esc(f.k)+'" class="'+(x[0]===p?'on':'')+'">'+esc(colLabel(x[0][5])||'Default')+'</button>'}).join('')+'</div>';
   }else if(f.vars.length>1){
     cols='<div class="crow" role="group" aria-label="Choose colour">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'">'+esc(colLabel(v[5])||'Default')+'</button>'}).join('')+'</div>';
   }
@@ -312,7 +344,7 @@ function cardHtml(f,fi){
   var codes='';
   if(f.vars.length>1){
     codes='<button type="button" class="morecodes" data-tog="'+esc(f.k)+'">'+(openFam[f.k]?'Hide codes':'Show all '+f.vars.length+' codes')+'</button>'+
-    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=f.led?ledVarLabel(v):(colLabel(v[5])||'Default');return '<div class="cv"><span><b>'+esc(vl)+'</b> · '+esc(v[0])+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):'')+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
+    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=f.led?ledVarLabel(v):f.amps?(v._a+(v[5]?' · '+colLabel(v[5]):'')):(colLabel(v[5])||'Default');return '<div class="cv"><span><b>'+esc(vl)+'</b> · '+esc(v[0])+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):'')+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
   }
   return '<article class="card'+(q?' in':'')+(openFam[f.k]?' open':'')+'">'+pic+'<div class="body"><div class="nm">'+esc(cleanName(f.name))+'</div>'+meta+note+cols+'<div class="pr">'+pr+'</div>'+pills+'</div>'+
    '<div class="act"><span class="code">'+esc(id)+(p[8]?'<br>Pack '+esc(p[8]):'')+'</span><span class="q" data-qfor="'+esc(id)+'">'+qhtml(id,q)+'</span></div>'+codes+'</article>';
@@ -381,6 +413,8 @@ document.getElementById('list').addEventListener('click',function(e){
   if(wb){var fw=FAMS.find(function(x){return x.k===wb.dataset.fam});if(fw){selw[fw.k]=parseFloat(wb.dataset.watt);draw()}return}
   var kb=e.target.closest('button[data-cct]');
   if(kb){var fk=FAMS.find(function(x){return x.k===kb.dataset.fam});if(fk){selc[fk.k]=parseInt(kb.dataset.cct);draw()}return}
+  var ab=e.target.closest('button[data-amp]');
+  if(ab){var fa=FAMS.find(function(x){return x.k===ab.dataset.fam});if(fa){var cur=selVar(fa),na=ab.dataset.amp;sela[fa.k]=na;var ni=fa.vars.findIndex(function(v){return v._a===na&&v[5]===cur[5]});if(ni>-1)sel[fa.k]=ni;else delete sel[fa.k];draw()}return}
   var cb=e.target.closest('button[data-col]');
   if(cb){var f=FAMS.find(function(x){return x.k===cb.dataset.fam});if(f){sel[f.k]=+cb.dataset.col;draw()}return}
   var tg=e.target.closest('button[data-tog]');
