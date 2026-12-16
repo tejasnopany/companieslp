@@ -360,7 +360,7 @@ function mergeInfo(p){
   /* Mini MCBs: pole + rating on one card per range. */
   if(c==='Mini MCBs'&&(m=/^(\d+)A (SP|DP) Mini MCB$/.exec(n)))
     return mInfo('merge|'+r+'|mini mcb','Mini MCB',m[2]+' · '+m[1]+'A',colLabel(p[5])||'Standard',{sub:'Mini MCBs',c2:'Mini MCBs',vsort:(m[2]==='SP'?0:1000)+(+m[1])});
-  if(r==='GM Electricals'){
+  if(r==='GM Electricals'){if(p[13]){var q=p[13];return mInfo('merge|pl|'+q[3]+'|'+q[2]+'|'+q[0].toLowerCase(),q[0],q[1],'Standard',{range:q[3],sub:q[3],grp:'MCB & Switchgear',c2:q[2],vsort:q[4]});}
     if((m=/^MCB (\d+)A (.+)$/.exec(n)))return mInfo('merge|g-vault mcb','G-Vault MCB',m[2]+' · '+m[1]+'A','Standard',{sub:'G-Vault',grp:'MCB & Switchgear',c2:'G-Vault MCB',vsort:(/Single/.test(m[2])?0:/SPN/.test(m[2])?1000:2000)+(+m[1])+(/C Type/.test(m[2])?.5:0)});
     if((m=/^Isolator (\d+)A (.+)$/.exec(n)))return mInfo('merge|isolator','G-Vault Isolator',m[2]+' · '+m[1]+'A','Standard',{sub:'G-Vault',grp:'MCB & Switchgear',c2:'Isolators',vsort:(/Double/.test(m[2])?0:/Triple/.test(m[2])?1000:2000)+(+m[1])});
     if(c==='Switchgear Other'&&(m=/^(\d+)A\/240V~ Single Phase/.exec(n)))return mInfo('merge|g-vault changeover','Single Phase Automatic Changeover',m[1]+'A','Standard',{sub:'G-Vault',grp:'MCB & Switchgear',c2:'Changeovers',vsort:+m[1]});
