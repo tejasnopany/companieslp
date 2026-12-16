@@ -251,6 +251,20 @@ function imgFor(p){
   if(m.i&&m.i.indexOf('img/')===0)return m.i;
   return CDN+m.i;
 }
+/* GM's CDN keeps a 600px version of every 250px product thumbnail
+   (all 252 checked 16 Dec 2026). Offer both via srcset so retina phones
+   get the crisp 600px file and low-density screens keep the light 250px
+   one; if the larger file ever fails, fall back to the original. */
+function imgAttrs(src){
+  if(!src||src.indexOf('250X250')<0)return ' src="'+esc(src)+'"';
+  var big=src.replace('250X250','600X600');
+  return ' src="'+esc(src)+'" srcset="'+esc(src)+' 250w, '+esc(big)+' 600w"'+
+    ' sizes="(max-width:759px) 46vw, (max-width:1119px) 31vw, 275px" data-fb="'+esc(src)+'"';
+}
+function imgErr(el){
+  if(el.dataset&&el.dataset.fb){var f=el.dataset.fb;delete el.dataset.fb;el.removeAttribute('srcset');el.src=f;return}
+  el.parentNode.insertAdjacentHTML('afterbegin',NOPH);el.remove();
+}
 function kindFor(p){var m=IMGMAP[p[0]];return m?m.k:'empty'}
 var GROUPS=[['All','▦'],['Cuba','🎛️'],['Four Five','🔲'],['GX','🔳'],['Lights','💡'],['Accessories','🔌'],['Fans','<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-.12em"><path d="M3 4h18"/><path d="M12 4v4"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><path d="M10.5 10C7 10 3.5 11 2.5 12.2c2.5.6 6 .3 8.3-1"/><path d="M13.5 10c3.5 0 7 1 8 2.2-2.5.6-6 .3-8.3-1"/><path d="M12 11.6v3.4"/><path d="M10 16h4"/></svg>'],['Appliances','🍳'],['MCB & Switchgear','⚡']];
 function grpOf(p){
@@ -547,7 +561,7 @@ function isNew(f){return f.vars.some(function(v){return /\bNEW\b/.test(v[3])})}
 function cardHtml(f,fi){
   var p=selVar(f),id=p[0],q=cart[id]||0,src=imgFor(p),m=IMGMAP[id]||{};
   var alt=cleanName(p[3])+(p[5]?' · '+(p[2]==='Fans'?p[5]:colLabel(p[5])):'');
-  var pic='<div class="pic">'+(src?'<img class="ph" loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(alt)+'" onerror="this.parentNode.insertAdjacentHTML(\'afterbegin\',NOPH);this.remove()">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
+  var pic='<div class="pic">'+(src?'<img class="ph" loading="lazy" decoding="async" '+imgAttrs(src)+' alt="'+esc(alt)+'" onerror="imgErr(this)">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
   var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span>'+(p[6]?'<span class="lb">MRP <s>'+inr(p[6])+'</s></span>':''):'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
   var pills='<div class="pills">'+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+(p[9]===1?'<span class="pill warn">◆ price may vary</span>':'')+(p[9]===2?'<span class="pill warn">Approx. · confirm on billing</span>':'')+(isNew(f)?'<span class="pill">New</span>':'')+'</div>';
   var cols='';
