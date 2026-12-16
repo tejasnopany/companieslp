@@ -194,7 +194,7 @@ footer .fbtns a{border:1.5px solid var(--line);background:var(--card);border-rad
     <div class="chips" id="ct" aria-label="Filter by category"></div>
   </div>
 </div>
-<nav class="wrap quick" aria-label="Popular searches"><span>Popular:</span><button type="button" data-qs="Cuba switch">Cuba switch</button><button type="button" data-qs="MCB">MCB</button><button type="button" data-qs="pankha">Pankha</button><button type="button" data-qs="batti">Batti / LED</button><button type="button" data-qs="plate 6M">Plate 6M</button><button type="button" data-qs="ghanti">Ghanti</button><button type="button" data-qs="polycab taar">Polycab taar</button><button type="button" data-qs="wire">Wire</button></nav>
+<nav class="wrap quick" aria-label="Popular searches"><span>Popular:</span><button type="button" data-qs="Cuba switch">Cuba switch</button><button type="button" data-qs="MCB">MCB</button><button type="button" data-qs="pankha">Pankha</button><button type="button" data-qs="batti">Batti / LED</button><button type="button" data-qs="plate 6M">Plate 6M</button><button type="button" data-qs="ghanti">Ghanti</button><button type="button" data-qs="polycab taar">Polycab taar</button><button type="button" data-qs="fr gold taar">FR Gold taar</button><button type="button" data-qs="wire">Wire</button></nav>
 <div id="status" class="wrap"><div class="list" id="skel"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
 <main class="wrap list" id="list" aria-live="polite"></main>
 <footer class="wrap">
@@ -210,7 +210,7 @@ footer .fbtns a{border:1.5px solid var(--line);background:var(--card);border-rad
          imgmap.json {code:{i,k}} — i: CDN filename (exact/family/sibling) or local path img/v2/*.webp (local) or null (empty);
                         k: exact|family|sibling|local|empty (sibling+local cards carry a "Range style photo" tag). */
 var WA='918310462391', ACCESS_KEY='5fcadb36-f990-4e61-94e3-00e8642ea504', ENDPOINT='https://api.web3forms.com/submit';
-var PRICE_NOTE='Rates incl. GST. Polycab house wires: list w.e.f. 27 Nov 2026, retailer rate per coil (any colour — mention colour in order note). GM: DBP, GST inclusive (list effective Apr 2026; FR Gold wires: 19 Nov 2026 list, LP -40%). Status: current except items marked ◆ — GM revised MRPs in Oct 2026, so ◆ items may bill slightly higher. Final rate is as billed by Electric Hub. Catalogue last updated 8 Dec 2026.';
+var PRICE_NOTE='Rates incl. GST. Polycab house wires: list w.e.f. 27 Nov 2026, retailer rate per coil (any colour — mention colour in order note). GM: DBP, GST inclusive (list effective Apr 2026; FR Gold wires: 19 Nov 2026 list, LP -40%, any colour — mention colour in order note). Status: current except items marked ◆ — GM revised MRPs in Oct 2026, so ◆ items may bill slightly higher. Final rate is as billed by Electric Hub. Catalogue last updated 8 Dec 2026.';
 var CDN='https://gmmodular.com/public/live/products/product_thumb/';
 var IMGMAP={};
 var BEST={},P=[],FAMS=[],cart={},sel={},openFam={},selw={},selc={},sela={};
@@ -472,6 +472,7 @@ function buildFamilies(){
     f.vars.forEach(function(v){if(seen[v._a+'|'+v._b]>1&&v._b.indexOf(v[0])<0)v._b=v._b+' · '+v[0]});
     if(order2.length>1)f.amps=order2;
     if(f.amps&&f.grp==='Polycab Wires'){f.defA=f.amps.filter(function(a){return a.indexOf('1.5')===0})[0]||f.amps[0];}
+    if(f.amps&&f.name==='FR Gold Wire'){f.defA=f.amps.filter(function(a){return a.indexOf('1.5')===0})[0]||f.amps[0];f.defCode='30GMW9003E5--FT';}
     if(f.amps&&f.grp==='Fans'){ /* open on the usual sweep, not the smallest */
       var want=/Ceiling/.test(f.c2)?'1200 mm':/Ventilating/.test(f.c2)?'150 mm':'400 mm';
       f.defA=f.amps.filter(function(a){return a.indexOf(want)===0})[0];
@@ -525,6 +526,7 @@ function selVar(f){
     var a=sela[f.k]; if(!a||f.amps.indexOf(a)<0)a=f.defA||f.amps[0];
     if(idx!=null&&f.vars[idx]&&f.vars[idx]._a===a)return f.vars[idx];
     var pool=f.vars.filter(function(v){return v._a===a});
+    if(!sela[f.k]&&f.defCode){var di=pool.findIndex(function(v){return v[0]===f.defCode});if(di>-1)return pool[di]}
     var pi=pool.findIndex(function(v){return imgFor(v)}); return pool[pi>-1?pi:0];
   }
   if(idx!=null&&f.vars[idx])return f.vars[idx];
@@ -623,7 +625,7 @@ function chips(id,vals,key,counts){
 }
 var GM_ALIAS={skt:'socket',skts:'socket',soket:'socket',sw:'switch',reg:'regulator',dim:'dimmer',dimm:'dimmer',bellpush:'bell',fuseunit:'fuse',
  pankha:'fan',pankhe:'fan',batti:'light',ghanti:'bell',taar:'wire',tar:'wire',patti:'strip',kala:'black',safed:'white',garam:'3000k',warm:'3000k',thanda:'6500k',cool:'6500k',holder:'holder',plug:'socket',board:'plate',box:'box',bulb:'bulb',tube:'batten',chok:'driver',driver:'driver'};
-function normQuery(q){return String(q||'').toLowerCase().replace(/(\d+(?:\.\d+)?)\s*watts?\b/g,'$1w').replace(/(\d+)\s*modules?\b/g,'$1m').replace(/(\d+)\s*amps?\b/g,'$1a').replace(/\b[bcd](\d{1,3})\b/g,'$1a').replace(/\s+/g,' ').trim()}
+function normQuery(q){return String(q||'').toLowerCase().replace(/\b(45|90|180)\s*m\b/g,'$1 m').replace(/(\d+(?:\.\d+)?)\s*watts?\b/g,'$1w').replace(/(\d+)\s*modules?\b/g,'$1m').replace(/(\d+)\s*amps?\b/g,'$1a').replace(/\b[bcd](\d{1,3})\b/g,'$1a').replace(/\s+/g,' ').trim()}
 var GM_VOCAB=null;
 function vocab(){if(GM_VOCAB)return GM_VOCAB;GM_VOCAB={};FAMS.forEach(function(f){f.vars.forEach(function(p){[p[3],p[4],p[2],p[5],p[1]].join(' ').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(w)GM_VOCAB[w]=1})})});return GM_VOCAB}
 function normTok(t){t=t.toLowerCase().replace(/^(\d+)(a|amps?)$/,'$1amp').replace(/^(\d+)w(att)?s?$/,'$1watt').replace(/^(\d+)kw$/,'$1kw');return GM_ALIAS[t]||t}
