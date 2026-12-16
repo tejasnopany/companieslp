@@ -9,9 +9,9 @@
      price lists/catalogues live in img/v3/; unverified rows show a clean placeholder. -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="GM Modular retailer order form — Electric Hub, Motihari. Search by item or code, add to order, send on WhatsApp.">
+<meta name="description" content="GM Modular and Polycab retailer order form — Electric Hub, Motihari. Search by item or code, add to order, send on WhatsApp.">
 <meta name="theme-color" content="#ffffff"><script>try{var _s=localStorage.getItem('eh-theme');if(!_s)_s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=_s;if(_s=='dark')document.currentScript.previousElementSibling.content='#101216'}catch(e){}</script>
-<title>GM Modular – Electric Hub, Motihari · Retailer Order</title>
+<title>Electric Hub, Motihari · GM Modular + Polycab Retailer Order</title>
 <style>
 :root{--red:#d3122f;--red-dk:#a50e26;--ink:#16181d;--mut:#68707c;--bg:#f4f5f7;--card:#fff;--line:#e4e7ec;--ok:#1c9d57;--amber:#9a6a12;--amberbg:#fff6df;--chip:#eef0f3;--r:16px;--shadow:0 1px 2px rgba(16,18,22,.05),0 6px 18px rgba(16,18,22,.05)}
 *{box-sizing:border-box}
@@ -163,11 +163,15 @@ footer .fbtns a{border:1.5px solid var(--line);background:var(--card);border-rad
 [data-theme="dark"] .note{border-color:#5a4a1f;color:#e8d9a0}[data-theme="dark"] .note button{color:#e8d9a0}
 [data-theme="dark"] .apills button{background:#3a1620;color:#ff9dab}
 [data-theme="dark"] .noph{background:#22262d;color:#6b7480}
+.polyph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(150deg,#123a6d,#0a2547);color:#fff;text-align:center;padding:10px}
+.polyph b{font-size:19px;letter-spacing:.14em;display:block}
+.polyph span{font-size:11px;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
+#brand{padding-bottom:0}
 </style></head><body>
 <header class="top">
   <div class="wrap topin">
     <img src="gm-logo.png" alt="GM Modular" class="gml">
-    <div class="tt"><h1>GM Modular – Electric Hub, Motihari</h1><p>Retailer order · Main Road, Motihari</p></div>
+    <div class="tt"><h1>Electric Hub, Motihari</h1><p>GM Modular + Polycab · Retailer order · Main Road</p></div>
     <div class="tbtns">
       <a class="hide-m" href="../">Price lists</a>
       <a href="tel:+918310462391">Call</a>
@@ -181,15 +185,16 @@ footer .fbtns a{border:1.5px solid var(--line);background:var(--card);border-rad
 <div class="bar">
   <div class="wrap barin">
     <div class="srch">
-      <div class="swrap"><span class="sic">⌕</span><input id="q" type="search" placeholder="Search: pankha, batti, C16 MCB, code…" autocomplete="off" aria-label="Search items"><button class="clr" id="clr" type="button" aria-label="Clear search">✕</button></div>
+      <div class="swrap"><span class="sic">⌕</span><input id="q" type="search" placeholder="Search: pankha, batti, Polycab taar 1.5, C16 MCB…" autocomplete="off" aria-label="Search items"><button class="clr" id="clr" type="button" aria-label="Clear search">✕</button></div>
       <button type="button" id="fbtn" aria-label="Sort and filter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Sort &amp; Filter</span><b id="fcount"></b></button>
     </div>
     <div class="sub"><span id="cnt"></span><span class="gst">Rates incl. GST · final as billed</span></div>
+    <div class="chips" id="brand" aria-label="Filter by brand"></div>
     <div class="tiles" id="rg" aria-label="Product category"></div><div class="apills" id="apills"></div>
     <div class="chips" id="ct" aria-label="Filter by category"></div>
   </div>
 </div>
-<nav class="wrap quick" aria-label="Popular searches"><span>Popular:</span><button type="button" data-qs="Cuba switch">Cuba switch</button><button type="button" data-qs="MCB">MCB</button><button type="button" data-qs="pankha">Pankha</button><button type="button" data-qs="batti">Batti / LED</button><button type="button" data-qs="plate 6M">Plate 6M</button><button type="button" data-qs="ghanti">Ghanti</button><button type="button" data-qs="wire">Wire</button></nav>
+<nav class="wrap quick" aria-label="Popular searches"><span>Popular:</span><button type="button" data-qs="Cuba switch">Cuba switch</button><button type="button" data-qs="MCB">MCB</button><button type="button" data-qs="pankha">Pankha</button><button type="button" data-qs="batti">Batti / LED</button><button type="button" data-qs="plate 6M">Plate 6M</button><button type="button" data-qs="ghanti">Ghanti</button><button type="button" data-qs="polycab taar">Polycab taar</button><button type="button" data-qs="wire">Wire</button></nav>
 <div id="status" class="wrap"><div class="list" id="skel"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
 <main class="wrap list" id="list" aria-live="polite"></main>
 <footer class="wrap">
@@ -205,11 +210,11 @@ footer .fbtns a{border:1.5px solid var(--line);background:var(--card);border-rad
          imgmap.json {code:{i,k}} — i: CDN filename (exact/family/sibling) or local path img/v2/*.webp (local) or null (empty);
                         k: exact|family|sibling|local|empty (sibling+local cards carry a "Range style photo" tag). */
 var WA='918310462391', ACCESS_KEY='5fcadb36-f990-4e61-94e3-00e8642ea504', ENDPOINT='https://api.web3forms.com/submit';
-var PRICE_NOTE='Rates: GM DBP, GST inclusive (list effective Apr 2026; FR Gold wires: 19 Nov 2026 list, LP -40%). Status: current except items marked ◆ — GM revised MRPs in Oct 2026, so ◆ items may bill slightly higher. Final rate is as billed by Electric Hub. Catalogue last updated 8 Dec 2026.';
+var PRICE_NOTE='Rates incl. GST. Polycab house wires: list w.e.f. 27 Nov 2026, retailer rate per coil (any colour — mention colour in order note). GM: DBP, GST inclusive (list effective Apr 2026; FR Gold wires: 19 Nov 2026 list, LP -40%). Status: current except items marked ◆ — GM revised MRPs in Oct 2026, so ◆ items may bill slightly higher. Final rate is as billed by Electric Hub. Catalogue last updated 8 Dec 2026.';
 var CDN='https://gmmodular.com/public/live/products/product_thumb/';
 var IMGMAP={};
 var BEST={},P=[],FAMS=[],cart={},sel={},openFam={},selw={},selc={},sela={};
-var st={rg:'All',ct:'All',q:'',lim:40,srt:'0',pr:'all',col:'all',inc:false};
+var st={rg:'All',ct:'All',q:'',lim:40,srt:'0',pr:'all',col:'all',inc:false,brand:'All'};
 try{cart=JSON.parse(localStorage.getItem('ehgm_cart')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('ehgm_cart',JSON.stringify(cart))}catch(e){}}
 function inr(n){return '₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
@@ -236,9 +241,10 @@ function imgErr(el){
   el.parentNode.insertAdjacentHTML('afterbegin',NOPH);el.remove();
 }
 function kindFor(p){var m=IMGMAP[p[0]];return m?m.k:'empty'}
-var GROUPS=[['All','▦'],['Cuba','🎛️'],['Four Five','🔲'],['GX','🔳'],['Lights','💡'],['Accessories','🔌'],['Fans','<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-.12em"><path d="M3 4h18"/><path d="M12 4v4"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><path d="M10.5 10C7 10 3.5 11 2.5 12.2c2.5.6 6 .3 8.3-1"/><path d="M13.5 10c3.5 0 7 1 8 2.2-2.5.6-6 .3-8.3-1"/><path d="M12 11.6v3.4"/><path d="M10 16h4"/></svg>'],['Appliances','🍳'],['MCB & Switchgear','⚡']];
+var GROUPS=[['All','▦'],['Cuba','🎛️'],['Four Five','🔲'],['GX','🔳'],['Lights','💡'],['Accessories','🔌'],['Fans','<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-.12em"><path d="M3 4h18"/><path d="M12 4v4"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><path d="M10.5 10C7 10 3.5 11 2.5 12.2c2.5.6 6 .3 8.3-1"/><path d="M13.5 10c3.5 0 7 1 8 2.2-2.5.6-6 .3-8.3-1"/><path d="M12 11.6v3.4"/><path d="M10 16h4"/></svg>'],['Appliances','🍳'],['MCB & Switchgear','⚡'],['Polycab Wires','🧵']];
 function grpOf(p){
   var r=p[1],c=p[2]||'',n=p[3]||'';
+  if(r==='Polycab')return 'Polycab Wires';
   if(c!=='Mini MCBs'&&/MCB|RCCB|Isolator|Switchgear|Fuse/i.test(c))return 'MCB & Switchgear';
   if(r==='LED')return 'Lights';
   if(c==='Fans'||(r==='GM Electricals'&&/\bfan\b/i.test(n)&&!/box/i.test(n)))return 'Fans';
@@ -250,6 +256,7 @@ function grpOf(p){
 }
 function subOf(p,g){
   var r=p[1],c=p[2]||'',n=p[3]||'';
+  if(g==='Polycab Wires')return 'House Wires';
   if(g==='Lights'){
     var t=c+' '+n;
     if(/panel/i.test(t))return 'Panel Lights';
@@ -298,6 +305,12 @@ function seriesVariant(p){var a=ampOf(p);return ((serLab(p[4])||'Standard').repl
 function fanKey(range,base){return 'merge|fan|'+range+'|'+base.toLowerCase()}
 function mergeInfo(p){
   var n=p[3]||'',r=p[1],c=p[2]||'',m,li;
+  /* Polycab house wires (added 16 Dec 2026): one card per family, size
+     selector, coil length fixed per family. Rates are the existing
+     retailer rates from order/products.json (Polycab list w.e.f.
+     27 Nov 2026); rows are code-less in that source, so the POLY- id is
+     an internal cart key, not a Polycab item code. */
+  if(r==='Polycab'&&p[14])return mInfo('merge|polycab|'+p[14].fam.toLowerCase(),p[14].fam,p[14].size,p[14].u,{range:'Polycab',cat:'House Wires',sub:p[4],grp:'Polycab Wires',c2:'House Wires',vsort:parseFloat(p[14].size)});
   /* Fans: older ERP listings of a model that is also in the fan list.
      The ERP code is kept as its own row (labelled by code), never dropped. */
   if(r==='GM Electricals'&&c==='Fans'){
@@ -458,6 +471,7 @@ function buildFamilies(){
     f.vars.forEach(function(v){var kk=v._a+'|'+v._b;seen[kk]=(seen[kk]||0)+1});
     f.vars.forEach(function(v){if(seen[v._a+'|'+v._b]>1&&v._b.indexOf(v[0])<0)v._b=v._b+' · '+v[0]});
     if(order2.length>1)f.amps=order2;
+    if(f.amps&&f.grp==='Polycab Wires'){f.defA=f.amps.filter(function(a){return a.indexOf('1.5')===0})[0]||f.amps[0];}
     if(f.amps&&f.grp==='Fans'){ /* open on the usual sweep, not the smallest */
       var want=/Ceiling/.test(f.c2)?'1200 mm':/Ventilating/.test(f.c2)?'150 mm':'400 mm';
       f.defA=f.amps.filter(function(a){return a.indexOf(want)===0})[0];
@@ -534,8 +548,9 @@ function isNew(f){return f.vars.some(function(v){return /\bNEW\b/.test(v[3])})}
 function cardHtml(f,fi){
   var p=selVar(f),id=p[0],q=cart[id]||0,src=imgFor(p),m=IMGMAP[id]||{};
   var alt=cleanName(p[3])+(p[5]?' · '+(p[2]==='Fans'?p[5]:colLabel(p[5])):'');
-  var pic='<div class="pic">'+(src?'<img class="ph" loading="lazy" decoding="async" '+imgAttrs(src)+' alt="'+esc(alt)+'" onerror="imgErr(this)">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
-  var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span>'+(p[6]?'<span class="lb">MRP <s>'+inr(p[6])+'</s></span>':''):'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
+  var isPoly=p[1]==='Polycab';
+  var pic='<div class="pic">'+(isPoly?'<div class="polyph"><div><b>POLYCAB</b><span>House Wire · '+esc(p[14]?p[14].u:'')+'</span></div></div>':src?'<img class="ph" loading="lazy" decoding="async" '+imgAttrs(src)+' alt="'+esc(alt)+'" onerror="imgErr(this)">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
+  var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span>'+(p[6]?'<span class="lb">'+(isPoly?'LP ':'MRP ')+'<s>'+inr(p[6])+'</s></span>':''):'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
   var pills='<div class="pills">'+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+(p[9]===1?'<span class="pill warn">◆ price may vary</span>':'')+(p[9]===2?'<span class="pill warn">Approx. · confirm on billing</span>':'')+(isNew(f)?'<span class="pill">New</span>':'')+'</div>';
   var cols='';
   if(f.amps){
@@ -551,10 +566,10 @@ function cardHtml(f,fi){
   var codes='';
   if(f.vars.length>1){
     codes='<button type="button" class="morecodes" data-tog="'+esc(f.k)+'">'+(openFam[f.k]?'Hide codes':'Show all '+f.vars.length+' codes')+'</button>'+
-    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=(f.amps?v._a+' · ':'')+v._b;return '<div class="cv"><span><b>'+esc(vl)+'</b> · '+esc(v[0])+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):'')+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
+    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=(f.amps?v._a+' · ':'')+v._b;return '<div class="cv"><span><b>'+esc(vl)+'</b>'+(v[1]==='Polycab'?'':' · '+esc(v[0]))+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):(v[14]?esc(v[14].u):''))+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
   }
   return '<article class="card'+(q?' in':'')+(openFam[f.k]?' open':'')+'">'+pic+'<div class="body"><div class="nm">'+esc(cleanName(f.name))+'</div>'+meta+note+cols+'<div class="pr">'+pr+'</div>'+pills+'</div>'+
-   '<div class="act"><span class="code">'+esc(id)+(p[8]?'<br>Pack '+esc(p[8]):'')+'</span><span class="q" data-qfor="'+esc(id)+'">'+qhtml(id,q)+'</span></div>'+codes+'</article>';
+   '<div class="act"><span class="code">'+(isPoly?esc(p[14].size)+'<br>'+esc(p[14].u):esc(id)+(p[8]?'<br>Pack '+esc(p[8]):''))+'</span><span class="q" data-qfor="'+esc(id)+'">'+qhtml(id,q)+'</span></div>'+codes+'</article>';
 }
 var PR={u100:[0,100],m500:[100,500],m2k:[500,2000],o2k:[2000,1e12]};
 var PRL={all:'Any price',u100:'Under ₹100',m500:'₹100–500',m2k:'₹500–2,000',o2k:'Over ₹2,000'};
@@ -613,7 +628,9 @@ var GM_VOCAB=null;
 function vocab(){if(GM_VOCAB)return GM_VOCAB;GM_VOCAB={};FAMS.forEach(function(f){f.vars.forEach(function(p){[p[3],p[4],p[2],p[5],p[1]].join(' ').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(w)GM_VOCAB[w]=1})})});return GM_VOCAB}
 function normTok(t){t=t.toLowerCase().replace(/^(\d+)(a|amps?)$/,'$1amp').replace(/^(\d+)w(att)?s?$/,'$1watt').replace(/^(\d+)kw$/,'$1kw');return GM_ALIAS[t]||t}
 function gmOsa(a,b){if(a===b)return 0;var m=a.length,n=b.length;if(Math.abs(m-n)>1)return 2;var d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++){var c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+c)}return d[m][n]}
+function brandOf(f){return f.range==='Polycab'?'Polycab':'GM'}
 function famMatch(f){
+  if(st.brand&&st.brand!=='All'&&brandOf(f)!==st.brand)return false;
   if(st.rg!=='All'&&f.grp!==st.rg)return false;
   if(st.ct!=='All'&&f.c2!==st.ct)return false;
   if(st.inc&&!f.vars.some(function(v){return cart[v[0]]}))return false;
@@ -657,7 +674,11 @@ function applySearchSelection(fams){
   });
 }
 function draw(){
-  var rgC={All:FAMS.length}; FAMS.forEach(function(f){rgC[f.grp]=(rgC[f.grp]||0)+1});
+  var bel=document.getElementById('brand');
+  if(bel){var bc={All:FAMS.length,GM:0,Polycab:0};FAMS.forEach(function(f){bc[brandOf(f)]++});
+    bel.innerHTML=[['All','All brands'],['GM','GM Modular'],['Polycab','Polycab']].map(function(x){return '<button type="button" class="'+(st.brand===x[0]?'on':'')+'" data-b="'+x[0]+'" aria-pressed="'+(st.brand===x[0])+'">'+x[1]+'<span class="n">'+bc[x[0]]+'</span></button>'}).join('');
+    bel.onclick=function(e){var b=e.target.closest('button');if(!b)return;st.brand=b.dataset.b;st.rg='All';st.ct='All';st.lim=40;draw();window.scrollTo({top:0})};}
+  var rgC={All:0}; FAMS.forEach(function(f){if(st.brand==='All'||brandOf(f)===st.brand){rgC.All++;rgC[f.grp]=(rgC[f.grp]||0)+1}});
   tiles(rgC);
   var bf=FAMS.filter(function(f){return st.rg==='All'||f.grp===st.rg});
   var ctC={}; bf.forEach(function(f){ctC[f.c2]=(ctC[f.c2]||0)+1});
@@ -676,11 +697,11 @@ function draw(){
   var stEl=document.getElementById('status'); stEl.style.display='none';
   var h='';
   f.slice(0,st.lim).forEach(function(fam,i){h+=cardHtml(fam,i)});
-  if(!f.length)h='<div class="empty"><b>Kuch nahi mila — no items match.</b><br>Try pankha, batti, ghanti, C16 MCB, plate 6M, or an item code.<div class="sugg">'+['pankha','batti','ghanti','C16 MCB','plate 6M','Cuba switch'].map(function(s){return '<button type="button" data-sugg="'+s+'">'+s+'</button>'}).join('')+'</div><br><button type="button" class="more" id="cf">Clear search &amp; filters</button></div>';
+  if(!f.length)h='<div class="empty"><b>Kuch nahi mila — no items match.</b><br>Try pankha, batti, ghanti, Polycab taar 1.5, C16 MCB, plate 6M, or an item code.<div class="sugg">'+['pankha','batti','ghanti','polycab taar','C16 MCB','plate 6M','Cuba switch'].map(function(s){return '<button type="button" data-sugg="'+s+'">'+s+'</button>'}).join('')+'</div><br><button type="button" class="more" id="cf">Clear search &amp; filters</button></div>';
   if(f.length>st.lim)h+='<button type="button" class="more" id="more">Show more ('+(f.length-st.lim)+' left)</button>';
   document.getElementById('list').innerHTML=h;
   var m=document.getElementById('more'); if(m)m.onclick=function(){st.lim+=60;draw()};
-  var cf=document.getElementById('cf'); if(cf)cf.onclick=function(){st.q='';st.rg='All';st.ct='All';st.srt='0';st.pr='all';st.col='all';st.inc=false;document.getElementById('q').value='';document.getElementById('clr').classList.remove('on');st.lim=40;draw()};
+  var cf=document.getElementById('cf'); if(cf)cf.onclick=function(){st.q='';st.rg='All';st.ct='All';st.brand='All';st.srt='0';st.pr='all';st.col='all';st.inc=false;document.getElementById('q').value='';document.getElementById('clr').classList.remove('on');st.lim=40;draw()};
   document.querySelectorAll('[data-sugg]').forEach(function(b){b.onclick=function(){setSearch(b.dataset.sugg)}});
   bar();
 }
@@ -713,10 +734,10 @@ document.getElementById('list').addEventListener('change',function(e){
 var _dt;
 document.getElementById('q').addEventListener('input',function(e){
   document.getElementById('clr').classList.toggle('on',!!e.target.value);
-  clearTimeout(_dt);_dt=setTimeout(function(){st.q=e.target.value;if(st.q.trim()){st.rg='All';st.ct='All'}st.lim=40;draw()},130);
+  clearTimeout(_dt);_dt=setTimeout(function(){st.q=e.target.value;if(st.q.trim()){st.rg='All';st.ct='All';st.brand='All'}st.lim=40;draw()},130);
 });
 document.getElementById('clr').onclick=function(){document.getElementById('q').value='';st.q='';this.classList.remove('on');st.lim=40;draw();document.getElementById('q').focus()};
-function setSearch(v){var q=document.getElementById('q');q.value=v;st.q=v;st.rg='All';st.ct='All';st.lim=40;document.getElementById('clr').classList.toggle('on',!!v);draw();window.scrollTo({top:0})}
+function setSearch(v){var q=document.getElementById('q');q.value=v;st.q=v;st.rg='All';st.ct='All';st.brand='All';st.lim=40;document.getElementById('clr').classList.toggle('on',!!v);draw();window.scrollTo({top:0})}
 document.querySelectorAll('[data-qs]').forEach(function(b){b.onclick=function(){setSearch(b.dataset.qs)}});
 
 function byId(id){return P.filter(function(x){return x[0]===id})[0]}
@@ -746,7 +767,7 @@ function book(){var sh=document.getElementById('sheet'),pn=document.getElementBy
 document.getElementById('ob').onclick=book;
 function oid(){var d=new Date();return 'EH'+String(d.getFullYear()).slice(2)+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 function review(){var s=sum(),sh=document.getElementById('sheet'),pn=document.getElementById('pane'),sv={};try{sv=JSON.parse(localStorage.getItem('ehgm_shop')||'{}')}catch(e){}
- var h='<h2>Your order</h2>'+s.L.map(function(l){return '<div class="ln"><span>'+esc(cleanName(l.p[3]))+(l.p[5]?' ('+esc(l.p[5])+')':'')+'<br><small style="color:var(--mut)">'+esc(l.p[0])+'</small><br><span class="qq"><button type="button" data-ql="-1" data-id="'+esc(l.p[0])+'" aria-label="Decrease">−</button><b>'+l.q+'</b><button type="button" data-ql="1" data-id="'+esc(l.p[0])+'" aria-label="Increase">+</button></span></span><span style="text-align:right">'+(l.p[7]!=null?inr(l.q*l.p[7]):'—')+'<br><button type="button" class="rm" data-rm="'+esc(l.p[0])+'">✕ Remove</button></span></div>'}).join('')
+ var h='<h2>Your order</h2>'+s.L.map(function(l){return '<div class="ln"><span>'+esc(cleanName(l.p[3]))+(l.p[5]?' ('+esc(l.p[5])+')':'')+(l.p[1]==='Polycab'?'':'<br><small style="color:var(--mut)">'+esc(l.p[0])+'</small>')+'<br><span class="qq"><button type="button" data-ql="-1" data-id="'+esc(l.p[0])+'" aria-label="Decrease">−</button><b>'+l.q+'</b><button type="button" data-ql="1" data-id="'+esc(l.p[0])+'" aria-label="Increase">+</button></span></span><span style="text-align:right">'+(l.p[7]!=null?inr(l.q*l.p[7]):'—')+'<br><button type="button" class="rm" data-rm="'+esc(l.p[0])+'">✕ Remove</button></span></div>'}).join('')
  +'<div class="tot"><span>Total (items with rate)</span><span>'+inr(s.t)+'</span></div>'+(s.u?'<small style="color:var(--mut)">'+s.u+' item(s) have no listed rate; billed at Electric Hub rate.</small>':'')
  +sgHtml(s.L)+'<label for="sn">Shop name *</label><input id="sn" autocomplete="organization" value="'+esc(sv.sn||'')+'"><label for="pn">Your name</label><input id="pn" autocomplete="name" value="'+esc(sv.pn||'')+'"><label for="ph">Phone (WhatsApp) *</label><input id="ph" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" value="'+esc(sv.ph||'')+'"><label for="tw">Town / area</label><input id="tw" value="'+esc(sv.tw||'')+'"><label for="nt">Note (optional)</label><textarea id="nt" rows="2"></textarea>'
  +'<button type="button" class="btn alt" id="sendwa">Send order on WhatsApp</button>'+(ACCESS_KEY?'<button type="button" class="btn" id="sendem">Send order by email</button>':'')+'<button type="button" class="btn ghost" id="cl2">Back</button><button type="button" class="btn ghost" id="clr2">Clear order</button>';
@@ -754,11 +775,11 @@ function review(){var s=sum(),sh=document.getElementById('sheet'),pn=document.ge
  pn.onclick=function(e){var r=e.target.closest('[data-rm],[data-ql]');if(r){var id0=r.dataset.id||r.dataset.rm;if(r.dataset.rm)delete cart[id0];else{var nq=(cart[id0]||0)+parseInt(r.dataset.ql);if(nq>0)cart[id0]=nq;else delete cart[id0]}save();draw();if(Object.keys(cart).length)review();else sh.classList.remove('on');return}var b=e.target.closest('[data-sg]');if(!b)return;var id=b.dataset.sg;if(b.dataset.t==='range'){var l=s.L.filter(function(l){return l.p[3]===byId(id)[3]&&l.p[5]===byId(id)[5]&&l.p[1]!==byId(id)[1]})[0];if(l)delete cart[l.p[0]]}cart[id]=parseInt(b.dataset.q)||1;save();draw();review()};
  function get(){var o={sn:v('sn'),pn:v('pn'),ph:v('ph'),tw:v('tw'),nt:v('nt')};if(!o.sn||!o.ph){alert('Please enter shop name and phone.');return null}var d=o.ph.replace(/\D/g,'');if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);if(!/^[6-9]\d{9}$/.test(d)){alert('Please enter a correct 10-digit mobile number.');document.getElementById('ph').focus();return null}o.ph=d;try{localStorage.setItem('ehgm_shop',JSON.stringify(o))}catch(e){}return o}
  function v(i){return document.getElementById(i).value.trim()}
- function txt(o,id){var t='*GM Modular order '+id+'* (Electric Hub)\n'+o.sn+(o.pn?' - '+o.pn:'')+'\n'+o.ph+(o.tw?', '+o.tw:'')+'\n\n';s.L.forEach(function(l,i){t+=(i+1)+'. '+cleanName(l.p[3])+(l.p[5]?' ('+l.p[5]+')':'')+' ['+l.p[0]+'] x '+l.q+(l.p[7]!=null?' @ '+l.p[7]:'')+'\n'});t+='\nTotal pcs '+s.n+(s.t?', listed value '+inr(s.t):'');if(o.nt)t+='\nNote: '+o.nt;return t}
+ function txt(o,id){var t='*Electric Hub order '+id+'* (GM Modular + Polycab)\n'+o.sn+(o.pn?' - '+o.pn:'')+'\n'+o.ph+(o.tw?', '+o.tw:'')+'\n\n';s.L.forEach(function(l,i){t+=(i+1)+'. '+cleanName(l.p[3])+(l.p[5]?' ('+l.p[5]+')':'')+(l.p[1]==='Polycab'?'':' ['+l.p[0]+']')+' x '+l.q+(l.p[7]!=null?' @ '+l.p[7]:'')+'\n'});t+='\nTotal pcs '+s.n+(s.t?', listed value '+inr(s.t):'');if(o.nt)t+='\nNote: '+o.nt;return t}
  document.getElementById('sendwa').onclick=function(){var o=get();if(!o)return;var id=oid();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt(o,id)),'_blank');pend(id,o)};
  function pend(id,o){pn.innerHTML='<h2>Complete sending in WhatsApp</h2><p>WhatsApp has opened with order <b>'+id+'</b> typed out. Press Send there, then come back here and confirm. Your order is kept until you confirm - nothing is recorded yet.</p><button type="button" class="btn alt" id="sentok">I have sent it in WhatsApp ✅</button><button type="button" class="btn ghost" id="sentno">Not sent yet - back to my order</button>';document.getElementById('sentok').onclick=function(){addOrder(id,o,s);fin(id)};document.getElementById('sentno').onclick=function(){review()}}
  var em=document.getElementById('sendem');if(em)em.onclick=function(){var o=get();if(!o)return;var id=oid();em.disabled=true;em.textContent='Sending…';
-  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ACCESS_KEY,subject:'GM order '+id+' - '+o.sn,from_name:o.sn,message:txt(o,id)})}).then(function(r){return r.json()}).then(function(j){if(j.success){addOrder(id,o,s);fin(id)}else throw 0}).catch(function(){em.disabled=false;em.textContent='Send order by email';alert('Could not send. Use WhatsApp instead.')})};
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ACCESS_KEY,subject:'Electric Hub order '+id+' - '+o.sn,from_name:o.sn,message:txt(o,id)})}).then(function(r){return r.json()}).then(function(j){if(j.success){addOrder(id,o,s);fin(id)}else throw 0}).catch(function(){em.disabled=false;em.textContent='Send order by email';alert('Could not send. Use WhatsApp instead.')})};
  function fin(id){cart={};save();pn.innerHTML='<h2>Order sent ✅</h2><p>Order '+id+' has been sent to Electric Hub. We will confirm on WhatsApp.</p><button type="button" class="btn ghost" id="vb">View order book</button><button type="button" class="btn" id="done">Done</button>';document.getElementById('vb').onclick=book;document.getElementById('done').onclick=function(){sh.classList.remove('on');draw()}}
  document.getElementById('cl2').onclick=function(){sh.classList.remove('on')};
  document.getElementById('clr2').onclick=function(){if(confirm('Clear the whole order?')){cart={};save();sh.classList.remove('on');draw()}}}
@@ -768,13 +789,13 @@ function load(){
   .then(function(rs){
     P=rs[0]; if(rs[1]&&rs[1].map)IMGMAP=rs[1].map;
     P.forEach(function(p){if(p[12])BEST[p[0]]=1});
-    document.getElementById('meta').textContent=P.length+' items · Cuba · Four Five · GX · LED · Fans · Switchgear · rates incl. GST';
+    document.getElementById('meta').textContent=P.length+' items · GM Modular + Polycab house wires · rates incl. GST';
     document.getElementById('fnote').textContent=PRICE_NOTE;
     var n=document.getElementById('pnote'); document.getElementById('pnotetx').textContent=PRICE_NOTE;
     try{if(sessionStorage.getItem('ehgm_note_off'))n.classList.remove('show')}catch(e){n.classList.add('show')}
     if(!sessionStorage.getItem('ehgm_note_off'))n.classList.add('show');
     buildFamilies();
-    document.getElementById('meta').textContent=P.length+' items · Cuba · Four Five · GX · LED · Fans · Switchgear · rates incl. GST';
+    document.getElementById('meta').textContent=P.length+' items · GM Modular + Polycab house wires · rates incl. GST';
     draw();
   }).catch(function(){
     var s2=document.getElementById('status');
