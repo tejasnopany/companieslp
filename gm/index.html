@@ -307,6 +307,8 @@ function subOf(p,g){
 function serLab(t){t=ampStrip(String(t||'')).replace(/\b(switches|switch|sockets|socket|mcbs?|& jacks)\b/ig,'').replace(/\s+module\b/ig,'M').replace(/\s{2,}/g,' ').trim();return t.replace(/\b[a-z]/g,function(m){return m.toUpperCase()})}
 function buildFamilies(){
   P=P.filter(function(p){return !(p[1]==='GX'&&/\b(axon|axela)\b/i.test(p[4]||''))});
+  /* Not stocked: switches with indicator, except bell push switches (16 Dec 2026). Standalone indicators and USB chargers stay. */
+  P=P.filter(function(p){return !(/switch with indicator/i.test(p[3]||'')&&!/bell/i.test(p[3]||''))});
   P.forEach(function(p){p._g=grpOf(p);p._c=subOf(p,p._g)});
   var map={},order=[];
   P.forEach(function(p){
