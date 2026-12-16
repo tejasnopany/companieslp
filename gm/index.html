@@ -295,14 +295,133 @@ function subOf(p,g){
   return c||'Other';
 }
 function serLab(t){t=ampStrip(String(t||'')).replace(/\b(switches|switch|sockets|socket|mcbs?|& jacks)\b/ig,'').replace(/\s+module\b/ig,'M').replace(/\s{2,}/g,' ').trim();return t.replace(/\b[a-z]/g,function(m){return m.toUpperCase()})}
+/* --- Merged cards (16 Dec 2026, local merge work) ---------------------------
+   One card per product, with size / sweep / module / pole / wattage as the
+   first selector (_a) and the actual rows in that size (colour, CCT, coil
+   length, code set) as the second (_b). Selectors are built only from rows
+   that exist, so no impossible combination can be picked, and every code
+   stays reachable. mergeInfo() returns the merged family for rows whose
+   size/duplicate is in the name or code; everything else keeps the earlier
+   grouping (LED by wattage, other ranges by series + rating). Genuinely
+   different models are NOT merged: different fan models (Excel 25/28/30 NR/35,
+   Aero360 vs Plus vs Popular, HS vs NS vs Pro, table vs wall vs pedestal),
+   Cuba vs FourFive vs GX, MCB vs RCCB/isolator/changeover, BLDC vs induction,
+   Flat vs Backlit panels, Arco numbers, doorbell designs, and the ambiguous
+   listings listed in the merge report. No code, price or product field is
+   changed here; this is display grouping only. */
+function mInfo(k,name,variant,row,opt){opt=opt||{};return {k:k,name:name,variant:variant,row:row,range:opt.range,cat:opt.cat,sub:opt.sub,grp:opt.grp,c2:opt.c2,vsort:opt.vsort}}
+function seriesVariant(p){var a=ampOf(p);return ((serLab(p[4])||'Standard').replace(/^(\d)/,'Standard $1'))+(a?' · '+a.toUpperCase().replace('AX','Ax'):'')}
+function fanKey(range,base){return 'merge|fan|'+range+'|'+base.toLowerCase()}
+function mergeInfo(p){
+  var n=p[3]||'',r=p[1],c=p[2]||'',m,li;
+  /* Fans: older ERP listings of a model that is also in the fan list.
+     The ERP code is kept as its own row (labelled by code), never dropped. */
+  if(r==='GM Electricals'&&c==='Fans'){
+    if(/^Tempest SP Farrata/.test(n))return mInfo(fanKey('Pedestal Fans','Tempest SP Farrata'),'Tempest SP Farrata','500 mm',p[0],{range:'Pedestal Fans',cat:'Fans',sub:'Pedestal Fans',grp:'Fans',c2:'Pedestal Fans',vsort:500});
+    if(/^Typhoon Farrata/.test(n))return mInfo(fanKey('Pedestal Fans','Typhoon Farrata'),'Typhoon Farrata','500 mm',p[0],{range:'Pedestal Fans',cat:'Fans',sub:'Pedestal Fans',grp:'Fans',c2:'Pedestal Fans',vsort:500});
+    if((m=/^Eco Air HS Plus (\d+)mm/.exec(n)))return mInfo(fanKey('Ventilating/Exhaust Fans','EcoAir HS Plus'),'EcoAir HS Plus',m[1]+' mm',p[0],{range:'Ventilating/Exhaust Fans',cat:'Fans',sub:'Ventilating/Exhaust Fans',grp:'Fans',c2:'Ventilating/Exhaust Fans',vsort:+m[1]});
+    if(/^Xenix 230mm Ultra Hs/i.test(n))return mInfo(fanKey('Ventilating/Exhaust Fans','Xenix Ultra HS'),'Xenix Ultra HS','230 mm',p[0],{range:'Ventilating/Exhaust Fans',cat:'Fans',sub:'Ventilating/Exhaust Fans',grp:'Fans',c2:'Ventilating/Exhaust Fans',vsort:230});
+    if(/^Xenix-R 18Inch/i.test(n))return mInfo(fanKey('Ventilating/Exhaust Fans','Xenix / Xenix-R Heavy Duty'),'Xenix / Xenix-R Heavy Duty','450 mm',p[0],{range:'Ventilating/Exhaust Fans',cat:'Fans',sub:'Ventilating/Exhaust Fans',grp:'Fans',c2:'Ventilating/Exhaust Fans',vsort:450});
+    return null; /* Xenix 150 HS Plus / 225 / 300 and Air Buddy Max HS PS: model not certain, left alone */
+  }
+  /* Fans: same model and fan type, different sweep. Type (range) is part of
+     the key, so a table fan never merges with the wall/pedestal version. */
+  if(c==='Fans'&&(m=/^(.+?)\s+(\d+)\s*mm$/.exec(n))){
+    var base=m[1],sweep=+m[2],variant=sweep+' mm',am;
+    if((am=/^(AirDeco|AirBreeze) (\d+)$/.exec(base))){base=am[1];variant=sweep+' mm ('+am[2]+')';} /* number is the sweep/RPM badge, same design and colours */
+    if(base==='Cabi Air')base='Cabin Air';
+    return mInfo(fanKey(r,base),base,variant,p[5]||p[0],{sub:p[4],vsort:sweep});
+  }
+  /* Cover plates, support frames and gang boxes: module size on one card.
+     (CM)/(LM)/(X5 plates) stay separate types. */
+  if((c==='Cover Plates'||c==='Surface & Gang Boxes')&&(m=/^(.+?(?:Cover Plate|Support Frame|gang box))\s+(\d.*)$/.exec(n))){
+    var b2=m[1],v2=m[2].trim(),sm;
+    if((sm=/^(.*?)\s+\((CM|LM|X5 plates)\)$/.exec(v2))){b2+=' ('+sm[2]+')';v2=sm[1];}
+    return mInfo('merge|'+r+'|'+c+'|'+b2.toLowerCase(),b2,v2,colLabel(p[5])||'Standard',{sub:p[4],vsort:/^1&2/.test(v2)?1.5:parseInt(v2)});
+  }
+  if(c==='Wires'&&(m=/^FR Gold Wire ([\d.]+) sq mm \(([^)]+)\), (\d+ m) coil$/.exec(n)))
+    return mInfo('merge|wires|fr gold','FR Gold Wire',m[1]+' sq mm ('+m[2]+')',m[3]+' coil',{sub:p[4],grp:'Accessories',c2:'Wires',vsort:parseFloat(m[1])});
+  if(c==='Casing'&&(m=/^(\d+\*\d+) Casing Capping Bit (.+)$/.exec(n)))
+    return mInfo('merge|casing','Casing Capping Bit',m[1]+' · '+m[2],'Standard',{grp:'Accessories',c2:'Casing',vsort:parseInt(m[1])});
+  /* Mini MCBs: pole + rating on one card per range. */
+  if(c==='Mini MCBs'&&(m=/^(\d+)A (SP|DP) Mini MCB$/.exec(n)))
+    return mInfo('merge|'+r+'|mini mcb','Mini MCB',m[2]+' · '+m[1]+'A',colLabel(p[5])||'Standard',{sub:'Mini MCBs',c2:'Mini MCBs',vsort:(m[2]==='SP'?0:1000)+(+m[1])});
+  if(r==='GM Electricals'){
+    if((m=/^MCB (\d+)A (.+)$/.exec(n)))return mInfo('merge|g-vault mcb','G-Vault MCB',m[2]+' · '+m[1]+'A','Standard',{sub:'G-Vault',grp:'MCB & Switchgear',c2:'G-Vault MCB',vsort:(/Single/.test(m[2])?0:/SPN/.test(m[2])?1000:2000)+(+m[1])+(/C Type/.test(m[2])?.5:0)});
+    if((m=/^Isolator (\d+)A (.+)$/.exec(n)))return mInfo('merge|isolator','G-Vault Isolator',m[2]+' · '+m[1]+'A','Standard',{sub:'G-Vault',grp:'MCB & Switchgear',c2:'Isolators',vsort:(/Double/.test(m[2])?0:/Triple/.test(m[2])?1000:2000)+(+m[1])});
+    if(c==='Switchgear Other'&&(m=/^(\d+)A\/240V~ Single Phase/.exec(n)))return mInfo('merge|g-vault changeover','Single Phase Automatic Changeover',m[1]+'A','Standard',{sub:'G-Vault',grp:'MCB & Switchgear',c2:'Changeovers',vsort:+m[1]});
+    if((m=/^(\d+)A\/(\d+V) Kit Kat Fuse Handle/.exec(n)))return mInfo('merge|kit kat handle','Kit Kat Fuse Handle',m[1]+'A · '+m[2],'Standard',{grp:'MCB & Switchgear',c2:'Fuses',vsort:+m[1]});
+    if((m=/^(\d+)A\/(\d+V) Kit Kat(?: Fuse)?$/.exec(n)))return mInfo('merge|kit kat fuse','Kit Kat Fuse',m[1]+'A · '+m[2],'Standard',{grp:'MCB & Switchgear',c2:'Fuses',vsort:(+m[1])+parseInt(m[2])/10000});
+    if((m=/^(\d+)A\/415V With Lugs Fuse Unit$/.exec(n)))return mInfo('merge|fuse unit lugs','Fuse Unit with Lugs (415V)',m[1]+'A','Standard',{sub:'G-Linc',grp:'MCB & Switchgear',c2:'Fuses',vsort:+m[1]});
+  }
+  /* Same switch/socket/jack/regulator split by a name variation. */
+  if(r==='Cuba'&&(n==='1 Way Switch'||/1 Way Switch Porcelain/.test(n)))
+    return mInfo('merge|cuba|1 way switch','1 Way Switch',/Porcelain/.test(n)?'Novo 1M · 20A Porcelain':seriesVariant(p),colLabel(p[5])||'Standard',{sub:'Switches',grp:'Cuba',c2:'Switches'});
+  if(r==='Cuba'&&/^6A & 16A Socket/.test(n))
+    return mInfo('merge|cuba|6-16 socket','6A & 16A Socket',/Shutter/.test(n)?'With Safety Shutter':'New',colLabel(p[5])||'Standard',{sub:'6A & 16A Socket 2 Module',grp:'Cuba',c2:'Sockets & Jacks',vsort:/Shutter/.test(n)?0:1});
+  if(r==='FourFive'&&/^6A & 16A Socket/.test(n)){
+    var mm=/^10AA([1-4])/.exec(p[0]);
+    return mInfo('merge|fourfive|6-16 socket','6A & 16A Socket',(mm?mm[1]:'2')+'M',colLabel(p[5])||'Standard',{sub:'6A & 16A Sockets 2 & 3 Module',grp:'Four Five',c2:'Sockets & Jacks',vsort:mm?+mm[1]:2});
+  }
+  if(r==='FourFive'&&(m=/^(\d) Line Jack, RJ-11 with PCB$/.exec(n)))
+    return mInfo('merge|fourfive|rj11','RJ-11 Telephone Jack with PCB',m[1]+' Line',colLabel(p[5])||'Standard',{sub:'RJ-11 Telephone Jacks - 1 Module',grp:'Four Five',c2:'Sockets & Jacks',vsort:+m[1]});
+  if(r==='GX'&&(m=/^(\d) Step Fan Regulator \(Full Rotary\)$/.exec(n)))
+    return mInfo('merge|gx|regulator','Fan Regulator (Full Rotary)',m[1]+' Step',colLabel(p[5])||'Standard',{sub:'Step Fan Regulators 1 & 2 Module',grp:'GX',c2:'Regulators & Dimmers',vsort:+m[1]});
+  if(/Gama Bell Push/.test(n))
+    return mInfo('merge|g-magic|gama bell push','Gama Bell Push','6A',p[0],{cat:'Other Accessories',grp:'Accessories',c2:'G-Magic'});
+  if(r==='G-Magic'&&(m=/^(Cuba G-Hoop Power Strip 2\+1|Play Batten Holder \*|Glossia Multi-tune Doorbell)\s*-\s*(.+)$/.exec(n)))
+    return mInfo('merge|g-magic|'+m[1].toLowerCase(),m[1],'Standard',m[2],{sub:p[4],grp:'Accessories',c2:'G-Magic'});
+  if(r!=='LED')return null;
+  li=ledInfo(p);
+  /* LED: shape/colour/3in1 and old+new code sets of the same model.
+     Where the same wattage exists in two code sets, the row is labelled by
+     its code so the retailer is ordering a known code, not a guess. */
+  if((m=/^Filo - (\d+(?:\.\d+)?)W Slim Panel Light - (Round|Square)(?: (Red|Green|Blue|Pink))?(?: \((\d{4})K\))?$/.exec(n)))
+    return mInfo('merge|led|filo panel','Filo - Slim Panel Light',m[2]+' · '+m[1]+'W',m[3]||(m[4]?(m[4]/1000)+'K':'Standard'),{cat:'Panel Lights',sub:'Panel Lights',grp:'Lights',c2:'Panel Lights',vsort:(m[2]==='Round'?0:100)+parseFloat(m[1])});
+  if((m=/^Filo Surface Ring - (Round|Square) (\d+)W$/.exec(n)))
+    return mInfo('merge|led|filo ring','Filo Surface Ring',m[1]+' · '+m[2]+'W','Standard',{cat:'Panel Lights',sub:'Panel Lights',grp:'Lights',c2:'Panel Lights',vsort:m[1]==='Round'?0:1});
+  if((m=/^Twilite(?: -)? (\d+\+\d+) Dual Panel Light - (Round|Square) (.+)$/.exec(n)))
+    return mInfo('merge|led|twilite','Twilite Dual Panel Light',m[2]+' · '+m[1],m[3],{cat:'Panel Lights',sub:'Panel Lights',grp:'Lights',c2:'Panel Lights',vsort:(m[2]==='Round'?0:100)+parseInt(m[1])});
+  if((m=/^Xzoro - (\d+)W LED Surface Light( - 3in1)?$/.exec(n)))
+    return mInfo('merge|led|xzoro','Xzoro - LED Surface Light',m[1]+'W'+(m[2]?' 3in1':''),m[2]?'3in1':(li.c?(li.c/1000)+'K':'Standard'),{cat:'Surface Lights',sub:'Surface Lights',grp:'Lights',c2:'Surface Lights',vsort:(+m[1])*2+(m[2]?1:0)});
+  if((m=/^G-Lo - (\d+)W LED Downlight( 3in1)?$/.exec(n)))
+    return mInfo('merge|led|g-lo','G-Lo - LED Downlight',m[1]+'W'+(m[2]?' 3in1':''),'Standard',{sub:'Panel Lights',grp:'Lights',c2:'Panel Lights',vsort:+m[1]});
+  if((m=/^Figo LED Floodlight - (\d+)W$/.exec(n)))
+    return mInfo('merge|led|figo','Figo LED Floodlight',m[1]+'W',p[0],{cat:'Flood Lights',sub:'Flood Lights',grp:'Lights',c2:'Flood Lights',vsort:+m[1]});
+  if(/^Figo Flood Light/.test(n)&&(m=/^20FL06(\d{3})3K/.exec(p[0]))) /* name has no wattage; code segment is 050/100/150, packs match the named listings */
+    return mInfo('merge|led|figo','Figo LED Floodlight',parseInt(m[1],10)+'W','3K · '+p[0],{cat:'Flood Lights',sub:'Flood Lights',grp:'Lights',c2:'Flood Lights',vsort:parseInt(m[1],10)});
+  if(/Fiesta Mini|Fiesta - \d+W Mini/.test(n))
+    return mInfo('merge|led|fiesta mini','Fiesta Mini - LED COB Downlight',li.w+'W',li.c?(li.c/1000)+'K':'Standard',{cat:'COB Lights',sub:'COB Lights',grp:'Lights',c2:'COB Lights',vsort:li.w});
+  if(/^Focal/.test(n)&&!/^Focal Air/.test(n)){
+    var fm=/K([A-Z]{2})FT$/.exec(p[0]);
+    return mInfo('merge|led|focal','Focal - LED COB',li.w+'W',/^20CB/.test(p[0])?((li.c?(li.c/1000)+'K':'')+(fm?' · '+fm[1]:'')):p[0],{cat:'COB Lights',sub:'COB Lights',grp:'Lights',c2:'COB Lights',vsort:li.w});
+  }
+  if((m=/^Roco - (\d+)W (?:LED )?Downlight(?: - Round (Pink|Green|Blue))?$/.exec(n)))
+    return mInfo('merge|led|roco','Roco - LED Downlight',m[1]+'W',m[2]||p[0],{cat:'Downlights',sub:'Downlights',grp:'Lights',c2:'Downlights',vsort:+m[1]});
+  if(/^Luna/.test(n)){
+    /* The newer Luna names all read "3W ... Round"; shape, wattage and CCT
+       are in the code (20SD05 R/S 03/06/12/18/24 3K/6K), the same code
+       pattern as Filo. Verify against the GM list before publishing. */
+    if((m=/^20SD05([RS])(\d{2})(\d)K/.exec(p[0])))return mInfo('merge|led|luna','Luna - LED Surface Light',(m[1]==='R'?'Round':'Square')+' · '+parseInt(m[2],10)+'W',m[3]+'K',{cat:'Surface Lights',sub:'Surface Lights',grp:'Lights',c2:'Surface Lights',vsort:(m[1]==='R'?0:100)+parseInt(m[2],10)});
+    return mInfo('merge|led|luna','Luna - LED Surface Light','3W (other listing)',p[0],{cat:'Surface Lights',sub:'Surface Lights',grp:'Lights',c2:'Surface Lights',vsort:200});
+  }
+  if(/^Odion LED Strip Light/.test(n)&&(m=/XXX(\dK|0[RGB])/.exec(p[0])))
+    return mInfo('merge|led|odion','Odion LED Strip Light - SMD 2835 - IP20','60W',{'0R':'Red','0G':'Green','0B':'Blue'}[m[1]]||m[1],{cat:'Strip & Rope Lights',sub:'Strip Lights',grp:'Lights',c2:'Strip Lights',vsort:60});
+  return null;
+}
 function buildFamilies(){
   P=P.filter(function(p){return !(p[1]==='GX'&&/\b(axon|axela)\b/i.test(p[4]||''))});
+  /* Tejas does not sell switches with indicator, except bell push switches.
+     Standalone indicators, USB chargers with indicator and the bell
+     indicator display unit stay. */
+  P=P.filter(function(p){return !(/switch with indicator/i.test(p[3]||'')&&!/bell/i.test(p[3]||''))});
   P.forEach(function(p){p._g=grpOf(p);p._c=subOf(p,p._g)});
   var map={},order=[];
   P.forEach(function(p){
-    var led=p[1]==='LED';
-    var k=led?[p[1],p[2],ledNormName(p[3]).toLowerCase(),p[4]].join('|'):[p[1],p[2],cleanName(ampStrip(p[3])).toLowerCase().replace(/^[\s&\/]+/,'')].join('|');
-    if(!map[k]){map[k]={k:k,range:p[1],cat:p[2],name:led?ledNormName(p[3]):ampStrip(p[3]),sub:led?p[4]:ampStrip(p[4]),vars:[],led:led};order.push(map[k]);}
+    var led=p[1]==='LED',mi=mergeInfo(p);p._mi=mi;
+    var k=mi?mi.k:led?[p[1],p[2],ledNormName(p[3]).toLowerCase(),p[4]].join('|'):[p[1],p[2],cleanName(ampStrip(p[3])).toLowerCase().replace(/^[\s&\/]+/,'')].join('|');
+    if(!map[k]){map[k]=mi?{k:k,range:mi.range||p[1],cat:mi.cat||p[2],name:mi.name,sub:mi.sub!=null?mi.sub:p[4],vars:[],led:led,special:true,grp:mi.grp,c2:mi.c2}
+                         :{k:k,range:p[1],cat:p[2],name:led?ledNormName(p[3]):ampStrip(p[3]),sub:led?p[4]:ampStrip(p[4]),vars:[],led:led};order.push(map[k]);}
     map[k].vars.push(p);map[k].grp=map[k].grp||p._g;map[k].c2=map[k].c2||p._c;
   });
   order.forEach(function(f){
@@ -311,22 +430,56 @@ function buildFamilies(){
       if(aw!==bw)return aw-bw;
       return String(a[5]||'').localeCompare(String(b[5]||''));
     });
-    if(f.led){
-      f.vars.forEach(function(v){var li=ledInfo(v);v._w=li.w;v._k=li.c;});
-      f.vars.sort(function(a,b){return (a._w||1e9)-(b._w||1e9)||(a._k||1e9)-(b._k||1e9)});
+    var order2=null;
+    if(f.special){
+      f.vars.forEach(function(v){v._a=v._mi.variant;v._b=v._mi.row||'Standard';v._vs=v._mi.vsort;});
+    }else if(f.led){
+      f.vars.forEach(function(v){var li=ledInfo(v);v._w=li.w;v._k=li.c;v._a=li.w!=null?li.w+'W':'Standard';v._vs=li.w;
+        v._b=(li.c?(li.c/1000)+'K':'')+(v[5]?((li.c?' · ':'')+v[5]):'')||'Standard';});
       f.watts=uniq(f.vars.map(function(v){return v._w}).filter(function(x){return x!=null})).sort(function(a,b){return a-b});
       f.ccts=uniq(f.vars.map(function(v){return v._k}).filter(function(x){return x!=null})).sort(function(a,b){return a-b});
-    }
-    if(!f.led){
+    }else{
       var subs=uniq(f.vars.map(function(v){return serLab(v[4])}));
-      f.vars.forEach(function(v){var a=ampOf(v);v._a=subs.length>1?((serLab(v[4])||'Standard').replace(/^(\d)/,'Standard $1'))+(a?' · '+a.toUpperCase().replace('AX','Ax'):''):(a||'Std')});
-      var al=uniq(f.vars.map(function(v){return v._a}));f.multi=subs.length>1;
-      if(al.length>1){
-        al.sort(function(a,b){if(subs.length>1)return a.localeCompare(b,undefined,{numeric:true});return (parseFloat(a.replace(/^[BCD]/,''))||0)-(parseFloat(b.replace(/^[BCD]/,''))||0)});
-        f.amps=al;
-        f.vars.sort(function(a,b){return al.indexOf(a._a)-al.indexOf(b._a)});
-      }else{f.name=f.vars[0][3];f.sub=f.vars[0][4];}
+      f.vars.forEach(function(v){var a=ampOf(v);v._a=subs.length>1?seriesVariant(v):(a||'Std');v._b=(v[2]==='Fans'?v[5]:colLabel(v[5]))||'Standard';});
+      /* 1M/2M/3M is in the code where the subcategory says "2 & 3 Module"
+         or says nothing (bell pushes, 6A & 16A sockets). */
+      var mods=f.vars.map(function(v){var mm=/^10(?:AA|AC|AE)([1-4])/.exec(v[0]);return mm?mm[1]:null});
+      if(uniq(mods.filter(Boolean)).length>1)f.vars.forEach(function(v,i){
+        if(mods[i]&&(/&/.test(v._a)||!/\dM\b/.test(v._a)))v._a=v._a.replace(/\s*\d\s*&\s*\dM/,'')+' · '+mods[i]+'M';
+      });
+      f.multi=subs.length>1;
+      order2=uniq(f.vars.map(function(v){return v._a}));
+      order2.sort(function(a,b){if(subs.length>1)return a.localeCompare(b,undefined,{numeric:true});return (parseFloat(a.replace(/^[BCD]/,''))||0)-(parseFloat(b.replace(/^[BCD]/,''))||0)||a.localeCompare(b,undefined,{numeric:true})});
+      if(order2.length<=1){f.name=f.vars[0][3];f.sub=f.vars[0][4];}
     }
+    if(!order2){
+      order2=uniq(f.vars.map(function(v){return v._a}));
+      order2.sort(function(a,b){
+        function s(x){var vs=f.vars.filter(function(v){return v._a===x&&v._vs!=null});return vs.length?Math.min.apply(null,vs.map(function(v){return v._vs})):1e9}
+        return s(a)-s(b)||a.localeCompare(b,undefined,{numeric:true});
+      });
+      if(order2.length<=1){
+        var names=uniq(f.vars.map(function(v){return v[3]}));
+        if(names.length===1)f.name=names[0];
+        else if(order2[0]&&!/^Standard$/.test(order2[0])&&f.name.indexOf(order2[0])<0&&(f.special||!/\d\s*(W|Watt)\b/.test(f.name)))f.name=f.name+' '+order2[0];
+      }
+    }
+    /* Rows the data cannot tell apart by size + colour/CCT (duplicate code
+       sets, Naturalz finishes, fan colour repeats) keep their full code in
+       the button, so every code is selectable and nothing is guessed. */
+    var seen={};
+    f.vars.forEach(function(v){var kk=v._a+'|'+v._b;seen[kk]=(seen[kk]||0)+1});
+    f.vars.forEach(function(v){if(seen[v._a+'|'+v._b]>1&&v._b.indexOf(v[0])<0)v._b=v._b+' · '+v[0]});
+    if(order2.length>1)f.amps=order2;
+    if(f.amps&&f.grp==='Fans'){ /* open on the usual sweep, not the smallest */
+      var want=/Ceiling/.test(f.c2)?'1200 mm':/Ventilating/.test(f.c2)?'150 mm':'400 mm';
+      f.defA=f.amps.filter(function(a){return a.indexOf(want)===0})[0];
+    }
+    f.vars.sort(function(a,b){
+      var d=order2.indexOf(a._a)-order2.indexOf(b._a);if(d)return d;
+      var aw=/white/i.test(a._b)&&!/white\w/i.test(a._b)?0:1,bw=/white/i.test(b._b)&&!/white\w/i.test(b._b)?0:1;
+      return aw-bw||String(a._b).localeCompare(String(b._b),undefined,{numeric:true})||String(a[0]).localeCompare(String(b[0]));
+    });
     f.best=f.vars.some(function(v){return BEST[v[0]]});
   });
   FAMS=order;
@@ -346,8 +499,8 @@ function ampStrip(n){
 function ledInfo(p){
   var m=/\((\d{4})\s*K\)/i.exec(p[3]||'');
   var c=m?parseInt(m[1]):null;
-  if(c==null){m=/(\d{4})\s*K/i.exec(p[0]||'');if(m)c=parseInt(m[1]);}
-  m=/(\d+(?:\.\d+)?)\s*[Ww]\b/.exec(p[3]||'');
+  if(c==null){m=/(?:^|[- ])(\d{4})\s*K\b/i.exec(p[0]||'');if(m&&+m[1]>=2000&&+m[1]<=7000)c=parseInt(m[1]);}
+  m=/(\d+(?:\.\d+)?)\s*(?:[Ww]\b|Watt\b)/.exec(p[3]||'');
   var w=m?parseFloat(m[1]):null;
   if(w==null){m=/(?:^|-)(\d+(?:\.\d+)?)W(?:-|$)/.exec(p[0]||'');if(m)w=parseFloat(m[1]);}
   return {w:w,c:c};
@@ -366,21 +519,9 @@ function colLabel(c){
   return String(c).replace(/Electric Grey/g,'Black').replace(/^Grey$/,'Black').replace(/^White$/,'Glossy White').replace(/^Graphite( Magnesia)?$/,'Graphite Magnesia');
 }
 function selVar(f){
-  if(f.led&&((f.watts&&f.watts.length>1)||(f.ccts&&f.ccts.length>1))){
-    var w=selw[f.k]!=null?selw[f.k]:f.watts[0], c=selc[f.k]!=null?selc[f.k]:f.ccts[0];
-    var best=null,bs=-1;
-    f.vars.forEach(function(v){
-      var s=0;
-      if(w!=null&&v._w===w)s+=4;
-      if(c!=null&&v._k===c)s+=2;
-      if(imgFor(v))s+=1;
-      if(s>bs){bs=s;best=v;}
-    });
-    return best||f.vars[0];
-  }
   var idx=sel[f.k];
   if(f.amps){
-    var a=sela[f.k]||f.amps[0];
+    var a=sela[f.k]; if(!a||f.amps.indexOf(a)<0)a=f.defA||f.amps[0];
     if(idx!=null&&f.vars[idx]&&f.vars[idx]._a===a)return f.vars[idx];
     var pool=f.vars.filter(function(v){return v._a===a});
     var pi=pool.findIndex(function(v){return imgFor(v)}); return pool[pi>-1?pi:0];
@@ -405,30 +546,25 @@ function cleanSub(n){
 function isNew(f){return f.vars.some(function(v){return /\bNEW\b/.test(v[3])})}
 function cardHtml(f,fi){
   var p=selVar(f),id=p[0],q=cart[id]||0,src=imgFor(p),m=IMGMAP[id]||{};
-  var alt=cleanName(p[3])+(p[5]?' · '+colLabel(p[5]):'');
+  var alt=cleanName(p[3])+(p[5]?' · '+(p[2]==='Fans'?p[5]:colLabel(p[5])):'');
   var pic='<div class="pic">'+(src?'<img class="ph" loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(alt)+'" onerror="this.parentNode.insertAdjacentHTML(\'afterbegin\',NOPH);this.remove()">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
   var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span>'+(p[6]?'<span class="lb">MRP <s>'+inr(p[6])+'</s></span>':''):'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
   var pills='<div class="pills">'+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+(p[9]===1?'<span class="pill warn">◆ price may vary</span>':'')+(p[9]===2?'<span class="pill warn">Approx. · confirm on billing</span>':'')+(isNew(f)?'<span class="pill">New</span>':'')+'</div>';
   var cols='';
-  if(f.led&&((f.watts&&f.watts.length>1)||(f.ccts&&f.ccts.length>1))){
-    var curW=selw[f.k]!=null?selw[f.k]:f.watts[0], curC=selc[f.k]!=null?selc[f.k]:f.ccts[0];
-    if(f.watts.length>1)cols+='<div class="crow" role="group" aria-label="Choose wattage">'+f.watts.map(function(w){return '<button type="button" data-watt="'+w+'" data-fam="'+esc(f.k)+'" class="'+(w===curW?'on':'')+'">'+w+'W</button>'}).join('')+'</div>';
-    if(f.ccts.length>1)cols+='<div class="crow" role="group" aria-label="Choose colour temperature">'+f.ccts.map(function(c){return '<button type="button" data-cct="'+c+'" data-fam="'+esc(f.k)+'" class="'+(c===curC?'on':'')+'">'+(c/1000)+'K</button>'}).join('')+'</div>';
-  }else if(f.amps){
-    var curA=p._a;
-    cols='<div class="crow" role="group" aria-label="Choose rating">'+f.amps.map(function(a){return '<button type="button" data-amp="'+esc(a)+'" data-fam="'+esc(f.k)+'" class="'+(a===curA?'on':'')+'">'+esc(a)+'</button>'}).join('')+'</div>';
-    var cv=[];f.vars.forEach(function(v,vi){if(v._a===curA)cv.push([v,vi])});
-    if(cv.length>1)cols+='<div class="crow" role="group" aria-label="Choose colour">'+cv.map(function(x){return '<button type="button" data-col="'+x[1]+'" data-fam="'+esc(f.k)+'" class="'+(x[0]===p?'on':'')+'">'+esc(colLabel(x[0][5])||'Default')+'</button>'}).join('')+'</div>';
+  if(f.amps){
+    cols='<div class="crow" role="group" aria-label="Choose size or variant">'+f.amps.map(function(a){return '<button type="button" data-amp="'+esc(a)+'" data-fam="'+esc(f.k)+'" class="'+(a===p._a?'on':'')+'">'+esc(a)+'</button>'}).join('')+'</div>';
+    var cv=[];f.vars.forEach(function(v,vi){if(v._a===p._a)cv.push([v,vi])});
+    if(cv.length>1)cols+='<div class="crow" role="group" aria-label="Choose colour or option">'+cv.map(function(x){return '<button type="button" data-col="'+x[1]+'" data-fam="'+esc(f.k)+'" class="'+(x[0]===p?'on':'')+'">'+esc(x[0]._b)+'</button>'}).join('')+'</div>';
   }else if(f.vars.length>1){
-    cols='<div class="crow" role="group" aria-label="Choose colour">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'">'+esc(colLabel(v[5])||'Default')+'</button>'}).join('')+'</div>';
+    cols='<div class="crow" role="group" aria-label="Choose colour or option">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'">'+esc(v._b)+'</button>'}).join('')+'</div>';
   }
   var sub=f.multi?'':cleanSub(f.sub);
-  var meta='<div class="meta"><b>'+esc(f.range)+'</b> · '+esc(sub&&sub.toLowerCase()!==cleanName(f.name).toLowerCase()?sub:f.cat)+(f.vars.length===1&&p[5]?' · '+esc(colLabel(p[5])):'')+'</div>';
+  var meta='<div class="meta"><b>'+esc(f.range)+'</b> · '+esc(sub&&sub.toLowerCase()!==cleanName(f.name).toLowerCase()?sub:f.cat)+(f.vars.length===1&&p[5]?' · '+esc(p[2]==='Fans'?p[5]:colLabel(p[5])):'')+'</div>';
   var note=src&&m.t?'<div class="phnote">Photo: '+esc(m.t)+'</div>':'';
   var codes='';
   if(f.vars.length>1){
     codes='<button type="button" class="morecodes" data-tog="'+esc(f.k)+'">'+(openFam[f.k]?'Hide codes':'Show all '+f.vars.length+' codes')+'</button>'+
-    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=f.led?ledVarLabel(v):f.amps?(v._a+(v[5]?' · '+colLabel(v[5]):'')):(colLabel(v[5])||'Default');return '<div class="cv"><span><b>'+esc(vl)+'</b> · '+esc(v[0])+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):'')+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
+    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=(f.amps?v._a+' · ':'')+v._b;return '<div class="cv"><span><b>'+esc(vl)+'</b> · '+esc(v[0])+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):'')+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
   }
   return '<article class="card'+(q?' in':'')+(openFam[f.k]?' open':'')+'">'+pic+'<div class="body"><div class="nm">'+esc(cleanName(f.name))+'</div>'+meta+note+cols+'<div class="pr">'+pr+'</div>'+pills+'</div>'+
    '<div class="act"><span class="code">'+esc(id)+(p[8]?'<br>Pack '+esc(p[8]):'')+'</span><span class="q" data-qfor="'+esc(id)+'">'+qhtml(id,q)+'</span></div>'+codes+'</article>';
@@ -494,12 +630,38 @@ function famMatch(f){
   if(st.pr!=='all'){var pv=selVar(f)[7];if(pv==null)return false;var b=PR[st.pr];if(pv<b[0]||pv>=b[1])return false;}
   var q=st.q.toLowerCase().replace(/\s+/g,' ').trim(); if(!q)return true;
   var toks=q.split(' ').filter(Boolean).map(normTok);
-  var ws=f._ws||(f._ws=f.vars.map(function(p){return [p[0],p[0].replace(/^10([A-Z]+)(\d)(\d{3}).*/,'$1 $2 $3'),p[3],p[4],p[2],p[5],p[1]].join(' ')}).join(' ').toLowerCase());
+  var ws=f._ws||(f._ws=f.vars.map(function(p){return [p[0],p[0].replace(/^10([A-Z]+)(\d)(\d{3}).*/,'$1 $2 $3'),p[3],p[4],p[2],p[5],p[1],p._a,p._b].join(' ')}).join(' ').toLowerCase());
   var hs=typeof ws==='string'?ws:(f._ws=ws.join(' '),ws);
   var words=f._w2||(f._w2=hs.split(/[^a-z0-9]+/).filter(Boolean).map(function(w){return[w,normTok(w)]}));
   return toks.every(function(t){return hs.indexOf(t)>-1||words.some(function(wp){var w=wp[0],n=wp[1];return w.indexOf(t)>-1||n.indexOf(t)>-1||(t.length>4&&gmOsa(w,t)<=1)||(t.length>4&&n.length>4&&gmOsa(n,t)<=1)})});
 }
 function filteredFams(){return FAMS.filter(famMatch)}
+/* Search preselection: an exact code, or the size/colour words in the
+   search, select that row on the card. Applied once per query, so tapping
+   another size while the search is still up is not overridden. */
+var _appliedQ=null;
+function tokSet(t){
+  t=String(t||'').toLowerCase().replace(/(\d)000k/g,'$1000k $1k').replace(/(\d+(?:\.\d+)?)\s*(mm|m|w|ax|a|k)\b/g,'$1$2 $1 $2');
+  var o={},a=t.match(/[a-z0-9]+(?:\.[0-9]+)?/g)||[];
+  a.forEach(function(x){o[x]=1;if(x.length>3&&/s$/.test(x))o[x.slice(0,-1)]=1});
+  return o;
+}
+function varToks(v){return v._st||(v._st=tokSet([v[0],v[0].replace(/^10([A-Z]+)(\d)(\d{3}).*/,'$1 $2 $3'),v[3],v[4],v[5],v[1],v[2],v._a,v._b].join(' ')))}
+function applySearchSelection(fams){
+  var q=st.q.trim(); if(!q)return;
+  var qn=q.replace(/[^a-z0-9]/gi,'').toLowerCase(),qt=Object.keys(tokSet(q));
+  fams.forEach(function(f){
+    var hit=f.vars.filter(function(v){var cn=String(v[0]).replace(/[^a-z0-9]/gi,'').toLowerCase();return cn&&(cn===qn||(cn.length>=6&&qn.indexOf(cn)>-1))})[0];
+    if(!hit){
+      var diff=qt.filter(function(t){var c=f.vars.filter(function(v){return varToks(v)[t]}).length;return c>0&&c<f.vars.length});
+      if(!diff.length)return;
+      var best=0;
+      f.vars.forEach(function(v){var sc=diff.filter(function(t){return varToks(v)[t]}).length;if(sc>best){best=sc;hit=v}});
+      if(!best)return;
+    }
+    sela[f.k]=hit._a; sel[f.k]=f.vars.indexOf(hit);
+  });
+}
 function draw(){
   var rgC={All:FAMS.length}; FAMS.forEach(function(f){rgC[f.grp]=(rgC[f.grp]||0)+1});
   tiles(rgC);
@@ -510,6 +672,7 @@ function draw(){
   else{document.getElementById('ct').style.display='';chips('ct',['All'].concat(cts),'ct',ctC);}
   activePills();
   var f=filteredFams();
+  if(st.q!==_appliedQ){_appliedQ=st.q;applySearchSelection(f)}
   if(st.srt==='1')f.sort(function(a,b){return (selVar(a)[7]==null?1e18:selVar(a)[7])-(selVar(b)[7]==null?1e18:selVar(b)[7])});
   else if(st.srt==='2')f.sort(function(a,b){return (selVar(b)[7]||0)-(selVar(a)[7]||0)});
   else if(st.srt==='3')f.sort(function(a,b){return a.name.localeCompare(b.name)});
@@ -539,12 +702,8 @@ function refreshQty(id){
 }
 function setq(id,q){if(q)cart[id]=q;else delete cart[id];save();refreshQty(id)}
 document.getElementById('list').addEventListener('click',function(e){
-  var wb=e.target.closest('button[data-watt]');
-  if(wb){var fw=FAMS.find(function(x){return x.k===wb.dataset.fam});if(fw){selw[fw.k]=parseFloat(wb.dataset.watt);draw()}return}
-  var kb=e.target.closest('button[data-cct]');
-  if(kb){var fk=FAMS.find(function(x){return x.k===kb.dataset.fam});if(fk){selc[fk.k]=parseInt(kb.dataset.cct);draw()}return}
   var ab=e.target.closest('button[data-amp]');
-  if(ab){var fa=FAMS.find(function(x){return x.k===ab.dataset.fam});if(fa){var cur=selVar(fa),na=ab.dataset.amp;sela[fa.k]=na;var ni=fa.vars.findIndex(function(v){return v._a===na&&v[5]===cur[5]});if(ni>-1)sel[fa.k]=ni;else delete sel[fa.k];draw()}return}
+  if(ab){var fa=FAMS.find(function(x){return x.k===ab.dataset.fam});if(fa){var cur=selVar(fa),na=ab.dataset.amp;sela[fa.k]=na;var ni=fa.vars.findIndex(function(v){return v._a===na&&v._b===cur._b});if(ni<0&&cur[5])ni=fa.vars.findIndex(function(v){return v._a===na&&v[5]===cur[5]});if(ni>-1)sel[fa.k]=ni;else delete sel[fa.k];draw()}return}
   var cb=e.target.closest('button[data-col]');
   if(cb){var f=FAMS.find(function(x){return x.k===cb.dataset.fam});if(f){sel[f.k]=+cb.dataset.col;draw()}return}
   var tg=e.target.closest('button[data-tog]');
@@ -617,7 +776,9 @@ function load(){
     var n=document.getElementById('pnote'); document.getElementById('pnotetx').textContent=PRICE_NOTE;
     try{if(sessionStorage.getItem('ehgm_note_off'))n.classList.remove('show')}catch(e){n.classList.add('show')}
     if(!sessionStorage.getItem('ehgm_note_off'))n.classList.add('show');
-    buildFamilies(); draw();
+    buildFamilies();
+    document.getElementById('meta').textContent=P.length+' items · Cuba / GX / FourFive / G-Magic / LED / Fans / GM Electricals · photos: GM Modular official site & catalogues';
+    draw();
   }).catch(function(){
     var s2=document.getElementById('status');
     s2.style.display='block';
