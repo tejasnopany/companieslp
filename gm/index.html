@@ -290,7 +290,7 @@ function subOf(p,g){
     if(r==='Cuba'||r==='FourFive'||r==='GX')return (r==='FourFive'?'Four Five':r)+' MCB';
     return 'G-Vault MCB';
   }
-  if(g==='Fans')return /exhaust/i.test(n)?'Exhaust Fans':'Pedestal & Wall Fans';
+  if(g==='Fans'){if(p[4]&&p[2]==='Fans'&&/^25/.test(p[0]))return /Multipurpose|Box/.test(p[4])?'Other Fans':p[4];return /exhaust/i.test(n)?'Ventilating/Exhaust Fans':'Pedestal Fans';}
   if(g==='Accessories'){if(r==='G-Magic')return 'G-Magic';return c||'Other';}
   return c||'Other';
 }
@@ -612,7 +612,7 @@ function load(){
   .then(function(rs){
     P=rs[0]; if(rs[1]&&rs[1].map)IMGMAP=rs[1].map;
     P.forEach(function(p){if(p[12])BEST[p[0]]=1});
-    document.getElementById('meta').textContent=P.length+' items · Cuba / GX / FourFive / G-Magic / LED / GM Electricals · photos: GM Modular official site & catalogues';
+    document.getElementById('meta').textContent=P.length+' items · Cuba / GX / FourFive / G-Magic / LED / Fans / GM Electricals · photos: GM Modular official site & catalogues';
     document.getElementById('fnote').textContent=PRICE_NOTE;
     var n=document.getElementById('pnote'); document.getElementById('pnotetx').textContent=PRICE_NOTE;
     try{if(sessionStorage.getItem('ehgm_note_off'))n.classList.remove('show')}catch(e){n.classList.add('show')}
