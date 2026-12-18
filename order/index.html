@@ -79,8 +79,8 @@ main{padding:8px 10px calc(112px + env(safe-area-inset-bottom));max-width:780px;
 .obd .acts button,.obd .acts a{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid #ddd;background:#fafafa;cursor:pointer;text-decoration:none;color:#333}
 .bot{grid-column:2;display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .pr{min-width:0;line-height:1.2}
-.rt{color:var(--red2);font-weight:800;font-size:17px}.rt.nr{color:#6b7280;font-weight:700;font-size:14px}.lpn{color:#3d3d44;font-size:12.5px;margin-left:6px;font-weight:600}.nrnote{flex:1;font-size:12.5px;color:var(--mut);line-height:1.35;padding:4px 2px}
-.lp{color:#8b8b93;text-decoration:line-through;font-size:12.5px;margin-left:5px}
+.rt{color:var(--red2);font-weight:800;font-size:17px}.rt.nr{color:#6b7280;font-weight:700;font-size:14px}.lpn{color:#3d3d44;font-size:12.5px;margin-left:3px;font-weight:600}.nrnote{flex:1;font-size:12.5px;color:var(--mut);line-height:1.35;padding:4px 2px}
+.lpl{color:#8b8b93;font-size:10.5px;font-weight:800;letter-spacing:.05em;margin-left:6px;vertical-align:1px}.lp{color:#8b8b93;text-decoration:line-through;font-size:12.5px;margin-left:3px}
 .off{color:var(--ok);font-size:11.5px;font-weight:700;margin-left:4px}
 .unit{display:block;color:var(--mut);font-size:11.5px}
 .add{flex:none;height:44px;min-width:84px;padding:0 16px;border:1.5px solid var(--red);color:var(--red);background:#fff;border-radius:12px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:4px;transition:transform .1s}
@@ -752,7 +752,7 @@ function card(g){
     return '<div class="card" data-f="' + g.f + '" data-v="' + r.i + '" data-k="' + esc(k) + '">' + pic(r) +
       '<div class="info">' + badgeH(r[9]) + '<div class="nm">' + esc(r[1]) + '</div>' +
       '<div class="sub">' + esc([r[2], cleanGrp(r)].filter(Boolean).join(' · ')) + '</div></div>' +
-      '<div class="bot"><div class="pr">' + (r[4] ? '<span class="rt">' + inr(r[4]) + '</span><span class="lp">' + lpF(r[3]) + '</span><span class="off">' + off + '% off</span>' : '<span class="rt nr">Rate on request</span><span class="lpn">List ' + inr(r[3]) + '</span>') +
+      '<div class="bot"><div class="pr">' + (r[4] ? '<span class="rt">' + inr(r[4]) + '</span><span class="lpl">LP</span><span class="lp">' + lpF(r[3]) + '</span><span class="off">' + off + '% off</span>' : '<span class="rt nr">Rate on request</span><span class="lpl">LP</span><span class="lpn">' + inr(r[3]) + '</span>') +
       (r[6] ? '<span class="unit">' + esc(r[6]) + '</span>' : '') + '</div>' +
       (r[4] ? (n ? stepper(n) : '<button class="add" data-a="add" aria-label="Add ' + esc(r[1]) + '">+ Add</button>') : '<span class="nrnote">Ask at the counter</span>') + '</div></div>';
   }
@@ -917,7 +917,7 @@ function drawProd(){
   }
   var nud = packNudge(r, PS.qty);
   h += '<div class="sel"><div class="nm" style="font-size:14px">' + esc(r[1]) + '</div><div class="code">' + (r[2] ? 'Code ' + esc(r[2]) : '') + (r[6] ? ' · ' + esc(r[6]) : '') + '</div>' +
-    '<div class="pr">' + (r[4] ? '<span class="rt">' + inr(r[4]) + '</span><span class="lp">' + lpF(r[3]) + '</span><span class="off">' + off + '% off</span>' : '<span class="rt nr">Rate on request</span><span class="lpn">List ' + inr(r[3]) + '</span>') + '</div>' +
+    '<div class="pr">' + (r[4] ? '<span class="rt">' + inr(r[4]) + '</span><span class="lpl">LP</span><span class="lp">' + lpF(r[3]) + '</span><span class="off">' + off + '% off</span>' : '<span class="rt nr">Rate on request</span><span class="lpl">LP</span><span class="lpn">' + inr(r[3]) + '</span>') + '</div>' +
     (r[4] && r[12] > 1 ? '<div class="pk">Box of ' + r[12] + (nud ? ' · add ' + nud.add + ' more for a full box (+' + inr(nud.amt) + ') <button class="mini" data-pk="' + nud.to + '" style="margin-left:4px">Make ' + nud.to + '</button>' : '') + '</div>' : '') +
     (r[4] ? '<div class="addrow"><div class="step"><button data-q="-1" aria-label="Less">−</button><input id="pq" inputmode="numeric" pattern="[0-9]*" value="' + PS.qty + '" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></div>' +
     '<button class="btn p" id="pAdd">' + (inC ? (inC === PS.qty ? '✓ In cart (' + inC + ')' : 'Update cart') : 'Add to cart') + '</button></div>' : '<div class="addrow"><div class="nrnote">List price only. The rate for this size is not open yet, ask at the counter and we will quote it.</div></div>') + '</div>';
