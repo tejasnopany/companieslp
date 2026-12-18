@@ -541,7 +541,6 @@ function buildFamilies(){
     if(order2.length>1)f.amps=order2;
     if(f.amps&&f.grp==='Polycab Wires'){f.defA=f.amps.filter(function(a){return a.indexOf('1.5')===0})[0]||f.amps[0];}
     if(f.k==='merge|gx|socket-2m')f.defA='6A & 16A'; /* variant with photo opens first */
-    if(f.k==='merge|Cuba|Cover Plates|meta cover plate')f.defCode='10CPA0202PLAAFT'; /* open on the 2M plate, the one with a real photo */
     if(f.amps&&f.name==='FR Gold Wire'){f.defA=f.amps.filter(function(a){return a.indexOf('1.5')===0})[0]||f.amps[0];f.defCode='30GMW9003E5--FT';}
     if(f.amps&&f.grp==='Fans'){ /* open on the usual sweep, not the smallest */
       var want=/Ceiling/.test(f.c2)?'1200 mm':/Ventilating/.test(f.c2)?'150 mm':'400 mm';
@@ -600,7 +599,6 @@ function selVar(f){
     var pi=pool.findIndex(function(v){return imgFor(v)}); return pool[pi>-1?pi:0];
   }
   if(idx!=null&&f.vars[idx])return f.vars[idx];
-  if(!sela[f.k]&&f.defCode){var di2=f.vars.findIndex(function(v){return v[0]===f.defCode});if(di2>-1)return f.vars[di2];}
   var ei=f.vars.findIndex(function(v){return imgFor(v)}); if(ei>-1)return f.vars[ei];
   return f.vars[0];
 }
