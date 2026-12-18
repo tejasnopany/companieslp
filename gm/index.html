@@ -281,6 +281,7 @@ function imgFor(p){
   var m=IMGMAP[p[0]]; if(!m)return null;
   if(m.k==='empty'||!m.i)return null;
   if(m.i&&m.i.indexOf('img/')===0)return m.i;
+  if(m.i&&/^https?:\/\//.test(m.i))return m.i;
   return CDN+m.i;
 }
 /* GM's CDN keeps a 600px version of every 250px product thumbnail
