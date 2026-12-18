@@ -600,6 +600,7 @@ function selVar(f){
     var pi=pool.findIndex(function(v){return imgFor(v)}); return pool[pi>-1?pi:0];
   }
   if(idx!=null&&f.vars[idx])return f.vars[idx];
+  if(!sela[f.k]&&f.defCode){var di2=f.vars.findIndex(function(v){return v[0]===f.defCode});if(di2>-1)return f.vars[di2];}
   var ei=f.vars.findIndex(function(v){return imgFor(v)}); if(ei>-1)return f.vars[ei];
   return f.vars[0];
 }
