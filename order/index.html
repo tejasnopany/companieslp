@@ -1038,7 +1038,7 @@ function renderCart(){
   var L = cartLines(), notice = cartNotice();
   if (!L.length && !notice) { $('lines').innerHTML = '<div class="empty" style="border:0">' + P + '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><b>Your cart is empty</b>Add items from the price list.<div class="eb"><button onclick="document.getElementById(\'backShop\').click()">Browse items</button></div></div>'; $('tots').innerHTML = ''; $('cx').innerHTML = ''; updWa(); return; }
   $('lines').innerHTML = notice + L.map(function(l){
-    var r = BYKEY[l.key], nud = packNudge(r, l.qty), attrs = (r[14] || []).join(' · ');
+    var r = BYKEY[l.key], nud = packNudge(r, l.qty), attrs = (r[14] || []).filter(function(a){ return !(isDrum(r) && /^[\d,]+ m$/.test(a)); }).join(' · ');
     return '<div class="line" data-k="' + esc(l.key) + '">' + pic(r) + '<div class="info"><div class="nm">' + esc(l.name) + '</div><div class="sub">' + esc([l.code, attrs].filter(Boolean).join(' · ')) + (l.code || attrs ? ' · ' : '') + lpF(l.rate) + (l.unit ? ' ' + esc(l.unit) : '') + (l.drum ? ' · ' + (l.qty * 10).toLocaleString('en-IN') + ' m' : '') + '</div></div><div class="ctl">' + stepper(l.qty) + '<button class="rm">Remove</button><div class="amt">' + inr(l.rate * l.qty) + '</div></div>' +
       (nud ? '<div class="nudge">📦 Box of ' + nud.pack + ': add ' + nud.add + ' more (+' + inr(nud.amt) + ') <button data-pk="' + nud.to + '">Make it ' + nud.to + '</button></div>' : '') + '</div>';
   }).join('');
