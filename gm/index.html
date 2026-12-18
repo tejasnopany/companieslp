@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- GM-REVAMP-2026-12-16 mobile-first clean revamp (search/cart/data logic preserved)
+<!-- GM-REVAMP-DRIP-2026-12-18 light-default + dark toggle, design shell only; data/search/cart preserved. Previous: GM-REVAMP-2026-12-16 mobile-first clean revamp (search/cart/data logic preserved)
      GM-REVAMP-V3-2026-12-14 (polish + verified photos; see imgmap.json note)
      GM-REVAMP-V2-2026-12 · GM Modular retailer order page v2 · Electric Hub, Motihari
      Photos (see imgmap.json for the auditable per-item map):
@@ -10,7 +10,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="GM Modular and Polycab retailer order form — Electric Hub, Motihari. Search by item or code, add to order, send on WhatsApp.">
-<meta name="theme-color" content="#ffffff"><script>try{var _s=localStorage.getItem('eh-theme');if(!_s)_s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=_s;if(_s=='dark')document.currentScript.previousElementSibling.content='#101216'}catch(e){}</script>
+<meta name="theme-color" content="#fdfbf6"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Oswald:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet"><script>try{var _s=localStorage.getItem('eh-theme');if(!_s)_s='light';document.documentElement.dataset.theme=_s;if(_s=='dark')document.currentScript.previousElementSibling.content='#060806'}catch(e){}</script>
 <title>Electric Hub, Motihari · GM Modular + Polycab Retailer Order</title>
 <style>
 :root{--red:#d3122f;--red-dk:#a50e26;--ink:#16181d;--mut:#68707c;--bg:#f4f5f7;--card:#fff;--line:#e4e7ec;--ok:#1c9d57;--amber:#9a6a12;--amberbg:#fff6df;--chip:#eef0f3;--r:16px;--shadow:0 1px 2px rgba(16,18,22,.05),0 6px 18px rgba(16,18,22,.05)}
@@ -163,20 +163,83 @@ footer .fbtns a{border:1.5px solid var(--line);background:var(--card);border-rad
 .polyph b{font-size:19px;letter-spacing:.14em;display:block}
 .polyph span{font-size:11px;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
 #brand{padding-bottom:0}
+
+/* ===== DRIP REVAMP 2026-12-18 (10 critique iterations) ===== */
+:root{--red:#e1062c;--red-dk:#b00522;--ink:#17211a;--mut:#5c6b5f;--bg:#f4f1e6;--card:#ffffff;--line:#e2dbc8;--ok:#128c4a;--chip:#eef4ec;--r:18px;--shadow:0 1px 2px rgba(60,50,20,.05),0 10px 26px rgba(70,80,60,.10);--green:#0e7a3d;--orange:#e86a17;--amber:#b97a0a}
+body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#fdfbf6 0%,#f4f1e6 320px,#eef4ec 100%)}
+.top{background:rgba(253,251,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ehub-logo{height:46px;width:50px;object-fit:contain;background:#f3efe4;border:1px solid #ddd5c2;border-radius:13px;padding:3px;flex:none}
+.tt h1{font-family:Oswald,sans-serif;font-weight:700;font-size:24px;letter-spacing:.4px;text-transform:uppercase;line-height:.95}
+.tt h1 .e{color:var(--red)}
+.tt p{letter-spacing:2.2px;text-transform:uppercase;font-size:10.5px;font-weight:700}
+.tbtns a,.tbtns button{border-radius:999px;font-weight:800}
+.tbtns a.wa{background:#22c55e;border-color:#22c55e;color:#04150a}
+#thm{background:#17211a!important;color:#f7f2e7!important;border-color:#17211a!important;letter-spacing:1px}
+.ticker{overflow:hidden;white-space:nowrap;background:#0e4a2c;color:#f5b942;font:600 11px Oswald,sans-serif;letter-spacing:3.5px;text-transform:uppercase;padding:9px 0}
+.ticker .track{display:inline-block;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .track{animation:none}}
+.hero{padding:26px 14px 4px;text-align:center}
+.hero .kicker{font:600 11px Oswald,sans-serif;letter-spacing:6px;text-transform:uppercase;color:var(--mut)}
+.hero h2{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(32px,8vw,48px);line-height:1.04;text-transform:uppercase;margin:10px 0 8px}
+.hero h2 em{font-family:Fraunces,serif;font-style:italic;text-transform:none;color:var(--orange)}
+.hero p{color:#44524a;margin:0 auto;max-width:560px;font-size:15px}
+.hero .brands{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 6px}
+.hero .brands b{border:1px solid #cfe3d2;background:#e8f5ec;border-radius:999px;padding:8px 14px;font-size:11px;letter-spacing:2px}
+.hero .brands b.hot{background:#17211a;color:#fff;border-color:#17211a}
+.bar{background:color-mix(in srgb,#fdfbf6 94%,transparent)}
+.swrap input{border-radius:999px;border:1.5px solid #ddd5c2;min-height:56px;font-weight:600}
+#fbtn{border-radius:999px}
+.tiles button,.chips button{min-height:44px;border-radius:999px}
+.tiles button.on{background:var(--green);border-color:var(--green)}
+.chips button.on{background:#17211a;border-color:#17211a;color:#fff}
+.card{border-radius:18px;padding:12px;border-color:#e7e0cd}
+.pic{border-radius:14px;background:#fff}
+.nm{font-weight:800}
+.rt{color:var(--red);font-size:20px;font-weight:900}
+.off{display:inline-block;background:#e8f5ec;color:var(--green);font-size:11px;font-weight:900;border-radius:999px;padding:3px 8px;letter-spacing:.4px}
+.q .add{text-transform:uppercase;letter-spacing:1.6px;border-radius:12px}
+.cart{background:linear-gradient(135deg,#17211a,#0e4a2c);box-shadow:0 14px 34px rgba(14,74,44,.4)}
+.cart button{background:#22c55e;color:#04150a}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px auto 4px}
+.trust div{background:var(--card);padding:14px 8px;text-align:center}
+.trust b{display:block;font-family:Oswald,sans-serif;font-size:18px;color:var(--green)}
+.trust span{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+:focus-visible{outline:3px solid rgba(225,6,44,.65);outline-offset:2px}
+[data-theme="dark"]{--ink:#f7f2e7;--mut:#a7b8ab;--bg:#060806;--card:#10160f;--line:#2c3a2e;--chip:#17211a;--amberbg:#3a2f14;--amber:#e3c878;--shadow:0 2px 12px rgba(0,0,0,.45)}
+[data-theme="dark"] body{background:radial-gradient(120% 50% at 50% -10%,#14532d 0%,#07281a 42%,#060806 80%)}
+[data-theme="dark"] .top{background:rgba(6,8,6,.92)}
+[data-theme="dark"] .hero p{color:#d6ded2}
+[data-theme="dark"] .hero .brands b{background:#0d3a20;border-color:#2c5a3c;color:#f7f2e7}
+[data-theme="dark"] .hero .brands b.hot{background:#e1062c;border-color:#e1062c}
+[data-theme="dark"] .bar{background:rgba(6,8,6,.92)}
+[data-theme="dark"] .card{background:#f7f2e7;color:#141414}
+[data-theme="dark"] .card .meta,[data-theme="dark"] .card .lb,[data-theme="dark"] .card .code{color:#5c6b5f}
+[data-theme="dark"] .card .meta b{color:#141414}
+[data-theme="dark"] #thm{background:#f7f2e7!important;color:#17211a!important;border-color:#f7f2e7!important}
+[data-theme="dark"] .chips button.on{background:#f7f2e7;color:#111;border-color:#f7f2e7}
+[data-theme="dark"] .trust div{background:#0c120d}
+@media(max-width:640px){.tt h1{font-size:19px}.ehub-logo{height:40px;width:44px}.hero{padding-top:20px}}
 </style></head><body>
 <header class="top">
   <div class="wrap topin">
-    <img src="gm-logo.png" alt="GM Modular" class="gml">
-    <div class="tt"><h1>Electric Hub, Motihari</h1><p>GM Modular + Polycab · Retailer order · Main Road</p></div>
+    <img src="data:image/jpeg;base64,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" alt="Electric Hub" class="ehub-logo">
+    <div class="tt"><h1><span class="e">Electric</span> Hub</h1><p>Retailer Store · Motihari</p></div>
     <div class="tbtns">
       <a class="hide-m" href="../">Price lists</a>
       <a href="tel:+918310462391">Call</a>
       <a class="wa" href="https://wa.me/918310462391" target="_blank" rel="noopener">WhatsApp</a>
-      <button id="thm" type="button" aria-label="Toggle dark mode" title="Dark / light">◐</button><button id="ob" type="button">Order book</button>
+      <button id="thm" type="button" aria-label="Toggle dark mode" title="Dark / light">🌙 DARK</button><button id="ob" type="button">Order book</button>
     </div>
   </div>
   <p id="meta" class="wrap"></p>
 </header>
+<div class="ticker" aria-hidden="true"><span class="track">GM Modular ✦ Polycab ✦ Anchor ✦ ISI Certified ✦ Same-day beat delivery ✦ Retailer rates live ✦ GM Modular ✦ Polycab ✦ Anchor ✦ ISI Certified ✦ Same-day beat delivery ✦ Retailer rates live ✦&nbsp;</span></div>
+<section class="hero wrap"><div class="kicker">Welcome to the club</div>
+<h2>The world of wiring,<br><em>now for retailers.</em></h2>
+<p>Switches, LED, fans, wires, MCB &amp; DB — live retailer rates incl. GST, seedha WhatsApp order.</p>
+<div class="brands"><b class="hot">GM MODULAR</b><b>POLYCAB</b><b>ANCHOR</b><b>CUBA</b><b>CRYSTALLINE</b><b>FOURFIVE</b></div>
+</section>
 <div class="bar">
   <div class="wrap barin">
     <div class="srch">
@@ -192,6 +255,7 @@ footer .fbtns a{border:1.5px solid var(--line);background:var(--card);border-rad
 <nav class="wrap quick" aria-label="Popular searches"><span>Popular:</span><button type="button" data-qs="Cuba switch">Cuba switch</button><button type="button" data-qs="MCB">MCB</button><button type="button" data-qs="pankha">Pankha</button><button type="button" data-qs="batti">Batti / LED</button><button type="button" data-qs="plate 6M">Plate 6M</button><button type="button" data-qs="ghanti">Ghanti</button><button type="button" data-qs="polycab taar">Polycab taar</button><button type="button" data-qs="fr gold taar">FR Gold taar</button><button type="button" data-qs="wire">Wire</button></nav>
 <div id="status" class="wrap"><div class="list" id="skel"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
 <main class="wrap list" id="list" aria-live="polite"></main>
+<div class="wrap"><div class="trust"><div><b>1,856</b><span>Products</span></div><div><b>Same-day</b><span>Beat delivery</span></div><div><b>ISI</b><span>Genuine maal</span></div></div></div>
 <footer class="wrap">
   <div class="fbtns"><a href="../">← Back to price lists</a><a href="tel:+918310462391">Call Electric Hub</a><a href="https://wa.me/918310462391" target="_blank" rel="noopener">WhatsApp Electric Hub</a></div>
 </footer>
@@ -545,7 +609,7 @@ function cardHtml(f,fi){
   var alt=cleanName(p[3])+(p[5]?' · '+(p[2]==='Fans'?p[5]:colLabel(p[5])):'');
   var isPoly=p[1]==='Polycab';
   var pic='<div class="pic">'+(isPoly?'<div class="polyph"><div><b>POLYCAB</b><span>House Wire · '+esc(p[14]?p[14].u:'')+'</span></div></div>':src?'<img class="ph" loading="lazy" decoding="async" '+imgAttrs(src)+' alt="'+esc(alt)+'" onerror="imgErr(this)">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
-  var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span>'+(p[6]?'<span class="lb">'+(isPoly?'LP ':'MRP ')+'<s>'+inr(p[6])+'</s></span>':''):'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
+  var off=(p[7]!=null&&p[6]&&p[6]>p[7])?Math.round((1-p[7]/p[6])*100):0;var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span>'+(p[6]?'<span class="lb">'+(isPoly?'LP ':'MRP ')+'<s>'+inr(p[6])+'</s></span>':'')+(off?'<span class="off">'+off+'% OFF</span>':''):'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
   var pills='<div class="pills">'+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+(p[9]===1?'<span class="pill warn">◆ price may vary</span>':'')+(p[9]===2?'<span class="pill warn">Approx. · confirm on billing</span>':'')+(isNew(f)?'<span class="pill">New</span>':'')+'</div>';
   var cols='';
   if(f.amps){
@@ -796,6 +860,6 @@ function load(){
 }
 document.getElementById('sheet').addEventListener('click',function(e){if(e.target.id==='sheet')this.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('sheet').classList.remove('on');fclose()}});
-document.getElementById('thm').onclick=function(){var d=document.documentElement,n=d.dataset.theme=='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('eh-theme',n)}catch(e){};document.querySelector('meta[name=theme-color]').content=n=='dark'?'#101216':'#ffffff'};
+(function(){var b=document.getElementById('thm');function lab(){b.textContent=document.documentElement.dataset.theme=='dark'?'☀️ LIGHT':'🌙 DARK'}lab();b.onclick=function(){var d=document.documentElement,n=d.dataset.theme=='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('eh-theme',n)}catch(e){};document.querySelector('meta[name=theme-color]').content=n=='dark'?'#060806':'#fdfbf6';lab()}})();
 load();
 </script></body></html>
