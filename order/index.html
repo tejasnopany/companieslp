@@ -595,7 +595,7 @@ function catOrder(){ var o = CATS.map(function(_, i){ return i; }), w = CATS.ind
 function lpF(n){ return n % 1 ? '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : inr(n); }
 function icon(name){ return P + (IC[name] || IC.all) + '</svg>'; }
 function picH(img, c, cls){
-  if (img) return '<div class="pic' + (cls || '') + '"><img src="' + (window.IMGB || 'img/') + img + '.webp" alt="" loading="lazy" decoding="async" width="72" height="72" onerror="this.parentNode.classList.add(\'ic\');this.outerHTML=window.__ic(' + c + ')"></div>';
+  if (img) return '<div class="pic' + (cls || '') + '"><img src="' + (img.indexOf('http')===0 ? img : (window.IMGB || 'img/') + img + '.webp') + '" alt="" loading="lazy" decoding="async" width="72" height="72" onerror="this.parentNode.classList.add(\'ic\');this.outerHTML=window.__ic(' + c + ')"></div>';
   return '<div class="pic ic' + (cls || '') + '" style="--icbg:' + TINT[c % 16] + ';--icfg:' + TFG[c % 16] + '">' + icon(CATS[c]) + '</div>';
 }
 function pic(r){ return picH(r[8] || (D.f[r[13]] || [])[5], r[0]); }
