@@ -80,7 +80,7 @@ main{padding:8px 10px calc(112px + env(safe-area-inset-bottom));max-width:780px;
 .obd .acts button,.obd .acts a{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid #ddd;background:#fafafa;cursor:pointer;text-decoration:none;color:#333}
 .bot{grid-column:2;display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .pr{min-width:0;line-height:1.2}
-.rt{color:var(--red2);font-weight:800;font-size:17px}.rt.nr{color:#6b7280;font-weight:700;font-size:14px}.lpn{color:#3d3d44;font-size:12.5px;margin-left:3px;font-weight:600}.nrnote{flex:1;font-size:12.5px;color:var(--mut);line-height:1.35;padding:4px 2px}
+.rt{color:var(--red2);font-weight:800;font-size:17px}.rt.nr{color:#6b7280;font-weight:700;font-size:14px}.lpn{color:#3d3d44;font-size:12.5px;margin-left:3px;font-weight:600}.dr{font-size:12px;color:var(--mut);font-weight:600;margin-top:6px}.nrnote{flex:1;font-size:12.5px;color:var(--mut);line-height:1.35;padding:4px 2px}
 .lpl{color:#8b8b93;font-size:10.5px;font-weight:800;letter-spacing:.05em;margin-left:6px;vertical-align:1px}.lp{color:#8b8b93;text-decoration:line-through;font-size:12.5px;margin-left:3px}
 .off{color:var(--ok);font-size:11.5px;font-weight:700;margin-left:4px}
 .unit{display:block;color:var(--mut);font-size:11.5px}
@@ -360,7 +360,9 @@ function fmtDate(d){
 /* lines: [{code,name,qty,rate,unit,route}] */
 function lineText(l, i){
   var label = (l.code ? l.code + ' – ' : '') + l.name;
-  return (i+1) + '. ' + label + ' × ' + l.qty + (l.unit ? ' (' + l.unit + ')' : '') + ' @ ' + inr(l.rate) + ' = ' + inr(l.rate * l.qty);
+  var q = l.drum ? (l.qty + ' × 10 m') : (l.qty + (l.unit ? ' (' + l.unit + ')' : ''));
+  var metres = l.drum ? ' (' + (l.qty * 10).toLocaleString('en-IN') + ' m)' : '';
+  return (i+1) + '. ' + label + ' × ' + q + ' @ ' + lpF(l.rate) + ' = ' + inr(l.rate * l.qty) + metres;
 }
 function total(lines){ return lines.reduce(function(s,l){ return s + l.rate * l.qty; }, 0); }
 function shopBlock(s){
@@ -594,6 +596,10 @@ var SHORT = {'Fans':'Fans','Small Appliances & Heaters':'Appliances','Water Heat
 /* chip / list order: Water Purifiers sits next to the other kitchen products (data index stays 15 so saved carts keep working) */
 function catOrder(){ var o = CATS.map(function(_, i){ return i; }), w = CATS.indexOf('Water Purifiers'), h = CATS.indexOf('Cooktops & Hobs'); if (w > h && h >= 0) { o.splice(w, 1); o.splice(h + 1, 0, w); } return o; }
 function lpF(n){ return n % 1 ? '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : inr(n); }
+function isDrum(r){ return r[6] === 'per 1000 m'; }
+function uRate(r){ return isDrum(r) ? r[4] / 100 : r[4]; }
+function uLP(r){ return isDrum(r) ? r[3] / 100 : r[3]; }
+function uUnit(r){ return isDrum(r) ? 'per 10 m' : (r[6] || ''); }
 function icon(name){ return P + (IC[name] || IC.all) + '</svg>'; }
 function picH(img, c, cls){
   if (img) return '<div class="pic' + (cls || '') + '"><img src="' + (img.indexOf('http')===0 ? img : (window.IMGB || 'img/') + img + '.webp') + '" alt="" loading="lazy" decoding="async" width="72" height="72" onerror="this.parentNode.classList.add(\'ic\');this.outerHTML=window.__ic(' + c + ')"></div>';
@@ -683,6 +689,7 @@ fetch('products.json', {cache: 'no-cache'}).then(function(r){ return r.json(); }
       CART_REVIEW.push({ key: k, ident: ident, qty: qty, reason: matches.length ? 'matches ' + matches.length + ' current variants - pick the right one again' : 'no longer in the price list' });
     }
   });
+  try { if (!localStorage.getItem('ns_u10')) { Object.keys(cart).forEach(function(k){ var r0 = BYKEY[k]; if (r0 && isDrum(r0)) { cart[k] = cart[k] * 100; } }); localStorage.setItem('ns_u10', '1'); } } catch(e){}
   save('ns_cart', cart);
   if (PRICE_CHANGES.length || CART_REVIEW.length) toast('Cart updated to current prices' + (CART_REVIEW.length ? ' - some items need review' : ''));
   chips(); render(); bar(); foot();
@@ -720,8 +727,8 @@ function pass(r, toks, flt, skip){
   if (skip !== 'x' && has(flt.x) && !flt.x[f.x]) return false;
   if (skip !== 'y' && has(flt.y) && !flt.y[f.y]) return false;
   if (skip !== 'b' && has(flt.b) && !flt.b[f.b || 'Havells']) return false;
-  if (flt.pmin !== '' && r[4] < +flt.pmin) return false;
-  if (flt.pmax !== '' && r[4] > +flt.pmax) return false;
+  if (flt.pmin !== '' && uRate(r) < +flt.pmin) return false;
+  if (flt.pmax !== '' && uRate(r) > +flt.pmax) return false;
   return !toks.length || matchRow(r.h, toks);
 }
 var SORTS = { pop: 'Popular', lo: 'Price: low to high', hi: 'Price: high to low', az: 'Name A–Z' };
@@ -730,8 +737,8 @@ function groups(){
   D.p.forEach(function(r){
     if (!pass(r, toks, F)) return;
     var g = G[r[13]];
-    if (!g) { g = G[r[13]] = { f: r[13], rows: [], min: r[4], sc: -1, best: r.i }; list.push(g); }
-    g.rows.push(r.i); if (r[4] < g.min) g.min = r[4];
+    if (!g) { g = G[r[13]] = { f: r[13], rows: [], min: uRate(r), sc: -1, best: r.i }; list.push(g); }
+    g.rows.push(r.i); if (uRate(r) < g.min) g.min = uRate(r);
     var s = toks.length ? score(r, toks) : 0;
     if (s > g.sc || (s === g.sc && r[7] < D.p[g.best][7])) { g.sc = s; g.best = r.i; }
   });
@@ -753,16 +760,16 @@ function card(g){
     return '<div class="card" data-f="' + g.f + '" data-v="' + r.i + '" data-k="' + esc(k) + '">' + pic(r) +
       '<div class="info">' + badgeH(r[9]) + '<div class="nm">' + esc(r[1]) + '</div>' +
       '<div class="sub">' + esc([r[2], cleanGrp(r)].filter(Boolean).join(' · ')) + '</div></div>' +
-      '<div class="bot"><div class="pr">' + (r[4] ? '<span class="rt">' + inr(r[4]) + '</span><span class="lpl">LP</span><span class="lp">' + lpF(r[3]) + '</span><span class="off">' + off + '% off</span>' : '<span class="rt nr">Rate on request</span><span class="lpl">LP</span><span class="lpn">' + inr(r[3]) + '</span>') +
-      (r[6] ? '<span class="unit">' + esc(r[6]) + '</span>' : '') + '</div>' +
+      '<div class="bot"><div class="pr">' + (r[4] ? '<span class="rt">' + lpF(uRate(r)) + '</span><span class="lpl">LP</span><span class="lp">' + lpF(uLP(r)) + '</span><span class="off">' + off + '% off</span>' : '<span class="rt nr">Rate on request</span><span class="lpl">LP</span><span class="lpn">' + lpF(uLP(r)) + '</span>') +
+      (r[6] ? '<span class="unit">' + esc(uUnit(r)) + '</span>' : '') + (isDrum(r) ? '<span class="unit">1,000 m drum ' + inr(r[4]) + ' · LP ' + inr(r[3]) + '</span>' : '') + '</div>' +
       (r[4] ? (n ? stepper(n) : '<button class="add" data-a="add" aria-label="Add ' + esc(r[1]) + '">+ Add</button>') : '<span class="nrnote">Ask at the counter</span>') + '</div></div>';
   }
-  var inC = famQty(g.f), cnt = g.rows.length, tot = fam[6].length, bmin = Infinity; g.rows.forEach(function(i){ var rr = D.p[i]; if (rr[4] > 0 && rr[4] < bmin) bmin = rr[4]; });
+  var inC = famQty(g.f), cnt = g.rows.length, tot = fam[6].length, bmin = Infinity; g.rows.forEach(function(i){ var rr = D.p[i]; if (rr[4] > 0 && uRate(rr) < bmin) bmin = uRate(rr); });
   return '<div class="card" data-f="' + g.f + '" data-v="' + r.i + '">' + picH(fam[5], fam[1]) +
     '<div class="info">' + badgeH(fam[4]) + '<div class="nm">' + esc(fam[0]) + '</div>' +
     '<div class="rng">' + esc(fam[7] || (tot + ' options')) + (fam[7] ? ' · ' + tot + ' options' : '') + '</div>' +
     (cnt < tot ? '<div class="sub">' + cnt + ' match' + (cnt === 1 ? '' : 'es') + ' · ' + esc((r[14] || []).join(', ')) + '</div>' : '') + '</div>' +
-    '<div class="bot"><div class="pr">' + (bmin < Infinity ? '<span class="from">from</span><span class="rt">' + inr(bmin) + '</span>' : '<span class="rt nr">Rate on request</span>') + (inC ? '<span class="incart">✓ ' + inC + ' in cart</span>' : '') + '</div>' +
+    '<div class="bot"><div class="pr">' + (bmin < Infinity ? '<span class="from">from</span><span class="rt">' + lpF(bmin) + '</span>' + (isDrum(r) ? '<span class="unit">per 10 m</span>' : '') : '<span class="rt nr">Rate on request</span>') + (inC ? '<span class="incart">✓ ' + inC + ' in cart</span>' : '') + '</div>' +
     '<button class="choose" data-a="choose">Choose ›</button></div></div>';
 }
 function stepper(n){ return '<div class="step"><button data-a="dec" aria-label="Less">−</button><input inputmode="numeric" pattern="[0-9]*" value="' + n + '" data-a="set" aria-label="Quantity"><button data-a="inc" aria-label="More">+</button></div>'; }
@@ -917,11 +924,11 @@ function drawProd(){
     h += '</div>';
   }
   var nud = packNudge(r, PS.qty);
-  h += '<div class="sel"><div class="nm" style="font-size:14px">' + esc(r[1]) + '</div><div class="code">' + (r[2] ? 'Code ' + esc(r[2]) : '') + (r[6] ? ' · ' + esc(r[6]) : '') + '</div>' +
-    '<div class="pr">' + (r[4] ? '<span class="rt">' + inr(r[4]) + '</span><span class="lpl">LP</span><span class="lp">' + lpF(r[3]) + '</span><span class="off">' + off + '% off</span>' : '<span class="rt nr">Rate on request</span><span class="lpl">LP</span><span class="lpn">' + inr(r[3]) + '</span>') + '</div>' +
+  h += '<div class="sel"><div class="nm" style="font-size:14px">' + esc(r[1]) + '</div><div class="code">' + (r[2] ? 'Code ' + esc(r[2]) : '') + (r[6] ? ' · ' + esc(uUnit(r)) : '') + '</div>' +
+    '<div class="pr">' + (r[4] ? '<span class="rt">' + lpF(uRate(r)) + '</span><span class="lpl">LP</span><span class="lp">' + lpF(uLP(r)) + '</span><span class="off">' + off + '% off</span>' : '<span class="rt nr">Rate on request</span><span class="lpl">LP</span><span class="lpn">' + lpF(uLP(r)) + '</span>') + '</div>' + (isDrum(r) ? '<div class="dr">1,000 m drum: ' + inr(r[4]) + ' · LP ' + inr(r[3]) + '</div>' : '') +
     (r[4] && r[12] > 1 ? '<div class="pk">Box of ' + r[12] + (nud ? ' · add ' + nud.add + ' more for a full box (+' + inr(nud.amt) + ') <button class="mini" data-pk="' + nud.to + '" style="margin-left:4px">Make ' + nud.to + '</button>' : '') + '</div>' : '') +
     (r[4] ? '<div class="addrow"><div class="step"><button data-q="-1" aria-label="Less">−</button><input id="pq" inputmode="numeric" pattern="[0-9]*" value="' + PS.qty + '" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></div>' +
-    '<button class="btn p" id="pAdd">' + (inC ? (inC === PS.qty ? '✓ In cart (' + inC + ')' : 'Update cart') : 'Add to cart') + '</button></div>' : '<div class="addrow"><div class="nrnote">List price only. The rate for this size is not open yet, ask at the counter and we will quote it.</div></div>') + '</div>';
+    '<button class="btn p" id="pAdd">' + (inC ? (inC === PS.qty ? '✓ In cart (' + inC + ')' : 'Update cart') : 'Add to cart') + '</button></div>' : '<div class="addrow"><div class="nrnote">List price only. The rate for this size is not open yet, ask at the counter and we will quote it.</div></div>') + (isDrum(r) ? '<div class="dr">' + PS.qty + ' × 10 m = ' + (PS.qty * 10).toLocaleString('en-IN') + ' m' + (PS.qty % 100 === 0 ? ' · ' + (PS.qty / 100) + ' drum' : '') + '</div>' : '') + '</div>';
   var ups = upsell(PS.v, D, 2);
   if (ups.length) h += '<div class="blk"><h3>⬆ Upgrade to</h3>' + ups.map(function(i){ var x = D.p[i]; return '<div class="up" data-i="' + i + '">' + pic(x) + '<div class="t"><b>' + esc(x[1]) + '</b><span>' + inr(x[4]) + '</span> <em>+' + inr(x[4] - r[4]) + ' more</em></div><button class="mini" data-sw="' + i + '">Switch</button></div>'; }).join('') + '</div>';
   var ex = {}; Object.keys(cart).forEach(function(kk){ if (BYKEY[kk]) ex[BYKEY[kk].i] = 1; });
@@ -997,7 +1004,7 @@ $('qx').onclick = function(){ $('q').value = ''; q = ''; this.style.display = 'n
 function cartLines(){
   return Object.keys(cart).map(function(k){
     var r = BYKEY[k]; if (!r) return null;
-    if (!r[4]) return null; return { key: k, code: r[2], name: r[1], qty: cart[k], rate: r[4], lp: r[3], unit: r[6], route: NSC[r[0]] ? 'NS' : 'SG' };
+    if (!r[4]) return null; return { key: k, code: r[2], name: r[1], qty: cart[k], rate: uRate(r), lp: uLP(r), unit: uUnit(r), drum: isDrum(r), route: NSC[r[0]] ? 'NS' : 'SG' };
   }).filter(Boolean);
 }
 function count(){ return Object.keys(cart).reduce(function(s, k){ var r = BYKEY[k]; return s + (r && r[4] > 0 ? cart[k] : 0); }, 0); }
@@ -1032,7 +1039,7 @@ function renderCart(){
   if (!L.length && !notice) { $('lines').innerHTML = '<div class="empty" style="border:0">' + P + '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><b>Your cart is empty</b>Add items from the price list.<div class="eb"><button onclick="document.getElementById(\'backShop\').click()">Browse items</button></div></div>'; $('tots').innerHTML = ''; $('cx').innerHTML = ''; updWa(); return; }
   $('lines').innerHTML = notice + L.map(function(l){
     var r = BYKEY[l.key], nud = packNudge(r, l.qty), attrs = (r[14] || []).join(' · ');
-    return '<div class="line" data-k="' + esc(l.key) + '">' + pic(r) + '<div class="info"><div class="nm">' + esc(l.name) + '</div><div class="sub">' + esc([l.code, attrs].filter(Boolean).join(' · ')) + (l.code || attrs ? ' · ' : '') + inr(l.rate) + (l.unit ? ' ' + esc(l.unit) : '') + '</div></div><div class="ctl">' + stepper(l.qty) + '<button class="rm">Remove</button><div class="amt">' + inr(l.rate * l.qty) + '</div></div>' +
+    return '<div class="line" data-k="' + esc(l.key) + '">' + pic(r) + '<div class="info"><div class="nm">' + esc(l.name) + '</div><div class="sub">' + esc([l.code, attrs].filter(Boolean).join(' · ')) + (l.code || attrs ? ' · ' : '') + lpF(l.rate) + (l.unit ? ' ' + esc(l.unit) : '') + (l.drum ? ' · ' + (l.qty * 10).toLocaleString('en-IN') + ' m' : '') + '</div></div><div class="ctl">' + stepper(l.qty) + '<button class="rm">Remove</button><div class="amt">' + inr(l.rate * l.qty) + '</div></div>' +
       (nud ? '<div class="nudge">📦 Box of ' + nud.pack + ': add ' + nud.add + ' more (+' + inr(nud.amt) + ') <button data-pk="' + nud.to + '">Make it ' + nud.to + '</button></div>' : '') + '</div>';
   }).join('');
   var g = splitByRoute(L), h = '';
