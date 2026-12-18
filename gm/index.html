@@ -360,8 +360,17 @@ function serLab(t){t=ampStrip(String(t||'')).replace(/\b(switches|switch|sockets
 function mInfo(k,name,variant,row,opt){opt=opt||{};return {k:k,name:name,variant:variant,row:row,range:opt.range,cat:opt.cat,sub:opt.sub,grp:opt.grp,c2:opt.c2,vsort:opt.vsort}}
 function seriesVariant(p){var a=ampOf(p);return ((serLab(p[4])||'Standard').replace(/^(\d)/,'Standard $1'))+(a?' · '+a.toUpperCase().replace('AX','Ax'):'')}
 function fanKey(range,base){return 'merge|fan|'+range+'|'+base.toLowerCase()}
+/* Explicit one-card merges requested by Tejas (18 Dec 2026): code -> merged
+   card. Add future merges here; each row keeps its own code/price/pack and
+   cart line, variant buttons switch between them. */
+var MERGE_CODES={
+ '10AC2236XSKAAFT':{k:'merge|gx|socket-2m',name:'Socket 2 Module',variant:'6A 3-Pin',vsort:1},
+ '10AC2142XSKAAFT':{k:'merge|gx|socket-2m',name:'Socket 2 Module',variant:'6A & 16A',vsort:2}
+};
 function mergeInfo(p){
   var n=p[3]||'',r=p[1],c=p[2]||'',m,li;
+  var mc=MERGE_CODES[p[0]];
+  if(mc)return mInfo(mc.k,mc.name,mc.variant,colLabel(p[5])||'Standard',{range:r,cat:c,sub:'Sockets & Jacks · 2 Module',grp:'GX',c2:'Sockets & Jacks',vsort:mc.vsort});
   /* Polycab house wires (added 16 Dec 2026): one card per family, size
      selector, coil length fixed per family. Rates are the existing
      retailer rates from order/products.json (Polycab list w.e.f.
@@ -529,6 +538,7 @@ function buildFamilies(){
     f.vars.forEach(function(v){if(seen[v._a+'|'+v._b]>1&&v._b.indexOf(v[0])<0)v._b=v._b+' · '+v[0]});
     if(order2.length>1)f.amps=order2;
     if(f.amps&&f.grp==='Polycab Wires'){f.defA=f.amps.filter(function(a){return a.indexOf('1.5')===0})[0]||f.amps[0];}
+    if(f.k==='merge|gx|socket-2m')f.defA='6A & 16A'; /* variant with photo opens first */
     if(f.amps&&f.name==='FR Gold Wire'){f.defA=f.amps.filter(function(a){return a.indexOf('1.5')===0})[0]||f.amps[0];f.defCode='30GMW9003E5--FT';}
     if(f.amps&&f.grp==='Fans'){ /* open on the usual sweep, not the smallest */
       var want=/Ceiling/.test(f.c2)?'1200 mm':/Ventilating/.test(f.c2)?'150 mm':'400 mm';
