@@ -256,7 +256,7 @@ body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;ba
 <nav class="wrap quick" aria-label="Popular searches"><span>Popular:</span><button type="button" data-qs="Cuba switch">Cuba switch</button><button type="button" data-qs="MCB">MCB</button><button type="button" data-qs="pankha">Pankha</button><button type="button" data-qs="batti">Batti / LED</button><button type="button" data-qs="plate 6M">Plate 6M</button><button type="button" data-qs="ghanti">Ghanti</button><button type="button" data-qs="polycab taar">Polycab taar</button><button type="button" data-qs="fr gold taar">FR Gold taar</button><button type="button" data-qs="wire">Wire</button></nav>
 <div id="status" class="wrap"><div class="list" id="skel"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
 <main class="wrap list" id="list" aria-live="polite"></main>
-<div class="wrap"><div class="trust"><div><b>1,856</b><span>Products</span></div><div><b>Same-day</b><span>Beat delivery</span></div><div><b>ISI</b><span>Genuine maal</span></div></div></div>
+<div class="wrap"><div class="trust"><div><b id="pcount">—</b><span>Products</span></div><div><b>Same-day</b><span>Beat delivery</span></div><div><b>ISI</b><span>Genuine maal</span></div></div></div>
 <footer class="wrap">
   <div class="fbtns"><a href="../">← Back to price lists</a><a href="tel:+918310462391">Call Electric Hub</a><a href="https://wa.me/918310462391" target="_blank" rel="noopener">WhatsApp Electric Hub</a></div>
 </footer>
@@ -863,6 +863,7 @@ function load(){
     P.forEach(function(p){if(p[12])BEST[p[0]]=1});
     document.getElementById('meta').textContent=P.length+' items · GM Modular + Polycab house wires · rates incl. GST';
     buildFamilies();
+    var pc=document.getElementById('pcount'); if(pc)pc.textContent=FAMS.length.toLocaleString('en-IN');
     document.getElementById('meta').textContent=P.length+' items · GM Modular + Polycab house wires · rates incl. GST';
     draw();
   }).catch(function(){
