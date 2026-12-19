@@ -303,7 +303,7 @@ function kindFor(p){var m=IMGMAP[p[0]];return m?m.k:'empty'}
 var GROUPS=[['All','▦'],['Cuba','🎛️'],['Four Five','🔲'],['GX','🔳'],['Lights','💡'],['Accessories','🔌'],['Fans','<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-.12em"><path d="M3 4h18"/><path d="M12 4v4"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><path d="M10.5 10C7 10 3.5 11 2.5 12.2c2.5.6 6 .3 8.3-1"/><path d="M13.5 10c3.5 0 7 1 8 2.2-2.5.6-6 .3-8.3-1"/><path d="M12 11.6v3.4"/><path d="M10 16h4"/></svg>'],['Appliances','🍳'],['MCB & Switchgear','⚡'],['Polycab Wires','🧵']];
 function grpOf(p){
   var r=p[1],c=p[2]||'',n=p[3]||'';
-  if(r==='Polycab')return 'Polycab Wires';
+  if(r==='Polycab')return /mcb|switchgear/i.test(c)?'MCB & Switchgear':'Polycab Wires';
   if(c!=='Mini MCBs'&&/MCB|RCCB|Isolator|Switchgear|Fuse/i.test(c))return 'MCB & Switchgear';
   if(r==='LED')return 'Lights';
   if(c==='Fans'||(r==='GM Electricals'&&/\bfan\b/i.test(n)&&!/box/i.test(n)))return 'Fans';
@@ -337,6 +337,7 @@ function subOf(p,g){
     if(/RCCB|RCBO/i.test(n))return 'RCCB';
     if(/isolator/i.test(n))return 'Isolators';
     if(/enclosure|\bDB\b|distribution/i.test(n))return 'Enclosures & DBs';
+    if(r==='Polycab')return 'Polycab 10kA MCB';
     if(r==='Cuba'||r==='FourFive'||r==='GX')return (r==='FourFive'?'Four Five':r)+' MCB';
     return 'G-Vault MCB';
   }
@@ -619,8 +620,8 @@ function isNew(f){return f.vars.some(function(v){return /\bNEW\b/.test(v[3])})}
 function cardHtml(f,fi){
   var p=selVar(f),id=p[0],q=cart[id]||0,src=imgFor(p),m=IMGMAP[id]||{};
   var alt=cleanName(p[3])+(p[5]?' · '+(p[2]==='Fans'?p[5]:colLabel(p[5])):'');
-  var isPoly=p[1]==='Polycab';
-  var pic='<div class="pic">'+(isPoly?'<div class="polyph"><div><b>POLYCAB</b><span>House Wire · '+esc(p[14]?p[14].u:'')+'</span></div></div>':src?'<img class="ph" loading="lazy" decoding="async" '+imgAttrs(src)+' alt="'+esc(alt)+'" onerror="imgErr(this)">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
+  var isPoly=p[1]==='Polycab',isPolyWire=isPoly&&p[2]==='House Wires';
+  var pic='<div class="pic">'+(isPolyWire?'<div class="polyph"><div><b>POLYCAB</b><span>House Wire · '+esc(p[14]?p[14].u:'')+'</span></div></div>':src?'<img class="ph" loading="lazy" decoding="async" '+imgAttrs(src)+' alt="'+esc(alt)+'" onerror="imgErr(this)">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
   var off=(p[7]!=null&&p[6]&&p[6]>p[7])?Math.round((1-p[7]/p[6])*100):0;var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span>'+(p[6]?'<span class="lb">'+(isPoly?'LP ':'MRP ')+'<s>'+inr(p[6])+'</s></span>':'')+(off?'<span class="off">'+off+'% OFF</span>':''):'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
   var pills='<div class="pills">'+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+(p[9]===1?'<span class="pill warn">◆ price may vary</span>':'')+(p[9]===2?'<span class="pill warn">Approx. · confirm on billing</span>':'')+(isNew(f)?'<span class="pill">New</span>':'')+'</div>';
   var cols='';
@@ -637,10 +638,10 @@ function cardHtml(f,fi){
   var codes='';
   if(f.vars.length>1){
     codes='<button type="button" class="morecodes" data-tog="'+esc(f.k)+'">'+(openFam[f.k]?'Hide codes':'Show all '+f.vars.length+' codes')+'</button>'+
-    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=(f.amps?v._a+' · ':'')+v._b;return '<div class="cv"><span><b>'+esc(vl)+'</b>'+(v[1]==='Polycab'?'':' · '+esc(v[0]))+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):(v[14]?esc(v[14].u):''))+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
+    '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=(f.amps?v._a+' · ':'')+v._b;return '<div class="cv"><span><b>'+esc(vl)+'</b>'+(v[1]==='Polycab'&&v[2]==='House Wires'?'':' · '+esc(v[0]))+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):(v[14]?esc(v[14].u):''))+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
   }
   return '<article class="card'+(q?' in':'')+(openFam[f.k]?' open':'')+'">'+pic+'<div class="body"><div class="nm">'+esc(cleanName(f.name))+'</div>'+meta+note+cols+'<div class="pr">'+pr+'</div>'+pills+'</div>'+
-   '<div class="act"><span class="code">'+(isPoly?esc(p[14].size)+'<br>'+esc(p[14].u):esc(id)+(p[8]?'<br>Pack '+esc(p[8]):''))+'</span><span class="q" data-qfor="'+esc(id)+'">'+qhtml(id,q)+'</span></div>'+codes+'</article>';
+   '<div class="act"><span class="code">'+(isPolyWire?esc(p[14].size)+'<br>'+esc(p[14].u):esc(id)+(p[8]?'<br>Pack '+esc(p[8]):''))+'</span><span class="q" data-qfor="'+esc(id)+'">'+qhtml(id,q)+'</span></div>'+codes+'</article>';
 }
 var PR={u100:[0,100],m500:[100,500],m2k:[500,2000],o2k:[2000,1e12]};
 var PRL={all:'Any price',u100:'Under ₹100',m500:'₹100–500',m2k:'₹500–2,000',o2k:'Over ₹2,000'};
@@ -846,7 +847,7 @@ function review(){var s=sum(),sh=document.getElementById('sheet'),pn=document.ge
  pn.onclick=function(e){var r=e.target.closest('[data-rm],[data-ql]');if(r){var id0=r.dataset.id||r.dataset.rm;if(r.dataset.rm)delete cart[id0];else{var nq=(cart[id0]||0)+parseInt(r.dataset.ql);if(nq>0)cart[id0]=nq;else delete cart[id0]}save();draw();if(Object.keys(cart).length)review();else sh.classList.remove('on');return}var b=e.target.closest('[data-sg]');if(!b)return;var id=b.dataset.sg;if(b.dataset.t==='range'){var l=s.L.filter(function(l){return l.p[3]===byId(id)[3]&&l.p[5]===byId(id)[5]&&l.p[1]!==byId(id)[1]})[0];if(l)delete cart[l.p[0]]}cart[id]=parseInt(b.dataset.q)||1;save();draw();review()};
  function get(){var o={sn:v('sn'),pn:v('pn'),ph:v('ph'),tw:v('tw'),nt:v('nt')};if(!o.sn||!o.ph){alert('Please enter shop name and phone.');return null}var d=o.ph.replace(/\D/g,'');if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);if(!/^[6-9]\d{9}$/.test(d)){alert('Please enter a correct 10-digit mobile number.');document.getElementById('ph').focus();return null}o.ph=d;try{localStorage.setItem('ehgm_shop',JSON.stringify(o))}catch(e){}return o}
  function v(i){return document.getElementById(i).value.trim()}
- function txt(o,id){var t='*Electric Hub order '+id+'* (GM Modular + Polycab)\n'+o.sn+(o.pn?' - '+o.pn:'')+'\n'+o.ph+(o.tw?', '+o.tw:'')+'\n\n';s.L.forEach(function(l,i){t+=(i+1)+'. '+cleanName(l.p[3])+(l.p[5]?' ('+l.p[5]+')':'')+(l.p[1]==='Polycab'?'':' ['+l.p[0]+']')+' x '+l.q+(l.p[7]!=null?' @ '+l.p[7]:'')+'\n'});t+='\nTotal pcs '+s.n+(s.t?', listed value '+inr(s.t):'');if(o.nt)t+='\nNote: '+o.nt;return t}
+ function txt(o,id){var t='*Electric Hub order '+id+'* (GM Modular + Polycab)\n'+o.sn+(o.pn?' - '+o.pn:'')+'\n'+o.ph+(o.tw?', '+o.tw:'')+'\n\n';s.L.forEach(function(l,i){t+=(i+1)+'. '+cleanName(l.p[3])+(l.p[5]?' ('+l.p[5]+')':'')+(l.p[1]==='Polycab'&&l.p[2]==='House Wires'?'':' ['+l.p[0]+']')+' x '+l.q+(l.p[7]!=null?' @ '+l.p[7]:'')+'\n'});t+='\nTotal pcs '+s.n+(s.t?', listed value '+inr(s.t):'');if(o.nt)t+='\nNote: '+o.nt;return t}
  document.getElementById('sendwa').onclick=function(){var o=get();if(!o)return;var id=oid();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt(o,id)),'_blank');pend(id,o)};
  function pend(id,o){pn.innerHTML='<h2>Complete sending in WhatsApp</h2><p>WhatsApp has opened with order <b>'+id+'</b> typed out. Press Send there, then come back here and confirm. Your order is kept until you confirm - nothing is recorded yet.</p><button type="button" class="btn alt" id="sentok">I have sent it in WhatsApp ✅</button><button type="button" class="btn ghost" id="sentno">Not sent yet - back to my order</button>';document.getElementById('sentok').onclick=function(){addOrder(id,o,s);fin(id)};document.getElementById('sentno').onclick=function(){review()}}
  var em=document.getElementById('sendem');if(em)em.onclick=function(){var o=get();if(!o)return;var id=oid();em.disabled=true;em.textContent='Sending…';
