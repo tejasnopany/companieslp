@@ -863,7 +863,7 @@ function load(){
     P.forEach(function(p){if(p[12])BEST[p[0]]=1});
     document.getElementById('meta').textContent=P.length+' items · GM Modular + Polycab house wires · rates incl. GST';
     buildFamilies();
-    var pc=document.getElementById('pcount'); if(pc)pc.textContent=FAMS.length.toLocaleString('en-IN');
+    var pc=document.getElementById('pcount'); if(pc)pc.textContent=P.length.toLocaleString('en-IN');
     document.getElementById('meta').textContent=P.length+' items · GM Modular + Polycab house wires · rates incl. GST';
     draw();
   }).catch(function(){
