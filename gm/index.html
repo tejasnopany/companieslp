@@ -307,7 +307,7 @@ function grpOf(p){
   if(c!=='Mini MCBs'&&/MCB|RCCB|Isolator|Switchgear|Fuse/i.test(c))return 'MCB & Switchgear';
   if(r==='LED')return 'Lights';
   if(c==='Fans'||(r==='GM Electricals'&&/\bfan\b/i.test(n)&&!/box/i.test(n)))return 'Fans';
-  if(/iron|heater|geyser|kettle|toaster|mixer|induction|appliance/i.test(c+' '+n)&&/^GM (Electricals|Elektra)$/.test(r))return 'Appliances';
+  if(/iron|heater|geyser|kettle|toaster|mixer|induction|immersion|appliance/i.test(c+' '+n)&&/^GM (Electricals|Elektra)$/.test(r))return 'Appliances';
   if(r==='Cuba')return 'Cuba';
   if(r==='FourFive')return 'Four Five';
   if(r==='GX')return 'GX';
