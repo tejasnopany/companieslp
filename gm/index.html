@@ -619,7 +619,7 @@ function cleanSub(n){
 function isNew(f){return f.vars.some(function(v){return /\bNEW\b/.test(v[3])})}
 function cardHtml(f,fi){
   var p=selVar(f),id=p[0],q=cart[id]||0,src=imgFor(p),m=IMGMAP[id]||{};
-  var alt=cleanName(p[3])+(p[5]?' · '+(p[2]==='Fans'?p[5]:colLabel(p[5])):'');
+  var alt=cleanName(p[3])+(p[5]?' · '+((p[2]==='Fans'||p[1]==='GM Elektra')?p[5]:colLabel(p[5])):'');
   var isPoly=p[1]==='Polycab',isPolyWire=isPoly&&p[2]==='House Wires';
   var pic='<div class="pic">'+(isPolyWire?'<div class="polyph"><div><b>POLYCAB</b><span>House Wire · '+esc(p[14]?p[14].u:'')+'</span></div></div>':src?'<img class="ph" loading="lazy" decoding="async" '+imgAttrs(src)+' alt="'+esc(alt)+'" onerror="imgErr(this)">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
   var off=(p[7]!=null&&p[6]&&p[6]>p[7])?Math.round((1-p[7]/p[6])*100):0;var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span>'+(p[6]?'<span class="lb">'+(isPoly?'LP ':'MRP ')+'<s>'+inr(p[6])+'</s></span>':'')+(off?'<span class="off">'+off+'% OFF</span>':''):'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
@@ -633,7 +633,7 @@ function cardHtml(f,fi){
     cols='<div class="crow" role="group" aria-label="Choose colour or option">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'" aria-pressed="'+(v===p)+'">'+esc(v._b)+'</button>'}).join('')+'</div>';
   }
   var sub=f.multi?'':cleanSub(f.sub);
-  var meta='<div class="meta"><b>'+esc(f.range)+'</b> · '+esc(sub&&sub.toLowerCase()!==cleanName(f.name).toLowerCase()?sub:f.cat)+(f.vars.length===1&&p[5]?' · '+esc(p[2]==='Fans'?p[5]:colLabel(p[5])):'')+'</div>';
+  var meta='<div class="meta"><b>'+esc(f.range)+'</b> · '+esc(sub&&sub.toLowerCase()!==cleanName(f.name).toLowerCase()?sub:f.cat)+(f.vars.length===1&&p[5]?' · '+esc((p[2]==='Fans'||p[1]==='GM Elektra')?p[5]:colLabel(p[5])):'')+'</div>';
   var note=src&&m.t?'<div class="phnote">Photo: '+esc(m.t)+'</div>':'';
   var codes='';
   if(f.vars.length>1){
