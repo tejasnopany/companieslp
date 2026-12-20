@@ -509,7 +509,7 @@ function buildFamilies(){
       f.ccts=uniq(f.vars.map(function(v){return v._k}).filter(function(x){return x!=null})).sort(function(a,b){return a-b});
     }else{
       var subs=uniq(f.vars.map(function(v){return serLab(v[4])}));
-      f.vars.forEach(function(v){var a=ampOf(v);v._a=subs.length>1?seriesVariant(v):(a||'Std');v._b=(v[2]==='Fans'?v[5]:colLabel(v[5]))||'Standard';});
+      f.vars.forEach(function(v){var a=ampOf(v);v._a=subs.length>1?seriesVariant(v):(a||'Std');v._b=((v[2]==='Fans'||v[1]==='GM Elektra')?v[5]:colLabel(v[5]))||'Standard';});
       /* 1M/2M/3M is in the code where the subcategory says "2 & 3 Module"
          or says nothing (bell pushes, 6A & 16A sockets). */
       var mods=f.vars.map(function(v){var mm=/^10(?:AA|AC|AE)([1-4])/.exec(v[0]);return mm?mm[1]:null});
