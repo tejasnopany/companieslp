@@ -377,7 +377,7 @@ function mergeInfo(p){
   /* Polycab house wires (added 16 Dec 2026): one card per family, size
      selector, coil length fixed per family. Rates are the existing
      retailer rates from order/products.json (Polycab list w.e.f.
-     27 Nov 2026); rows are code-less in that source, so the POLY- id is
+     20 Dec 2026); rows are code-less in that source, so the POLY- id is
      an internal cart key, not a Polycab item code. */
   if(r==='Polycab'&&p[14])return mInfo('merge|polycab|'+p[14].fam.toLowerCase(),p[14].fam,p[14].size,p[14].u,{range:'Polycab',cat:'House Wires',sub:p[4],grp:'Polycab Wires',c2:'House Wires',vsort:parseFloat(p[14].size)});
   /* Fans: older ERP listings of a model that is also in the fan list.
