@@ -4,10 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="description" content="Havells Galaxy – Sangam, Motihari retailer order form. Search by product or code, check live rates incl. GST, and send your order.">
 <meta name="theme-color" content="#d71920">
 <meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Havells Galaxy – Sangam · Retailer Order">
+<meta property="og:description" content="Live retailer rates incl. GST for Havells &amp; REO. Search items, add to cart, and place your order on WhatsApp or email.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../logo_sangam.png">
 <title>Havells Galaxy – Sangam, Motihari · Retailer Order</title>
-<link rel="icon" type="image/png" href="https://havells.com/media/favicon/stores/1/favicon.png">
+<link rel="icon" type="image/png" href="../logo_sangam.png">
+<link rel="apple-touch-icon" href="../logo_sangam.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var _t=localStorage.getItem('ns-theme');if(_t==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#121316'}}catch(e){}</script>
 <link rel="preload" href="products.json" as="fetch" crossorigin>
 <style>
 :root{--red:#d71920;--red2:#a8111a;--redbg:#fdecec;--ink:#17171a;--mut:#6a6a72;--line:#ececf0;--bg:#f4f4f6;--ok:#0a7d32;--r:14px}
@@ -236,14 +244,68 @@ footer a{color:var(--red2);display:inline-block;min-height:44px;padding:12px 2px
 @media (max-width:370px){.card{grid-template-columns:62px 1fr;gap:4px 9px;padding:9px}.pic{width:62px;height:62px}.nm{font-size:14.5px}.add{min-width:74px;padding:0 12px}.step input{width:40px}.fbtn span{display:none}}
 @media (min-width:640px){.card{grid-template-columns:88px 1fr}.pic{width:88px;height:88px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* UX/UI upgrade: responsive 2-col desktop grid, header polish, card elevation, dark mode parity, back-to-top */
+.brand-acts{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.brand-btn{color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.10);padding:6px 10px;border-radius:9px;min-height:36px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:background .15s ease}
+.brand-btn:hover{background:rgba(255,255,255,.22)}
+.card{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.07),0 10px 24px rgba(0,0,0,.06)}}
+.btt{position:fixed;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:28;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.14);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.btt.on{opacity:1;transform:none;pointer-events:auto}
+.foot-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
+.foot-acts a{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.foot-acts a.wa-link{background:#128c3e;border-color:#128c3e;color:#fff}
+@media (max-width:520px){
+  .brand{flex-wrap:wrap;gap:8px 10px}
+  .brand-acts{width:100%;margin-left:0;justify-content:flex-start}
+  .brand-btn{flex:1 1 auto;justify-content:center;font-size:12px;padding:6px 8px}
+}
+@media (min-width:760px){
+  main{max-width:1080px;padding-left:16px;padding-right:16px}
+  .tool{padding-left:16px;padding-right:16px}
+  .tool > .srow,.tool > .chips{max-width:1048px;margin-left:auto;margin-right:auto}
+  #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #list .card{margin-bottom:0}
+  #list .more,#list .empty{grid-column:1 / -1}
+}
+/* Dark theme parity */
+:root{--card:#fff}
+[data-theme="dark"]{--ink:#f1f2f5;--mut:#9fa3ad;--line:#2a2d35;--bg:#121316;--card:#1a1c21;--redbg:#3a1719;--red2:#ff6b72}
+[data-theme="dark"] .tool{background:rgba(20,21,25,.96)}
+[data-theme="dark"] .search input,[data-theme="dark"] .f,[data-theme="dark"] .prow input{background:#23262d;border-color:#353944;color:var(--ink)}
+[data-theme="dark"] .search input:focus,[data-theme="dark"] .f:focus{background:#1f2228}
+[data-theme="dark"] .card,[data-theme="dark"] .sec,[data-theme="dark"] .empty,[data-theme="dark"] .more,[data-theme="dark"] .fbtn,[data-theme="dark"] .chip,[data-theme="dark"] .sortb,[data-theme="dark"] .opt,[data-theme="dark"] .vc,[data-theme="dark"] .xc,[data-theme="dark"] .sug,[data-theme="dark"] .obc,[data-theme="dark"] .sheet,[data-theme="dark"] .btn.g,[data-theme="dark"] .sf .c,[data-theme="dark"] .empty .eb button,[data-theme="dark"] .act .clr{background:var(--card);border-color:var(--line);color:var(--ink)}
+[data-theme="dark"] .chip.on{background:var(--red);border-color:var(--red);color:#fff}
+[data-theme="dark"] .add,[data-theme="dark"] .mini{background:var(--card);color:#ff6b72;border-color:#e0464e}
+[data-theme="dark"] .btn.s{background:var(--card);color:#4ade80;border-color:#22c55e}
+[data-theme="dark"] .sel,[data-theme="dark"] .nudge,[data-theme="dark"] .rng{background:#23262d;border-color:var(--line);color:var(--ink)}
+[data-theme="dark"] .lpn,[data-theme="dark"] .sel .pk,[data-theme="dark"] .obc .oshop,[data-theme="dark"] .obd .oln{color:#d0d3db}
+[data-theme="dark"] .pic{background:#fff}
+[data-theme="dark"] .pic.ic{background:#262a33}
+[data-theme="dark"] .up{background:#2a2315;border-color:#5a4720}
+[data-theme="dark"] .cnote{background:#2a2414;border-color:#5a4a20;color:#f3dfb0}
+[data-theme="dark"] .cnote.warn,[data-theme="dark"] .warn{background:#341a1d;border-color:#693037;color:#ffb4bd}
+[data-theme="dark"] .bdg.b2{background:#3f3012;color:#ffd580}
+[data-theme="dark"] .bdg.b1{background:#152c44;color:#8fc7ff}
+[data-theme="dark"] .bdg.b3{background:#2a2d35;color:#cfd3dc}
+[data-theme="dark"] .obd .acts button,[data-theme="dark"] .obd .acts a{background:#23262d;border-color:#3a3f4b;color:var(--ink)}
+[data-theme="dark"] .sk .pic,[data-theme="dark"] .sk .l{background:linear-gradient(90deg,#252830 0,#313540 40%,#252830 80%);background-size:300% 100%}
+[data-theme="dark"] .step input{background:#23262d;color:var(--ink)}
+[data-theme="dark"] .grab{background:#454a56}
+[data-theme="dark"] .bar{background:#1f2229;border:1px solid #303440}
 </style>
 </head>
 <body>
 <div class="brand">
   <div class="mark">SG</div>
   <h1>Havells Galaxy – Sangam<small>Main Road, Motihari · Retailer order · Rates incl. GST</small></h1>
-  <a href="#orders" id="bookBtn" style="margin-left:auto;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;opacity:.92;border:1px solid rgba(255,255,255,.55);padding:6px 10px;border-radius:9px;flex:none">Order book</a>
-  <a href="../" style="color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;opacity:.92;border:1px solid rgba(255,255,255,.55);padding:6px 10px;border-radius:9px;flex:none">← Price lists</a>
+  <div class="brand-acts">
+    <a class="brand-btn" href="tel:+918310462391">Call</a>
+    <button class="brand-btn" type="button" id="thmBtn" aria-label="Toggle dark mode">Dark</button>
+    <a class="brand-btn" href="#orders" id="bookBtn">Order book</a>
+    <a class="brand-btn" href="../">&larr; Lists</a>
+  </div>
 </div>
 <div class="tool" id="shopTop">
   <div class="srow">
@@ -1078,11 +1140,40 @@ function foot(){
   var h = '<b>Price lists used (effective date)</b><div class="dates">';
   catOrder().forEach(function(i){ var c = CATS[i]; if (c) h += '<div><span>' + esc(c) + '</span><span>' + esc(D.dates[c] || '') + '</span></div>'; });
   h += '</div><p>Your Rate = List Price − 35% (Chimneys, Cooktops &amp; Hobs: − 30%). Rates incl. GST, subject to change. Final bill as per stock and current price list. “Best seller” / “Popular” = our counter’s top-selling families (Sangam counter sales, Apr–Aug 2026); “Featured” = shop pick. Product photos: havells.com.</p>' +
-    '<p><a href="../">← All price lists</a> · Havells Galaxy – Sangam, Main Road, Motihari</p>';
+    '<div class="foot-acts">' +
+    '<a href="../">← All price lists</a>' +
+    '<a href="../gm/">GM + Polycab Order →</a>' +
+    '<a href="tel:+918310462391">Call Sangam</a>' +
+    '<a class="wa-link" href="https://wa.me/918310462391" target="_blank" rel="noopener">WhatsApp</a>' +
+    '</div>' +
+    '<p>Havells Galaxy – Sangam, Main Road, Motihari</p>';
   $('foot').innerHTML = h;
 }
 })();
 
+/* Theme toggle & back-to-top */
+(function(){
+  var tb = document.getElementById('thmBtn');
+  function sync(){
+    var dk = document.documentElement.dataset.theme === 'dark';
+    if (tb) { tb.textContent = dk ? 'Light' : 'Dark'; tb.setAttribute('aria-label', dk ? 'Switch to light mode' : 'Switch to dark mode'); }
+    var m = document.querySelector('meta[name=theme-color]');
+    if (m) m.content = dk ? '#121316' : '#d71920';
+  }
+  sync();
+  if (tb) tb.onclick = function(){
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('ns-theme', next); } catch(e){}
+    sync();
+  };
+  var bt = document.getElementById('btt');
+  if (bt) {
+    window.addEventListener('scroll', function(){ bt.classList.toggle('on', window.scrollY > 600); }, { passive: true });
+    bt.onclick = function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  }
+})();
 </script>
+<button type="button" class="btt" id="btt" aria-label="Back to top">&uarr; Top</button>
 </body>
 </html>

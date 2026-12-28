@@ -4,7 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Price Lists · Electric Hub Sangam</title>
-<link rel="icon" type="image/png" href="logo_sangam.png">
+    <meta name="description" content="Latest official price lists and retailer rate lists for Havells, GM Modular, Polycab, Anchor by Panasonic, and Energypipe from Electric Hub, Sangam &amp; New Sangam, Motihari." />
+    <meta name="theme-color" content="#fdfbf6" />
+    <meta property="og:title" content="Price Lists · Electric Hub Sangam, Motihari" />
+    <meta property="og:description" content="Open or download official price lists for Havells, GM Modular, Polycab, Anchor &amp; Energypipe, or place a retailer order online." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="logo_sangam.png" />
+    <link rel="icon" type="image/png" href="logo_sangam.png" />
+    <link rel="apple-touch-icon" href="logo_sangam.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -159,6 +167,154 @@
       .na-det summary { cursor:pointer; font:var(--type-small); font-weight:600; color:var(--text-secondary); padding:2px 0; }
       .na-det[open] summary { margin-bottom:4px; }
       @media (max-width:640px) { .na-grid { grid-template-columns:1fr; } .na-card > img, .main .na-card > img, .na-card > .na-art { width:104px !important; min-width:104px; } .na-card > img, .main .na-card > img { object-position:center; } }
+
+      /* UI/UX polish: dual hero CTAs, PDF size chips, search clear & quick chips, cover framing, dark mode contrast, back-to-top */
+      .hero__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+      .hero-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 46px;
+        padding: 11px 20px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14.5px;
+        text-decoration: none;
+        transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      }
+      .hero-cta:hover { transform: translateY(-1px); }
+      .hero-cta--havells { background: #e0252c; color: #fff; box-shadow: 0 6px 18px rgba(224, 37, 44, 0.34); }
+      .hero-cta--havells:hover { background: #c51d23; }
+      .hero-cta--gm { background: #0e7a3d; color: #fff; box-shadow: 0 6px 18px rgba(14, 122, 61, 0.28); }
+      .hero-cta--gm:hover { background: #0a6331; }
+      .hero-cta:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+      .x-search-wrap { position: relative; }
+      .x-search-wrap input { padding-right: 46px; }
+      .x-clear {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        display: none;
+      }
+      .x-clear.on { display: grid; place-items: center; }
+      .x-clear:hover { background: var(--fill-tertiary); color: var(--text-primary); }
+      .x-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+      .x-quick button {
+        border: 1px solid var(--stroke-primary);
+        background: var(--fill-primary-on);
+        color: var(--text-secondary);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font: var(--type-caption);
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 32px;
+        transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+      }
+      .x-quick button:hover { color: var(--text-primary); border-color: var(--text-primary); }
+
+      /* Subtle frame around PDF covers so white pages pop cleanly on light backgrounds */
+      .x-cover {
+        border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.05) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+      }
+      .x-tile:hover .x-cover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10), 0 14px 28px rgba(0, 0, 0, 0.08) !important;
+      }
+      .x-meta-row { order: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .x-size {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 8px;
+        border-radius: var(--r-pill);
+        font: var(--type-caption);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-secondary);
+        background: var(--fill-tertiary);
+        border: 1px solid var(--stroke-secondary);
+      }
+      .x-size--lg {
+        color: #8a5200;
+        background: #fff4dd;
+        border-color: #f0cf88;
+      }
+      [data-theme="dark"] .x-size--lg {
+        color: #ffd580;
+        background: rgba(245, 166, 35, 0.14);
+        border-color: rgba(245, 166, 35, 0.35);
+      }
+      [data-theme="dark"] .x-cover { border-color: rgba(255, 255, 255, 0.12) !important; }
+      [data-theme="dark"] .na-chip { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.18); color: var(--text-primary); }
+      .na-art--c { background: linear-gradient(135deg, #0b3954, #1b7f79); }
+      .na-card { border: 1px solid var(--stroke-secondary); }
+      .x-empty-box {
+        padding: 28px 20px;
+        border-radius: 14px;
+        border: 1px dashed var(--stroke-primary);
+        background: var(--fill-tertiary);
+        text-align: center;
+      }
+      .x-empty-box p { margin: 0 0 12px; color: var(--text-secondary); font: var(--type-body); }
+      .x-empty-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+      .x-empty-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 10px;
+        text-decoration: none;
+        font: var(--type-small);
+        font-weight: 700;
+        border: 1px solid var(--stroke-primary);
+        color: var(--text-primary);
+        background: var(--fill-primary-on);
+      }
+      .btt {
+        position: fixed;
+        right: 18px;
+        bottom: 20px;
+        z-index: 40;
+        min-height: 42px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--stroke-primary);
+        background: var(--fill-primary-on);
+        color: var(--text-primary);
+        font: var(--type-small);
+        font-weight: 700;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      .btt.on { opacity: 1; transform: none; pointer-events: auto; }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; font: var(--type-small); font-weight: 600; }
+      .foot-links a { text-decoration: none; }
+      .foot-links a:hover { text-decoration: underline; }
+      @media (max-width: 640px) {
+        .hero__ctas { flex-direction: column; }
+        .hero-cta { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-cover, .hero-cta, .btt { transition: none !important; }
+      }
     </style>
   </head>
   <body>
@@ -171,7 +327,10 @@
             <h1>Latest Price Lists</h1>
             <p class="hero__sub">Open or download brand price lists and our own rate lists, all in one place.</p>
             <p class="hero__meta">Havells · GM Modular · Energypipe · Polycab · Anchor · Motihari, Bihar</p>
-            <p style="margin:18px 0 0"><a href="order/" style="display:inline-block;background:#e0252c;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:12px;box-shadow:0 4px 14px rgba(224,37,44,.35)">Retailer Order → browse items &amp; send your order</a></p>
+            <div class="hero__ctas">
+              <a class="hero-cta hero-cta--havells" href="order/">Havells Order &rarr;</a>
+              <a class="hero-cta hero-cta--gm" href="gm/">GM + Polycab Order &rarr;</a>
+            </div>
           </div>
           <ul class="x-logos" aria-label="Our businesses">
             <li><span class="x-logo__tile"><img src="logo_ehub.png" alt="Electric Hub logo" /></span><span class="x-logo__cap">Electric Hub</span></li>
@@ -196,7 +355,19 @@
 
         <div class="x-search" role="search">
           <label for="q">Find a price list</label>
-          <input id="q" type="search" placeholder="Try geyser, pankha, wires, MCB, fans…" autocomplete="off" />
+          <div class="x-search-wrap">
+            <input id="q" type="search" placeholder="Try geyser, pankha, wires, MCB, fans…" autocomplete="off" />
+            <button type="button" class="x-clear" id="q-clear" aria-label="Clear search">&times;</button>
+          </div>
+          <div class="x-quick" aria-label="Quick searches">
+            <button type="button" data-q="wires">Wires</button>
+            <button type="button" data-q="mcb">MCB &amp; DB</button>
+            <button type="button" data-q="switches">Switches</button>
+            <button type="button" data-q="fans">Fans</button>
+            <button type="button" data-q="led">LED</button>
+            <button type="button" data-q="geyser">Geyser</button>
+            <button type="button" data-q="polycab">Polycab</button>
+          </div>
           <p class="fineprint" id="q-status" aria-live="polite"></p>
         </div>
 
@@ -211,7 +382,7 @@
             <article class="na-card"><div class="na-art na-art--b"><span>Life Safe Max</span></div><div class="na-body"><h3>Havells Life Safe Max<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">105 °C</span><span class="na-chip">OI &gt;30%</span></div><p class="na-note">Rates to be announced.</p></div></article>
             <article class="na-card"><div class="na-art na-art--a"><span>Life Line Advanced</span></div><div class="na-body"><h3>Havells Life Line Advanced<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">95 °C</span><span class="na-chip">OI &gt;29%</span></div><p class="na-note">Rates to be announced.</p></div></article>
             <article class="na-card"><img src="new/lifesure-hr.jpg?v=2" alt="Havells Lifesure HR 1.0 sq mm 90 m pack, front" width="1024" height="576" loading="lazy" /><div class="na-body"><h3>Havells Lifesure HR<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">HRFR</span><span class="na-chip">95 °C</span><span class="na-chip">OI &gt;29%</span><span class="na-chip">Extra flexible</span></div><p class="na-line">99.97% pure copper conductor.</p><details class="na-det"><summary>List price, HRFR 90 m</summary><table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.5 sq mm</td><td>₹1,500</td></tr><tr><td>0.75 sq mm</td><td>₹2,070</td></tr><tr><td>1 sq mm</td><td>₹2,655</td></tr><tr><td>1.5 sq mm</td><td>₹3,895</td></tr><tr><td>2.5 sq mm</td><td>₹6,205</td></tr><tr><td>4 sq mm</td><td>₹9,700</td></tr><tr><td>6 sq mm</td><td>₹14,490</td></tr></tbody></table><p class="na-note">List price per 90 m coil, any colour (w.e.f. 18 Dec 2026).</p></details></div></article>
-            <article class="na-card"><div class="na-body"><h3>Polycab Primma e-Beam<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">Crosslinked HR FR lead-free PVC</span></div><details class="na-det"><summary>List price, 90 m coil</summary><table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.75 sq mm</td><td>₹2,090</td></tr><tr><td>1 sq mm</td><td>₹2,735</td></tr><tr><td>1.5 sq mm</td><td>₹4,005</td></tr><tr><td>2.5 sq mm</td><td>₹6,320</td></tr><tr><td>4 sq mm</td><td>₹9,495</td></tr><tr><td>6 sq mm</td><td>₹14,200</td></tr></tbody></table><p class="na-note">Any colour (Polycab list w.e.f. 20 Dec 2026).</p></details></div></article>
+            <article class="na-card"><div class="na-art na-art--c"><span>Primma e-Beam</span></div><div class="na-body"><h3>Polycab Primma e-Beam<span class="na-tag">New</span></h3><div class="na-chips"><span class="na-chip">Crosslinked HR FR lead-free PVC</span></div><details class="na-det"><summary>List price, 90 m coil</summary><table class="na-rate"><thead><tr><th>Size</th><th>List price / 90 m</th></tr></thead><tbody><tr><td>0.75 sq mm</td><td>₹2,090</td></tr><tr><td>1 sq mm</td><td>₹2,735</td></tr><tr><td>1.5 sq mm</td><td>₹4,005</td></tr><tr><td>2.5 sq mm</td><td>₹6,320</td></tr><tr><td>4 sq mm</td><td>₹9,495</td></tr><tr><td>6 sq mm</td><td>₹14,200</td></tr></tbody></table><p class="na-note">Any colour (Polycab list w.e.f. 20 Dec 2026).</p></details></div></article>
           </div>
           <p class="na-note" style="margin-top:12px">Havells launches: anti-termite and rodent feature valid 12 months from date of manufacture. OI = oxygen index. Details from the Havells launch note (footnotes apply). See the Wires lists below for all sizes and terms.</p>
         </section>
@@ -227,7 +398,7 @@
               <a class="x-cover" href="pdf/ElectricHub_GM_Cuba_DBP.pdf" target="_blank" rel="noopener" aria-label="Open GM Cuba Switches &amp; Plates (DBP) rate list"><img src="ElectricHub_GM_Cuba_DBP.jpg" alt="Cover of the Electric Hub GM Cuba Switches &amp; Plates (DBP) rate list" width="340" height="480" loading="lazy" /></a>
               <h3>GM Cuba Switches &amp; Plates (DBP)</h3>
               <p>Cuba switches, sockets, regulators and Meta, Plano and surface cover plates</p>
-              <p class="x-date">Rate list Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">Rate list Oct 2026</p><span class="x-size">19 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/ElectricHub_GM_Cuba_DBP.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/ElectricHub_GM_Cuba_DBP.pdf" download>Download</a>
@@ -237,7 +408,7 @@
               <a class="x-cover" href="pdf/ElectricHub_GM_LED_DBP.pdf" target="_blank" rel="noopener" aria-label="Open GM LED (DBP) rate list"><img src="ElectricHub_GM_LED_DBP.jpg" alt="Cover of the Electric Hub GM LED (DBP) rate list" width="340" height="480" loading="lazy" /></a>
               <h3>GM LED (DBP)</h3>
               <p>GM LED lamps and lights, dealer prices by watt</p>
-              <p class="x-date">Rate list Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">Rate list Oct 2026</p><span class="x-size">1.3 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/ElectricHub_GM_LED_DBP.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/ElectricHub_GM_LED_DBP.pdf" download>Download</a>
@@ -247,7 +418,7 @@
               <a class="x-cover" href="pdf/ElectricHub_GM_FourFive_Casaviva_DBP.pdf" target="_blank" rel="noopener" aria-label="Open GM Four Five &amp; Casaviva (DBP) rate list"><img src="ElectricHub_GM_FourFive_Casaviva_DBP.jpg" alt="Cover of the Electric Hub GM Four Five &amp; Casaviva (DBP) rate list" width="340" height="480" loading="lazy" /></a>
               <h3>GM Four Five &amp; Casaviva (DBP)</h3>
               <p>Casaviva cover plates, Four Five switches, sockets and accessories in white, black and grey</p>
-              <p class="x-date">Rate list Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">Rate list Oct 2026</p><span class="x-size">2.0 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/ElectricHub_GM_FourFive_Casaviva_DBP.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/ElectricHub_GM_FourFive_Casaviva_DBP.pdf" download>Download</a>
@@ -257,7 +428,7 @@
               <a class="x-cover" href="pdf/ElectricHub_Polycab_Switchgear.pdf" target="_blank" rel="noopener" aria-label="Open Polycab Switchgear rate list"><img src="ElectricHub_Polycab_Switchgear.jpg" alt="Cover of the Electric Hub Polycab Switchgear rate list" width="340" height="480" loading="lazy" /></a>
               <h3>Polycab Switchgear</h3>
               <p>Polycab MCBs, isolators, RCCBs and more, retailer rates incl. GST</p>
-              <p class="x-date">w.e.f. 26 Dec 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 26 Dec 2026</p><span class="x-size">903 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/ElectricHub_Polycab_Switchgear.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/ElectricHub_Polycab_Switchgear.pdf" download>Download</a>
@@ -267,7 +438,7 @@
               <a class="x-cover" href="pdf/NewSangam_Havells_Catalogue.pdf" target="_blank" rel="noopener" aria-label="Open New Sangam Havells price catalogue"><img src="NewSangam_Havells_Catalogue.jpg" alt="Cover of the New Sangam Havells price catalogue" width="340" height="480" loading="lazy" /></a>
               <h3>New Sangam: Havells Catalogue</h3>
               <p>112 models: chimneys, hobs, cooktops and water purifiers, MRP and LP</p>
-              <p class="x-date">Catalogue Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">Catalogue Oct 2026</p><span class="x-size">1.8 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/NewSangam_Havells_Catalogue.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/NewSangam_Havells_Catalogue.pdf" download>Download</a>
@@ -288,7 +459,7 @@
               <a class="x-cover" href="pdf/Havells_ConsumerCables.pdf" target="_blank" rel="noopener" aria-label="Open Havells Wires price list"><img src="Havells_ConsumerCables.jpg" alt="Cover of the Havells Wires price list" width="340" height="480" loading="lazy" /></a>
               <h3>Wires</h3>
               <p>Life Line, Lifebeam, Lifesafe Max, Lifesure HR, consumer cables</p>
-              <p class="x-date">w.e.f. 18 Dec 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 18 Dec 2026</p><span class="x-size">4.9 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_ConsumerCables.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_ConsumerCables.pdf" download>Download</a>
@@ -298,7 +469,7 @@
               <a class="x-cover" href="pdf/REO_Range_LP.pdf" target="_blank" rel="noopener" aria-label="Open REO Range price list"><img src="REO_Range_LP.jpg" alt="Cover of the REO Range price list" width="340" height="480" loading="lazy" /></a>
               <h3>REO Range</h3>
               <p>Switches, MCB, fans, lighting</p>
-              <p class="x-date">w.e.f. 21 Sep 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 21 Sep 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">10.8 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/REO_Range_LP.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/REO_Range_LP.pdf" download>Download</a>
@@ -308,7 +479,7 @@
               <a class="x-cover" href="pdf/REO_Wire.pdf" target="_blank" rel="noopener" aria-label="Open REO Wire price list"><img src="REO_Wire.jpg" alt="Cover of the REO Wire price list" width="340" height="480" loading="lazy" /></a>
               <h3>REO Wire</h3>
               <p>REO house wires</p>
-              <p class="x-date">Applicable from 27 Nov 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 27 Nov 2026</p><span class="x-size">2.0 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/REO_Wire.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/REO_Wire.pdf" download>Download</a>
@@ -318,7 +489,7 @@
               <a class="x-cover" href="pdf/Havells_Crabtree_Switches.pdf" target="_blank" rel="noopener" aria-label="Open Havells Crabtree Switches price list"><img src="Havells_Crabtree_Switches.jpg" alt="Cover of the Havells Crabtree Switches price list" width="340" height="480" loading="lazy" /></a>
               <h3>Crabtree Switches</h3>
               <p>Athena, Coral, Verona, Fabio and more</p>
-              <p class="x-date">w.e.f. 1 Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Oct 2026</p><span class="x-size">7.4 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Crabtree_Switches.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Crabtree_Switches.pdf" download>Download</a>
@@ -328,7 +499,7 @@
               <a class="x-cover" href="pdf/Havells_Switches_Catalogue.pdf" target="_blank" rel="noopener" aria-label="Open Havells Switches catalogue"><img src="Havells_Switches_Catalogue.jpg" alt="Cover of the Havells Switches catalogue" width="340" height="480" loading="lazy" /></a>
               <h3>Switches Catalogue</h3>
               <p>Havells modular switches, plates and plugtops: full range with finishes</p>
-              <p class="x-date">Catalogue, May 2023</p>
+              <div class="x-meta-row"><p class="x-date">Catalogue, May 2023</p><span class="x-size">6.5 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Switches_Catalogue.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Switches_Catalogue.pdf" download>Download</a>
@@ -338,7 +509,7 @@
               <a class="x-cover" href="pdf/Havells_Apogee.pdf" target="_blank" rel="noopener" aria-label="Open Havells Apogee price list"><img src="Havells_Apogee.jpg" alt="Cover of the Havells Apogee price list" width="340" height="480" loading="lazy" /></a>
               <h3>Apogee Switches & Plates</h3>
               <p>Havells Apogee decorative plates, switches, sockets and smart modules</p>
-              <p class="x-date">w.e.f. 1 Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Oct 2026</p><span class="x-size">2.4 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Apogee.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Apogee.pdf" download>Download</a>
@@ -348,7 +519,7 @@
               <a class="x-cover" href="pdf/Havells_ConsumerSwitchgear.pdf" target="_blank" rel="noopener" aria-label="Open Havells Consumer Switchgear price list"><img src="Havells_ConsumerSwitchgear.jpg" alt="Cover of the Havells Consumer Switchgear price list" width="340" height="480" loading="lazy" /></a>
               <h3>Consumer Switchgear</h3>
               <p>Euro-II MCB, RCCB, DB</p>
-              <p class="x-date">w.e.f. 16 Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 16 Oct 2026</p><span class="x-size">1.9 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_ConsumerSwitchgear.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_ConsumerSwitchgear.pdf" download>Download</a>
@@ -358,7 +529,7 @@
               <a class="x-cover" href="pdf/Havells_X7.pdf" target="_blank" rel="noopener" aria-label="Open Havells X7 Switchgear price list"><img src="Havells_X7.jpg" alt="Cover of the Havells X7 Switchgear price list" width="340" height="480" loading="lazy" /></a>
               <h3>X7 Switchgear</h3>
               <p>X7 switchgear range</p>
-              <p class="x-date">w.e.f. 16 Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 16 Oct 2026</p><span class="x-size">648 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_X7.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_X7.pdf" download>Download</a>
@@ -368,7 +539,7 @@
               <a class="x-cover" href="pdf/Havells_STADx.pdf" target="_blank" rel="noopener" aria-label="Open Havells STADx Switchgear price list"><img src="Havells_STADx.jpg" alt="Cover of the Havells STADx Switchgear price list" width="340" height="480" loading="lazy" /></a>
               <h3>STADx Switchgear</h3>
               <p>STADx MCB, RCCB, RCBO, DB, solar</p>
-              <p class="x-date">w.e.f. 16 Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 16 Oct 2026</p><span class="x-size">987 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_STADx.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_STADx.pdf" download>Download</a>
@@ -378,7 +549,7 @@
               <a class="x-cover" href="pdf/Havells_Changeover_SwitchFuse.pdf" target="_blank" rel="noopener" aria-label="Open Havells General Purpose Switchgear price list"><img src="Havells_Changeover_SwitchFuse.jpg" alt="Cover of the Havells General Purpose Switchgear price list" width="340" height="480" loading="lazy" /></a>
               <h3>General Purpose Switchgear</h3>
               <p>Changeover switches, switch fuse units, kit-kat fuses</p>
-              <p class="x-date">w.e.f. 1 Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Oct 2026</p><span class="x-size">886 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Changeover_SwitchFuse.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Changeover_SwitchFuse.pdf" download>Download</a>
@@ -388,7 +559,7 @@
               <a class="x-cover" href="pdf/Havells_LV_Switchgear.pdf" target="_blank" rel="noopener" aria-label="Open Havells LV Switchgear price list"><img src="Havells_LV_Switchgear.jpg" alt="Cover of the Havells LV Switchgear price list" width="340" height="480" loading="lazy" /></a>
               <h3>LV Switchgear &amp; Controlgear</h3>
               <p>ACB, MCCB, contactors, starters, power quality</p>
-              <p class="x-date">w.e.f. 1 Apr 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Apr 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">17.9 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_LV_Switchgear.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_LV_Switchgear.pdf" download>Download</a>
@@ -398,7 +569,7 @@
               <a class="x-cover" href="pdf/Havells_Fans.pdf" target="_blank" rel="noopener" aria-label="Open Havells Fans price list"><img src="Havells_Fans.jpg" alt="Cover of the Havells Fans price list" width="340" height="480" loading="lazy" /></a>
               <h3>Fans</h3>
               <p>Ceiling, BLDC, ventilation and Windstorm fans</p>
-              <p class="x-date">w.e.f. 1 Nov 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Nov 2026</p><span class="x-size">4.8 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Fans.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Fans.pdf" download>Download</a>
@@ -409,6 +580,7 @@
               <h3>Consumer &amp; Industrial Fans Catalogue</h3>
               <p>Full fan range: ceiling, wall, pedestal, exhaust, industrial</p>
               <p class="x-date x-date--none">Date not stated</p>
+              <div class="x-meta-row"><p class="x-date x-date--none">Catalogue · Apr 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">26.2 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Fans_Catalogue.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Fans_Catalogue.pdf" download>Download</a>
@@ -419,6 +591,7 @@
               <h3>BLDC+ 400 Fans</h3>
               <p>Supro, Epic Storm, Novaire, Enticer: inaugural prices</p>
               <p class="x-date x-date--none">Date not stated</p>
+              <div class="x-meta-row"><p class="x-date x-date--none">Leaflet · Sep 2026</p><span class="x-size">652 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_BLDC400_Fans.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_BLDC400_Fans.pdf" download>Download</a>
@@ -429,6 +602,7 @@
               <h3>Super Hi-Speed BLDC+ Catalogue</h3>
               <p>BLDC+ fan range brochure</p>
               <p class="x-date x-date--none">Date not stated</p>
+              <div class="x-meta-row"><p class="x-date x-date--none">Catalogue · Sep 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">10.9 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_BLDC_Catalogue.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_BLDC_Catalogue.pdf" download>Download</a>
@@ -438,7 +612,7 @@
               <a class="x-cover" href="pdf/Havells_ConsumerLEDLighting.pdf" target="_blank" rel="noopener" aria-label="Open Havells Consumer LED Lighting price list"><img src="Havells_ConsumerLEDLighting.jpg?v=20261128" alt="Cover of the Havells Consumer LED Lighting price list" width="340" height="480" loading="lazy" /></a>
               <h3>Consumer LED Lighting</h3>
               <p>LED bulbs, battens and home lighting</p>
-              <p class="x-date">Applicable from 1 Dec 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Dec 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">11.7 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_ConsumerLEDLighting.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_ConsumerLEDLighting.pdf" download>Download</a>
@@ -448,7 +622,7 @@
               <a class="x-cover" href="pdf/Havells_Appliances.pdf" target="_blank" rel="noopener" aria-label="Open Havells Appliances price list"><img src="Havells_Appliances.jpg" alt="Cover of the Havells Appliances price list" width="340" height="480" loading="lazy" /></a>
               <h3>Appliances</h3>
               <p>Mixers, kettles, air fryers, irons, heaters</p>
-              <p class="x-date">w.e.f. 26 Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 26 Oct 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">16.0 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Appliances.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Appliances.pdf" download>Download</a>
@@ -458,7 +632,7 @@
               <a class="x-cover" href="pdf/Havells_Appliances_Nov2026.pdf" target="_blank" rel="noopener" aria-label="Open Havells Appliances revised price list"><img src="Havells_Appliances_Nov2026.jpg" alt="Cover of the Havells Appliances revised price list" width="340" height="480" loading="lazy" /></a>
               <h3>Appliances: Revised LP</h3>
               <p>Old vs new LP, mixers, kettles, irons, heaters</p>
-              <p class="x-date">w.e.f. 1 Nov 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Nov 2026</p><span class="x-size">56 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Appliances_Nov2026.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Appliances_Nov2026.pdf" download>Download</a>
@@ -468,7 +642,7 @@
               <a class="x-cover" href="pdf/Havells_WaterHeaters.pdf" target="_blank" rel="noopener" aria-label="Open Havells Water Heaters price list"><img src="Havells_WaterHeaters.jpg" alt="Cover of the Havells Water Heaters price list" width="340" height="480" loading="lazy" /></a>
               <h3>Water Heaters</h3>
               <p>Geysers and water heaters</p>
-              <p class="x-date">w.e.f. 1 Nov 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Nov 2026</p><span class="x-size">1.8 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_WaterHeaters.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_WaterHeaters.pdf" download>Download</a>
@@ -478,7 +652,7 @@
               <a class="x-cover" href="pdf/Havells_WaterHeater_Catalogue.pdf" target="_blank" rel="noopener" aria-label="Open Havells Water Heater Range Catalogue 2026"><img src="Havells_WaterHeater_Catalogue.jpg" alt="Cover of the Havells Water Heater Range Catalogue 2026" width="340" height="480" loading="lazy" /></a>
               <h3>Water Heater Catalogue</h3>
               <p>Full water heater range, product details</p>
-              <p class="x-date">Catalogue 2026</p>
+              <div class="x-meta-row"><p class="x-date">Catalogue 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">20.8 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_WaterHeater_Catalogue.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_WaterHeater_Catalogue.pdf" download>Download</a>
@@ -488,7 +662,7 @@
               <a class="x-cover" href="pdf/Standard_WaterHeaters.pdf" target="_blank" rel="noopener" aria-label="Open Standard Water Heaters price list"><img src="Standard_WaterHeaters.jpg" alt="Cover of the Standard Water Heaters price list" width="340" height="480" loading="lazy" /></a>
               <h3>Standard Water Heaters</h3>
               <p>Standard by Havells geysers, instant heaters, immersion rods</p>
-              <p class="x-date">w.e.f. 23 Nov 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 23 Nov 2026</p><span class="x-size">787 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Standard_WaterHeaters.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Standard_WaterHeaters.pdf" download>Download</a>
@@ -498,7 +672,7 @@
               <a class="x-cover" href="pdf/Havells_PersonalGrooming.pdf" target="_blank" rel="noopener" aria-label="Open Havells Personal Grooming price list"><img src="Havells_PersonalGrooming.jpg" alt="Cover of the Havells Personal Grooming price list" width="340" height="480" loading="lazy" /></a>
               <h3>Personal Grooming</h3>
               <p>Grooming appliances</p>
-              <p class="x-date">w.e.f. 1 Dec 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Dec 2026</p><span class="x-size">843 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_PersonalGrooming.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_PersonalGrooming.pdf" download>Download</a>
@@ -508,7 +682,7 @@
               <a class="x-cover" href="pdf/Havells_AirCooler.pdf" target="_blank" rel="noopener" aria-label="Open Havells Air Coolers price list"><img src="Havells_AirCooler.jpg" alt="Cover of the Havells Air Coolers price list" width="340" height="480" loading="lazy" /></a>
               <h3>Air Coolers</h3>
               <p>Room and desert coolers</p>
-              <p class="x-date">w.e.f. 1 Feb 2025</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Feb 2025</p><span class="x-size">3.4 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_AirCooler.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_AirCooler.pdf" download>Download</a>
@@ -518,7 +692,7 @@
               <a class="x-cover" href="pdf/Havells_Pumps.pdf" target="_blank" rel="noopener" aria-label="Open Havells Pumps price list"><img src="Havells_Pumps.jpg" alt="Cover of the Havells Pumps price list" width="340" height="480" loading="lazy" /></a>
               <h3>Pumps</h3>
               <p>Water pumps</p>
-              <p class="x-date">w.e.f. 1 Nov 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Nov 2026</p><span class="x-size">741 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Pumps.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Pumps.pdf" download>Download</a>
@@ -529,6 +703,7 @@
               <h3>Chimney &amp; Hob</h3>
               <p>Kitchen chimneys and hobs</p>
               <p class="x-date x-date--none">Date not stated</p>
+              <div class="x-meta-row"><p class="x-date x-date--none">Catalogue · May 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">16.9 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_Chimney_and_Hob.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_Chimney_and_Hob.pdf" download>Download</a>
@@ -539,6 +714,7 @@
               <h3>Water Purifiers</h3>
               <p>Leaflet</p>
               <p class="x-date x-date--none">Date not stated</p>
+              <div class="x-meta-row"><p class="x-date x-date--none">Leaflet · Oct 2026</p><span class="x-size">8.2 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Havells_WaterPurifierLeaflet.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Havells_WaterPurifierLeaflet.pdf" download>Download</a>
@@ -560,7 +736,7 @@
               <a class="x-cover" href="pdf/GM_GX.pdf?v=oct26" target="_blank" rel="noopener" aria-label="Open GM GX price list"><img src="GM_GX.jpg?v=oct26" alt="Cover of the GM GX price list" width="340" height="480" loading="lazy" /></a>
               <h3>GX</h3>
               <p>GX range price list</p>
-              <p class="x-date">w.e.f. Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. Oct 2026</p><span class="x-size">7.2 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_GX.pdf?v=oct26" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_GX.pdf?v=oct26" download>Download</a>
@@ -570,7 +746,7 @@
               <a class="x-cover" href="pdf/GM_FourFive.pdf?v=oct26" target="_blank" rel="noopener" aria-label="Open GM FOUR FIVE price list"><img src="GM_FourFive.jpg?v=oct26" alt="Cover of the GM FOUR FIVE price list" width="340" height="480" loading="lazy" /></a>
               <h3>FOUR FIVE</h3>
               <p>FOUR FIVE range price list</p>
-              <p class="x-date">w.e.f. Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. Oct 2026</p><span class="x-size">8.6 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_FourFive.pdf?v=oct26" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_FourFive.pdf?v=oct26" download>Download</a>
@@ -580,7 +756,7 @@
               <a class="x-cover" href="pdf/GM_GMagic.pdf?v=oct26" target="_blank" rel="noopener" aria-label="Open GM G-MAGIC price list"><img src="GM_GMagic.jpg?v=oct26" alt="Cover of the GM G-MAGIC price list" width="340" height="480" loading="lazy" /></a>
               <h3>G-MAGIC</h3>
               <p>G-Magic, G-Home and G-Era switches, plates, plug tops, spike guards, doorbells</p>
-              <p class="x-date">w.e.f. Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. Oct 2026</p><span class="x-size">5.1 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_GMagic.pdf?v=oct26" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_GMagic.pdf?v=oct26" download>Download</a>
@@ -590,7 +766,7 @@
               <a class="x-cover" href="pdf/GM_G9.pdf" target="_blank" rel="noopener" aria-label="Open GM G-NINE price list"><img src="GM_G9.jpg" alt="Cover of the GM G-NINE (G9) price list" width="340" height="480" loading="lazy" /></a>
               <h3>G-NINE (G9)</h3>
               <p>G9 range price list</p>
-              <p class="x-date">w.e.f. May 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. May 2026</p><span class="x-size">6.1 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_G9.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_G9.pdf" download>Download</a>
@@ -600,7 +776,7 @@
               <a class="x-cover" href="pdf/GM_G7.pdf" target="_blank" rel="noopener" aria-label="Open GM G7 price list"><img src="GM_G7.jpg" alt="Cover of the GM G7 price list" width="340" height="480" loading="lazy" /></a>
               <h3>G7</h3>
               <p>G7 range price list</p>
-              <p class="x-date">w.e.f. May 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. May 2026</p><span class="x-size">2.0 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_G7.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_G7.pdf" download>Download</a>
@@ -610,7 +786,7 @@
               <a class="x-cover" href="pdf/GM_Cuba.pdf?v=oct26" target="_blank" rel="noopener" aria-label="Open GM CUBA price list"><img src="GM_Cuba.jpg?v=oct26" alt="Cover of the GM CUBA price list" width="340" height="480" loading="lazy" /></a>
               <h3>CUBA</h3>
               <p>CUBA switches and accessories price list</p>
-              <p class="x-date">w.e.f. Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. Oct 2026</p><span class="x-size">8.4 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_Cuba.pdf?v=oct26" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_Cuba.pdf?v=oct26" download>Download</a>
@@ -620,7 +796,7 @@
               <a class="x-cover" href="pdf/GM_Switchgear.pdf" target="_blank" rel="noopener" aria-label="Open GM Switchgear price list"><img src="GM_Switchgear.jpg" alt="Cover of the GM Switchgear price list" width="340" height="480" loading="lazy" /></a>
               <h3>Switchgear</h3>
               <p>GM switchgear price list</p>
-              <p class="x-date">w.e.f. May 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. May 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">12.3 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_Switchgear.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_Switchgear.pdf" download>Download</a>
@@ -630,7 +806,7 @@
               <a class="x-cover" href="pdf/GM_FRGold_Wires.pdf" target="_blank" rel="noopener" aria-label="Open GM FR Gold wires price list"><img src="GM_FRGold_Wires.jpg" alt="Cover of the GM FR Gold wires price list" width="340" height="480" loading="lazy" /></a>
               <h3>FR Gold Wires</h3>
               <p>GM FR Gold house wires - 45, 90 and 180 m coils</p>
-              <p class="x-date">w.e.f. 19 Nov 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 19 Nov 2026</p><span class="x-size">25 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_FRGold_Wires.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_FRGold_Wires.pdf" download>Download</a>
@@ -640,7 +816,7 @@
               <a class="x-cover" href="pdf/GM_PipesFittings.pdf" target="_blank" rel="noopener" aria-label="Open GM Pipes and Fittings price list"><img src="GM_PipesFittings.jpg" alt="Cover of the GM Pipes and Fittings price list" width="340" height="480" loading="lazy" /></a>
               <h3>Pipes &amp; Fittings</h3>
               <p>Conduit pipes and fittings</p>
-              <p class="x-date">w.e.f. 17 Sep 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 17 Sep 2026</p><span class="x-size">1.6 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_PipesFittings.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_PipesFittings.pdf" download>Download</a>
@@ -650,7 +826,7 @@
               <a class="x-cover" href="pdf/GM_FansAppliances.pdf" target="_blank" rel="noopener" aria-label="Open GM Fans and Appliances price list"><img src="GM_FansAppliances.jpg" alt="Cover of the GM Fans and Appliances price list" width="340" height="480" loading="lazy" /></a>
               <h3>Fans &amp; Appliances</h3>
               <p>Fan and appliance catalogue</p>
-              <p class="x-date">Price list Sept 2026</p>
+              <div class="x-meta-row"><p class="x-date">Price list Sept 2026</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">19.8 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_FansAppliances.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_FansAppliances.pdf" download>Download</a>
@@ -660,7 +836,7 @@
               <a class="x-cover" href="pdf/GM_LEDCatalogue.pdf" target="_blank" rel="noopener" aria-label="Open GM LED Catalogue"><img src="GM_LEDCatalogue.jpg" alt="Cover of the GM LED Catalogue" width="340" height="480" loading="lazy" /></a>
               <h3>LED Catalogue</h3>
               <p>GM LED lighting</p>
-              <p class="x-date">Catalogue Dec 2024</p>
+              <div class="x-meta-row"><p class="x-date">Catalogue Dec 2024</p><span class="x-size x-size--lg" title="Large file — consider Wi-Fi on mobile data">11.0 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_LEDCatalogue.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_LEDCatalogue.pdf" download>Download</a>
@@ -671,6 +847,7 @@
               <h3>G-HOME LED</h3>
               <p>G-HOME LED range</p>
               <p class="x-date x-date--none">Date not stated</p>
+              <div class="x-meta-row"><p class="x-date x-date--none">Catalogue · Mar 2021</p><span class="x-size">3.7 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_GHomeLED.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_GHomeLED.pdf" download>Download</a>
@@ -681,6 +858,7 @@
               <h3>G-HOME</h3>
               <p>G-HOME range</p>
               <p class="x-date x-date--none">Date not stated</p>
+              <div class="x-meta-row"><p class="x-date x-date--none">Catalogue · Aug 2021</p><span class="x-size">3.3 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/GM_GHome.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/GM_GHome.pdf" download>Download</a>
@@ -701,7 +879,7 @@
               <a class="x-cover" href="pdf/Energypipe.pdf" target="_blank" rel="noopener" aria-label="Open Energypipe price list"><img src="Energypipe.jpg" alt="Cover of the Energypipe price list" width="340" height="480" loading="lazy" /></a>
               <h3>Energypipe Price List</h3>
               <p>Conduit pipes (ISI &amp; Lite), casing &amp; capping, fittings</p>
-              <p class="x-date">w.e.f. 05 Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 05 Oct 2026</p><span class="x-size">9.5 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Energypipe.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Energypipe.pdf" download>Download</a>
@@ -722,7 +900,7 @@
               <a class="x-cover" href="pdf/Polycab_HouseWires.pdf" target="_blank" rel="noopener" aria-label="Open Polycab House Wires &amp; Cables price list"><img src="Polycab_HouseWires.jpg" alt="Cover of the Polycab House Wires &amp; Cables price list" width="340" height="480" loading="lazy" /></a>
               <h3>House Wires &amp; Cables</h3>
               <p>Polycab &amp; Etira house wires, Green Wire+, new Primma e-beam range, flexible cables</p>
-              <p class="x-date">w.e.f. 20 Dec 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 20 Dec 2026</p><span class="x-size">1.8 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Polycab_HouseWires.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Polycab_HouseWires.pdf" download>Download</a>
@@ -732,7 +910,7 @@
               <a class="x-cover" href="pdf/Polycab_LDC_Cables.pdf" target="_blank" rel="noopener" aria-label="Open Polycab LDC industrial &amp; flexible cables price list"><img src="Polycab_LDC_Cables.jpg" alt="Cover of the Polycab LDC industrial &amp; flexible cables price list" width="340" height="480" loading="lazy" /></a>
               <h3>LDC Industrial &amp; Flexible Cables</h3>
               <p>Project wires, multicore flexible, XLPE, solar, BMS, braided, welding, aluminium and festoon cables (LDC LP 09/2026-27)</p>
-              <p class="x-date">w.e.f. 27 Nov 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 27 Nov 2026</p><span class="x-size">114 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Polycab_LDC_Cables.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Polycab_LDC_Cables.pdf" download>Download</a>
@@ -742,7 +920,7 @@
               <a class="x-cover" href="pdf/Polycab_uPVC_Conduits.pdf" target="_blank" rel="noopener" aria-label="Open Polycab uPVC Conduits &amp; Fittings price list"><img src="Polycab_uPVC_Conduits.jpg" alt="Cover of the Polycab uPVC Conduits &amp; Fittings price list" width="340" height="480" loading="lazy" /></a>
               <h3>uPVC Conduits &amp; Fittings</h3>
               <p>uPVC conduit pipes, bends, junction boxes and fittings</p>
-              <p class="x-date">w.e.f. 21 Sep 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 21 Sep 2026</p><span class="x-size">5.9 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Polycab_uPVC_Conduits.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Polycab_uPVC_Conduits.pdf" download>Download</a>
@@ -752,7 +930,7 @@
               <a class="x-cover" href="pdf/Polycab_Switchgear_RLP.pdf" target="_blank" rel="noopener" aria-label="Open Polycab Switchgear retailer price circular"><img src="Polycab_Switchgear_RLP.jpg" alt="Cover of the Polycab Switchgear retailer price circular" width="340" height="480" loading="lazy" /></a>
               <h3>Switchgear (Price List)</h3>
               <p>MCB, RCCB, RCBO, isolators, DBs, ACCL and changeovers, with list price</p>
-              <p class="x-date">w.e.f. 26 Dec 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 26 Dec 2026</p><span class="x-size">1008 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Polycab_Switchgear_RLP.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Polycab_Switchgear_RLP.pdf" download>Download</a>
@@ -772,7 +950,7 @@
               <a class="x-cover" href="pdf/Anchor_RPVC_Conduits.pdf" target="_blank" rel="noopener" aria-label="Open Anchor RPVC Conduits price list"><img src="Anchor_RPVC_Conduits.jpg" alt="Cover of the Anchor RPVC Conduits price list" width="340" height="480" loading="lazy" /></a>
               <h3>RPVC Conduits &amp; Accessories</h3>
               <p>Rigid PVC conduits and fittings (Pricelist 64)</p>
-              <p class="x-date">w.e.f. 10 Sep 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 10 Sep 2026</p><span class="x-size">1.5 MB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Anchor_RPVC_Conduits.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Anchor_RPVC_Conduits.pdf" download>Download</a>
@@ -782,7 +960,7 @@
               <a class="x-cover" href="pdf/Anchor_Roma_Urban_White.pdf" target="_blank" rel="noopener" aria-label="Open Anchor Roma Urban White price list"><img src="Anchor_Roma_Urban_White.jpg" alt="First page of the Anchor Roma Urban White price list" width="340" height="480" loading="lazy" /></a>
               <h3>Roma Urban White</h3>
               <p>Switches and accessories, retailer price (RLP) for Bihar</p>
-              <p class="x-date">Applicable from 1 Oct 2026</p>
+              <div class="x-meta-row"><p class="x-date">w.e.f. 1 Oct 2026</p><span class="x-size">493 KB</span></div>
               <div class="links">
                 <a class="btn" href="pdf/Anchor_Roma_Urban_White.pdf" target="_blank" rel="noopener">Open</a>
                 <a class="btn" href="pdf/Anchor_Roma_Urban_White.pdf" download>Download</a>
@@ -792,11 +970,22 @@
         </section>
 
         <!-- More brands (e.g. Polycab) or our own uploaded PDFs: add a new section here, same tile markup. -->
-        <p class="fineprint" id="q-empty" hidden>No price list matches. Try a related word - geyser, pankha, wire, bulb, chimney.<br><a id="q-empty-order" href="order/">Search &ldquo;<span id="q-empty-term"></span>&rdquo; in the order page's product search &rarr;</a></p>
+        <div class="x-empty-box" id="q-empty" hidden>
+          <p>No price list matches &ldquo;<strong id="q-empty-term"></strong>&rdquo;. Try a related word like geyser, pankha, wire, bulb, or chimney — or search products directly:</p>
+          <div class="x-empty-links">
+            <a id="q-empty-order" href="order/">Search Havells Order &rarr;</a>
+            <a id="q-empty-gm" href="gm/">Browse GM + Polycab Order &rarr;</a>
+          </div>
+        </div>
       </main>
       <footer class="foot">
         <p>Havells Galaxy - Sangam would love your feedback. <a href="https://search.google.com/local/writereview?placeid=ChIJG54YnOA0kzkRusq9XDjEPQk" target="_blank" rel="noopener">Post a review to our profile</a>.</p>
-        <p>Prices are the brands' official list prices / MRP, subject to change by the brand. Lists updated through 24 Dec 2026.</p>
+        <p>Prices are the brands' official list prices / MRP, subject to change by the brand. Lists updated through 26 Dec 2026.</p>
+        <div class="foot-links">
+          <a href="order/">Havells Order &rarr;</a>
+          <a href="gm/">GM + Polycab Order &rarr;</a>
+          <a href="https://wa.me/918310462391" target="_blank" rel="noopener">WhatsApp Electric Hub</a>
+        </div>
         <nav aria-label="Back to sections" data-auto></nav>
       </footer>
     </div>
@@ -959,7 +1148,33 @@
           document.getElementById("q-empty-term").textContent = input.value.trim();
           status.textContent = shown + " of " + cards.length + " price lists";
         });
+        var clearBtn = document.getElementById("q-clear");
+        function syncClear() { if (clearBtn) clearBtn.classList.toggle("on", !!input.value.trim()); }
+        input.addEventListener("input", syncClear);
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () {
+            input.value = "";
+            syncClear();
+            input.dispatchEvent(new Event("input"));
+            input.focus();
+          });
+        }
+        Array.prototype.slice.call(document.querySelectorAll(".x-quick button[data-q]")).forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            input.value = btn.getAttribute("data-q");
+            syncClear();
+            input.dispatchEvent(new Event("input"));
+            var first = document.querySelector(".main .section:not([hidden])");
+            if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+        var btt = document.getElementById("btt");
+        if (btt) {
+          window.addEventListener("scroll", function () { btt.classList.toggle("on", window.scrollY > 520); }, { passive: true });
+          btt.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+        }
       })();
     </script>
+    <button type="button" class="btt" id="btt" aria-label="Back to top">&uarr; Top</button>
   </body>
                   </html>

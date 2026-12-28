@@ -1,0 +1,83 @@
+name: Verify Catalog & Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check JS syntax (hark.js and inline scripts)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+            function check(file) {
+              const src = fs.readFileSync(file, "utf8");
+              if (file.endsWith(".js")) { new vm.Script(src, { filename: file }); return; }
+              const re = /<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi;
+              let m, i = 0;
+              while ((m = re.exec(src))) {
+                i++;
+                new vm.Script(m[1], { filename: `${file}#script${i}` });
+              }
+            }
+            ["hark.js", "index.html", "gm/index.html", "order/index.html"].forEach(check);
+            console.log("JS syntax OK");
+          '
+
+      - name: Verify JSON catalogs, assets, links, and pricing formulas
+        run: |
+          python3 - <<'EOF'
+          import json, re
+          from pathlib import Path
+
+          root = Path(".")
+
+          # index.html local asset refs
+          idx = (root / "index.html").read_text(encoding="utf-8")
+          for ref in set(re.findall(r'(?:src|href)=["\']([^"\'#?:]+)["\']', idx)):
+              if ref.startswith(("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "wa.me")):
+                  continue
+              target = root / ref.lstrip("/")
+              assert target.exists(), f"Missing asset referenced by index.html: {ref}"
+
+          # gm/ checks
+          gm_dir = root / "gm"
+          gm_prods = json.loads((gm_dir / "products.json").read_text(encoding="utf-8"))
+          gm_map = json.loads((gm_dir / "imgmap.json").read_text(encoding="utf-8"))["map"]
+          codes = [p[0] for p in gm_prods]
+          assert len(codes) == len(set(codes)), "Duplicate codes in gm/products.json"
+          assert not (set(gm_map) - set(codes)), "Orphan keys in gm/imgmap.json"
+          for p in gm_prods:
+              if isinstance(p[6], (int, float)) and isinstance(p[7], (int, float)) and p[6] > 0:
+                  assert p[7] <= p[6], f"Rate > MRP in gm/products.json: {p[0]}"
+          poly_mcbs = [p for p in gm_prods if p[1] == "Polycab" and p[2] == "Switchgear"]
+          for p in poly_mcbs:
+              assert round(p[6] * 0.45 * 1.18) == p[7], f"Polycab MCB formula mismatch: {p}"
+          gm_local = {v["i"] for v in gm_map.values() if v.get("i") and "/" in v["i"] and not v["i"].startswith("http")}
+          for r in gm_local:
+              assert (gm_dir / r).exists(), f"Missing gm image: {r}"
+          gm_disk = {str(p.relative_to(gm_dir)) for p in (gm_dir / "img").rglob("*") if p.is_file()}
+          assert not (gm_disk - gm_local), f"Unused gm images: {sorted(gm_disk - gm_local)[:10]}"
+
+          # order/ checks
+          ord_dir = root / "order"
+          ord_data = json.loads((ord_dir / "products.json").read_text(encoding="utf-8"))
+          ord_codes = [x[2] for x in ord_data["p"] if x[2]]
+          assert len(ord_codes) == len(set(ord_codes)), "Duplicate codes in order/products.json"
+          for x in ord_data["p"]:
+              assert x[4] <= x[3], f"Rate > MRP in order/products.json: {x[2]}"
+          for fam in ord_data["f"]:
+              for ri in fam[6]:
+                  assert 0 <= ri < len(ord_data["p"]), f"Invalid family index: {fam[0]}"
+          ord_disk = {p.stem for p in (ord_dir / "img").glob("*") if p.is_file()}
+          ord_refs = {r for r in ({x[8] for x in ord_data["p"] if x[8]} | {x[5] for x in ord_data["f"] if x[5]}) if not r.startswith("http")}
+          assert not (ord_refs - ord_disk), f"Missing order images: {sorted(ord_refs - ord_disk)[:10]}"
+          assert not (ord_disk - ord_refs), f"Unused order images: {sorted(ord_disk - ord_refs)[:10]}"
+          print("All catalog, asset, link, and formula checks passed.")
+          EOF
