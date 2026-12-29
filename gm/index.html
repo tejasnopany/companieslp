@@ -243,6 +243,23 @@ body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;ba
 .top-meta-note{display:inline-block;margin-left:6px;opacity:.85}
 @media(prefers-reduced-motion:reduce){.card,.btt{transition:none!important}}
 
+/* ===== LED COLOUR TEMP (CCT) & SHAPE PICKER ===== */
+.optlab{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-top:8px;display:flex;align-items:center;gap:6px}
+.optlab .req{color:var(--red);font-weight:850;text-transform:none;letter-spacing:0;font-size:11px}
+.crow.opt-need{padding:4px;border-radius:14px;background:var(--amberbg);box-shadow:0 0 0 2px #f0b429;animation:optpulse .35s ease}
+@keyframes optpulse{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
+.cdot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.22);flex:none}
+.crow button.on .cdot{border-color:rgba(255,255,255,.7)}
+.crow.opt-row button{display:inline-flex;align-items:center;min-height:38px;padding:0 11px;font-size:12px}
+.opt-in{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.opt-in span{font-size:10.5px;font-weight:750;background:#e8f5ec;color:var(--green);border:1px solid #bfe3c9;border-radius:999px;padding:2px 8px}
+[data-theme="dark"] .opt-in span{background:#0e2f1b;border-color:#235c3a;color:#7ee2a8}
+.ln-opt{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:800;background:#e8f5ec;color:var(--green);border:1px solid #bfe3c9;border-radius:999px;padding:2px 8px}
+[data-theme="dark"] .ln-opt{background:#0e2f1b;border-color:#235c3a;color:#7ee2a8}
+.ln-pick{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ln-pick .warn-tx{font-size:11.5px;font-weight:800;color:var(--amber);width:100%}
+.ln-pick button{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:999px;border:1.5px solid #e0b354;background:var(--amberbg);color:var(--ink);font-size:11.5px;font-weight:750}
+@media(prefers-reduced-motion:reduce){.crow.opt-need{animation:none}}
 /* ===== MOBILE-FIRST POLISH (99% smartphone retailers) ===== */
 .filters-strip{border-bottom:1px solid var(--line);padding-bottom:8px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .tiles,.chips,.quick{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 20px),transparent 100%);padding-right:20px!important}
@@ -357,7 +374,37 @@ body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;ba
 var WA='918310462391', ACCESS_KEY='5fcadb36-f990-4e61-94e3-00e8642ea504', ENDPOINT='https://api.web3forms.com/submit';
 var CDN='https://gmmodular.com/public/live/products/product_thumb/';
 var IMGMAP={};
-var BEST={},P=[],FAMS=[],cart={},sel={},openFam={},selw={},selc={},sela={};
+var BEST={},P=[],FAMS=[],cart={},sel={},openFam={},selw={},selc={},sela={},selLedC={},selLedS={},ledNeed={};
+/* Multi-CCT / multi-shape picker for GM LEDs sold at the same rate
+   (grounded in pdf/ElectricHub_GM_LED_DBP.pdf, Oct 2026). */
+var CCT3=['3000K Warm','4000K Natural','6000K Cool'];
+var CCT2=['3000K Warm','6000K Cool'];
+var CCT_ALL=['3000K Warm','4000K Natural','6000K Cool','Red','Green','Blue','Pink'];
+var LED_SHAPES=['Round','Square'];
+var CCT_DOT={'3000K Warm':'#f5b041','4000K Natural':'#f2e2b8','6000K Cool':'#b8dcff','Red':'#e11d48','Green':'#16a34a','Blue':'#2563eb','Pink':'#ec4899'};
+function ledSpec(p){
+  if(!p||p[1]!=='LED')return null;
+  var code=p[0],n=p[3];
+  if(/\bcino\b/i.test(n))return{ccts:CCT3,shapes:LED_SHAPES};
+  if(/\bkiko\b/i.test(n))return{ccts:CCT3,shapes:LED_SHAPES};
+  if(/\bxzoro\b/i.test(n)&&!/3\s*in\s*1/i.test(n+' '+code))return{ccts:CCT3};
+  if(/\botis\s*plus\b/i.test(n))return{ccts:CCT3};
+  if(/\bfito\b/i.test(n))return{ccts:CCT_ALL};
+  if(/\bfigo\b/i.test(n)&&code.indexOf('20')!==0)return{ccts:CCT2};
+  if(/\bwave\s*pro\b/i.test(n))return{ccts:CCT2};
+  if(/\bwave\b.*(flood|street)/i.test(n))return{ccts:CCT2};
+  if(/\bropon\b/i.test(n))return{ccts:CCT_ALL};
+  return null;
+}
+function baseIdOf(k){var i=String(k).indexOf('::');return i<0?String(k):String(k).slice(0,i)}
+function optOf(k){var i=String(k).indexOf('::');return i<0?'':String(k).slice(i+2)}
+function optLabel(k){var o=optOf(k);return o?o.split('|').filter(Boolean).join(' · '):''}
+function ledKeyFor(p){
+  var sp=ledSpec(p); if(!sp)return{key:p[0],ready:true,spec:null};
+  var c=selLedC[p[0]]||'', s=sp.shapes?(selLedS[p[0]]||''):'';
+  var ready=!!c&&(!sp.shapes||!!s);
+  return{key:ready?p[0]+'::'+c+(s?'|'+s:''):p[0]+'::PENDING',ready:ready,spec:sp,c:c,s:s};
+}
 var st={rg:'All',ct:'All',q:'',lim:40,srt:'0',pr:'all',col:'all',inc:false,brand:'All'};
 try{cart=JSON.parse(localStorage.getItem('ehgm_cart')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('ehgm_cart',JSON.stringify(cart))}catch(e){}}
@@ -710,24 +757,47 @@ function cardHtml(f,fi){
   var pic='<div class="pic">'+(isPolyWire?'<div class="polyph"><div><b>POLYCAB</b><span>House Wire · '+esc(p[14]?p[14].u:'')+'</span></div></div>':src?'<img class="ph" loading="lazy" decoding="async" '+imgAttrs(src)+' alt="'+esc(alt)+'" onerror="imgErr(this)">':NOPH)+(f.best?'<span class="bs">★ BESTSELLER</span>':'')+'</div>';
   var off=(p[7]!=null&&p[6]&&p[6]>p[7])?Math.round((1-p[7]/p[6])*100):0;var pr=p[7]!=null?'<span class="rt">'+inr(p[7])+'</span>'+(p[6]?'<span class="lb">'+(isPoly?'LP ':'MRP ')+'<s>'+inr(p[6])+'</s></span>':'')+(off?'<span class="off">'+off+'% OFF</span>':''):'<span style="font-weight:750;color:var(--mut)">Rate on billing</span>';
   var pills='<div class="pills">'+(p[10]!=null?'<span class="pill">DBP <b>'+inr(p[10])+'</b></span>':'')+(p[9]===1?'<span class="pill warn">◆ price may vary</span>':'')+(p[9]===2?'<span class="pill warn">Approx. · confirm on billing</span>':'')+(isNew(f)?'<span class="pill">New</span>':'')+'</div>';
+  var lk=ledKeyFor(p), sp=lk.spec, ckey=sp?lk.key:id, cqty=sp?(lk.ready?(cart[ckey]||0):0):q;
   var cols='';
   if(f.amps){
     cols='<div class="crow" role="group" aria-label="Choose size or variant">'+f.amps.map(function(a){return '<button type="button" data-amp="'+esc(a)+'" data-fam="'+esc(f.k)+'" class="'+(a===p._a?'on':'')+'" aria-pressed="'+(a===p._a)+'">'+esc(a)+'</button>'}).join('')+'</div>';
     var cv=[];f.vars.forEach(function(v,vi){if(v._a===p._a)cv.push([v,vi])});
-    if(cv.length>1)cols+='<div class="crow" role="group" aria-label="Choose colour or option">'+cv.map(function(x){return '<button type="button" data-col="'+x[1]+'" data-fam="'+esc(f.k)+'" class="'+(x[0]===p?'on':'')+'" aria-pressed="'+(x[0]===p)+'">'+esc(x[0]._b)+'</button>'}).join('')+'</div>';
-  }else if(f.vars.length>1){
+    if(cv.length>1&&!sp)cols+='<div class="crow" role="group" aria-label="Choose colour or option">'+cv.map(function(x){return '<button type="button" data-col="'+x[1]+'" data-fam="'+esc(f.k)+'" class="'+(x[0]===p?'on':'')+'" aria-pressed="'+(x[0]===p)+'">'+esc(x[0]._b)+'</button>'}).join('')+'</div>';
+  }else if(f.vars.length>1&&!sp){
     cols='<div class="crow" role="group" aria-label="Choose colour or option">'+f.vars.map(function(v,vi){return '<button type="button" data-col="'+vi+'" data-fam="'+esc(f.k)+'" class="'+(v===p?'on':'')+'" aria-pressed="'+(v===p)+'">'+esc(v._b)+'</button>'}).join('')+'</div>';
+  }
+  var ledInCart=0, ledSummary='';
+  if(sp){
+    var needC=ledNeed[id]&&!lk.c, needS=ledNeed[id]&&sp.shapes&&!lk.s;
+    cols+='<div class="optlab">Colour temp'+(needC?' <span class="req">— pick one first ↑</span>':'')+'</div>'+
+      '<div class="crow opt-row'+(needC?' opt-need':'')+'" role="group" aria-label="Choose colour temperature">'+
+      sp.ccts.map(function(c){var dot=CCT_DOT[c]?'<span class="cdot" style="background:'+CCT_DOT[c]+'"></span>':'';return '<button type="button" data-ledc="'+esc(c)+'" data-pid="'+esc(id)+'" class="'+(lk.c===c?'on':'')+'" aria-pressed="'+(lk.c===c)+'">'+dot+esc(c)+'</button>'}).join('')+'</div>';
+    if(sp.shapes){
+      cols+='<div class="optlab">Shape'+(needS?' <span class="req">— pick one first ↑</span>':'')+'</div>'+
+        '<div class="crow opt-row'+(needS?' opt-need':'')+'" role="group" aria-label="Choose shape">'+
+        sp.shapes.map(function(s){return '<button type="button" data-leds="'+esc(s)+'" data-pid="'+esc(id)+'" class="'+(lk.s===s?'on':'')+'" aria-pressed="'+(lk.s===s)+'">'+esc(s)+'</button>'}).join('')+'</div>';
+    }
+    var added=Object.keys(cart).filter(function(k){return baseIdOf(k)===id&&cart[k]>0});
+    if(added.length){
+      ledInCart=added.reduce(function(sum,k){return sum+cart[k]},0);
+      ledSummary='<div class="opt-in">'+added.map(function(k){var lb=optLabel(k)||'Colour not picked';return '<span>'+esc(lb)+' × '+cart[k]+'</span>'}).join('')+'</div>';
+    }
   }
   var sub=f.multi?'':cleanSub(f.sub);
   var meta='<div class="meta"><b>'+esc(f.range)+'</b> · '+esc(sub&&sub.toLowerCase()!==cleanName(f.name).toLowerCase()?sub:f.cat)+(f.vars.length===1&&p[5]?' · '+esc((p[2]==='Fans'||p[1]==='GM Elektra')?p[5]:colLabel(p[5])):'')+'</div>';
   var note=src&&m.t?'<div class="phnote">Photo: '+esc(m.t)+'</div>':'';
   var codes='';
-  if(f.vars.length>1){
+  if(f.vars.length>1&&!sp){
     codes='<button type="button" class="morecodes" data-tog="'+esc(f.k)+'">'+(openFam[f.k]?'Hide codes':'Show all '+f.vars.length+' codes')+'</button>'+
     '<div class="codes">'+f.vars.map(function(v){var vq=cart[v[0]]||0;var vl=(f.amps?v._a+' · ':'')+v._b;return '<div class="cv"><span><b>'+esc(vl)+'</b>'+(v[1]==='Polycab'&&v[2]==='House Wires'?'':' · '+esc(v[0]))+'<br><span class="lb">'+(v[7]!=null?inr(v[7])+' · ':'')+(v[8]?'Pack '+esc(v[8]):(v[14]?esc(v[14].u):''))+'</span></span><span class="q">'+qhtml(v[0],vq)+'</span></div>'}).join('')+'</div>';
   }
-  return '<article class="card'+(q?' in':'')+(openFam[f.k]?' open':'')+'">'+pic+'<div class="body"><div class="nm">'+esc(cleanName(f.name))+'</div>'+meta+note+cols+'<div class="pr">'+pr+'</div>'+pills+'</div>'+
-   '<div class="act"><span class="code">'+(isPolyWire?esc(p[14].size)+'<br>'+esc(p[14].u):esc(id)+(p[8]?'<br>Pack '+esc(p[8]):''))+'</span><span class="q" data-qfor="'+esc(id)+'">'+qhtml(id,q)+'</span></div>'+codes+'</article>';
+  var actHtml=sp
+    ?(lk.ready
+      ?'<span class="q" data-qfor="'+esc(ckey)+'">'+qhtml(ckey,cqty)+'</span>'
+      :'<span class="q"><button type="button" class="add" data-needled="'+esc(id)+'">+ Add</button></span>')
+    :'<span class="q" data-qfor="'+esc(id)+'">'+qhtml(id,q)+'</span>';
+  return '<article class="card'+((sp?ledInCart:q)?' in':'')+(openFam[f.k]?' open':'')+'">'+pic+'<div class="body"><div class="nm">'+esc(cleanName(f.name))+'</div>'+meta+note+cols+ledSummary+'<div class="pr">'+pr+'</div>'+pills+'</div>'+
+   '<div class="act"><span class="code">'+(isPolyWire?esc(p[14].size)+'<br>'+esc(p[14].u):esc(id)+(p[8]?'<br>Pack '+esc(p[8]):''))+'</span>'+actHtml+'</div>'+codes+'</article>';
 }
 var PR={u100:[0,100],m500:[100,500],m2k:[500,2000],o2k:[2000,1e12]};
 var PRL={all:'Any price',u100:'Under ₹100',m500:'₹100–500',m2k:'₹500–2,000',o2k:'Over ₹2,000'};
@@ -874,8 +944,14 @@ function refreshQty(id){
   });
   bar();
 }
-function setq(id,q){q=Math.min(9999,Math.max(0,q|0));if(q)cart[id]=q;else delete cart[id];save();refreshQty(id)}
+function setq(id,q){q=Math.min(9999,Math.max(0,q|0));if(q)cart[id]=q;else delete cart[id];save();if(String(id).indexOf('::')>-1){draw()}else{refreshQty(id)}}
 document.getElementById('list').addEventListener('click',function(e){
+  var lc=e.target.closest('button[data-ledc]');
+  if(lc){var pid=lc.dataset.pid;selLedC[pid]=lc.dataset.ledc;var pr=byId(pid),sp=ledSpec(pr);if(!sp||!sp.shapes||selLedS[pid])delete ledNeed[pid];draw();return}
+  var ls=e.target.closest('button[data-leds]');
+  if(ls){var pid2=ls.dataset.pid;selLedS[pid2]=ls.dataset.leds;if(selLedC[pid2])delete ledNeed[pid2];draw();return}
+  var nl=e.target.closest('button[data-needled]');
+  if(nl){ledNeed[nl.dataset.needled]=1;draw();return}
   var ab=e.target.closest('button[data-amp]');
   if(ab){var fa=FAMS.find(function(x){return x.k===ab.dataset.fam});if(fa){var cur=selVar(fa),na=ab.dataset.amp;sela[fa.k]=na;var ni=fa.vars.findIndex(function(v){return v._a===na&&v._b===cur._b});if(ni<0&&cur[5])ni=fa.vars.findIndex(function(v){return v._a===na&&v[5]===cur[5]});if(ni>-1)sel[fa.k]=ni;else delete sel[fa.k];draw()}return}
   var cb=e.target.closest('button[data-col]');
@@ -899,7 +975,7 @@ function setSearch(v){var q=document.getElementById('q');q.value=v;st.q=v;st.rg=
 document.querySelectorAll('[data-qs]').forEach(function(b){b.onclick=function(){setSearch(b.dataset.qs)}});
 
 function byId(id){return P.filter(function(x){return x[0]===id})[0]}
-function lines(){return Object.keys(cart).map(function(id){var p=byId(id);return p?{p:p,q:cart[id]}:null}).filter(Boolean)}
+function lines(){return Object.keys(cart).map(function(k){var p=byId(baseIdOf(k));return p?{k:k,p:p,q:cart[k],opt:optLabel(k)}:null}).filter(Boolean)}
 function sum(){var L=lines(),n=0,t=0,u=0;L.forEach(function(l){n+=l.q;if(l.p[7]!=null)t+=l.q*l.p[7];else u++});return{L:L,n:n,t:t,u:u}}
 function bar(){var s=sum(),el=document.getElementById('cartbar');if(!s.L.length){el.classList.remove('on');return}el.classList.add('on');
  document.getElementById('csum').innerHTML='<b>'+s.L.length+' items</b> · '+s.n+' pcs'+(s.t?' · '+inr(s.t):'')}
@@ -917,25 +993,30 @@ function sgHtml(L){var g=sugg(L);if(!g.cross.length&&!g.up.length)return '';var 
  g.up.forEach(function(u){h+='<div class="it"><span>'+esc(u.txt)+'</span><button type="button" data-sg="'+esc(u.p[0])+'" data-q="'+u.q+'" data-t="'+u.t+'">'+(u.t==='pack'?'Set':'Switch')+'</button></div>'});
  return h+'</div>'}
 function orders(){try{return JSON.parse(localStorage.getItem('ehgm_orders')||'[]')}catch(e){return[]}}
-function addOrder(id,o,s){var a=orders();a.unshift({id:id,t:Date.now(),sn:o.sn,n:s.n,v:s.t,L:s.L.map(function(l){return[l.p[0],l.q,l.p[3],l.p[5]]})});try{localStorage.setItem('ehgm_orders',JSON.stringify(a.slice(0,50)))}catch(e){}}
+function addOrder(id,o,s){var a=orders();a.unshift({id:id,t:Date.now(),sn:o.sn,n:s.n,v:s.t,L:s.L.map(function(l){return[l.k,l.q,l.p[3],l.opt||l.p[5]]})});try{localStorage.setItem('ehgm_orders',JSON.stringify(a.slice(0,50)))}catch(e){}}
 function book(){var sh=document.getElementById('sheet'),pn=document.getElementById('pane'),a=orders();
  pn.innerHTML='<h2>Order book</h2>'+(a.length?a.map(function(o,i){return '<div class="sg"><b>'+esc(o.id)+'</b> · '+new Date(o.t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'<br><small class="lb">'+o.L.length+' items · '+o.n+' pcs'+(o.v?' · '+inr(o.v):'')+'</small><div style="margin-top:4px;font-size:13px">'+o.L.map(function(l){return esc(cleanName(l[2]))+(l[3]?' ('+esc(l[3])+')':'')+' × '+l[1]}).join('<br>')+'</div><button type="button" class="btn ghost" data-re="'+i+'">Reorder these</button></div>'}).join(''):'<div class="empty">No orders yet.</div>')+'<small class="lb">Order history is saved only on this phone.</small><button type="button" class="btn ghost" id="cl3">Close</button>';
  sh.classList.add('on');document.getElementById('cl3').onclick=function(){sh.classList.remove('on')};
- pn.onclick=function(e){var b=e.target.closest('[data-re]');if(!b)return;a[b.dataset.re].L.forEach(function(l){if(byId(l[0]))cart[l[0]]=(cart[l[0]]||0)+l[1]});save();sh.classList.remove('on');draw()}}
+ pn.onclick=function(e){var b=e.target.closest('[data-re]');if(!b)return;a[b.dataset.re].L.forEach(function(l){if(byId(baseIdOf(l[0])))cart[l[0]]=(cart[l[0]]||0)+l[1]});save();sh.classList.remove('on');draw()}}
 document.getElementById('ob').onclick=book;
 function oid(){var d=new Date();return 'EH'+String(d.getFullYear()).slice(2)+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 function review(){var s=sum(),sh=document.getElementById('sheet'),pn=document.getElementById('pane'),sv={};try{sv=JSON.parse(localStorage.getItem('ehgm_shop')||'{}')}catch(e){}
- var h='<h2>Your order</h2>'+s.L.map(function(l){return '<div class="ln"><span>'+esc(cleanName(l.p[3]))+(l.p[5]?' ('+esc(l.p[5])+')':'')+(l.p[1]==='Polycab'?'':'<br><small style="color:var(--mut)">'+esc(l.p[0])+'</small>')+'<br><span class="qq"><button type="button" data-ql="-1" data-id="'+esc(l.p[0])+'" aria-label="Decrease">−</button><b>'+l.q+'</b><button type="button" data-ql="1" data-id="'+esc(l.p[0])+'" aria-label="Increase">+</button></span></span><span style="text-align:right">'+(l.p[7]!=null?inr(l.q*l.p[7]):'—')+'<br><button type="button" class="rm" data-rm="'+esc(l.p[0])+'">✕ Remove</button></span></div>'}).join('')
+ var missingLed=s.L.filter(function(l){var sp=ledSpec(l.p);return sp&&!l.opt});
+ var h='<h2>Your order</h2>'+s.L.map(function(l){
+  var sp=ledSpec(l.p);
+  var optH=l.opt?'<br><span class="ln-opt">'+esc(l.opt)+'</span>':'';
+  var pickH=(sp&&!l.opt)?'<div class="ln-pick"><span class="warn-tx">⚠ Pick colour temp before sending:</span>'+sp.ccts.map(function(c){var dot=CCT_DOT[c]?'<span class="cdot" style="background:'+CCT_DOT[c]+'"></span>':'';return '<button type="button" data-fixk="'+esc(l.k)+'" data-fixc="'+esc(c)+'">'+dot+esc(c)+'</button>'}).join('')+'</div>':'';
+  return '<div class="ln"><span>'+esc(cleanName(l.p[3]))+(!l.opt&&l.p[5]?' ('+esc(l.p[5])+')':'')+optH+(l.p[1]==='Polycab'?'':'<br><small style="color:var(--mut)">'+esc(l.p[0])+'</small>')+pickH+'<br><span class="qq"><button type="button" data-ql="-1" data-id="'+esc(l.k)+'" aria-label="Decrease">−</button><b>'+l.q+'</b><button type="button" data-ql="1" data-id="'+esc(l.k)+'" aria-label="Increase">+</button></span></span><span style="text-align:right">'+(l.p[7]!=null?inr(l.q*l.p[7]):'—')+'<br><button type="button" class="rm" data-rm="'+esc(l.k)+'">✕ Remove</button></span></div>'}).join('')
  +'<div class="tot"><span>Total (items with rate)</span><span>'+inr(s.t)+'</span></div>'+(s.u?'<small style="color:var(--mut)">'+s.u+' item(s) have no listed rate; billed at Electric Hub rate.</small>':'')
  +sgHtml(s.L)+'<label for="sn">Shop name *</label><input id="sn" autocomplete="organization" value="'+esc(sv.sn||'')+'"><label for="pn">Your name</label><input id="pn" autocomplete="name" value="'+esc(sv.pn||'')+'"><label for="ph">Phone (WhatsApp) *</label><input id="ph" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" value="'+esc(sv.ph||'')+'"><label for="tw">Town / area</label><input id="tw" value="'+esc(sv.tw||'')+'"><label for="nt">Note (optional)</label><textarea id="nt" rows="2"></textarea>'
  +'<div class="ferr" id="ferr" role="alert"></div>'+'<button type="button" class="btn alt" id="sendwa">Send order on WhatsApp</button>'+(ACCESS_KEY?'<button type="button" class="btn" id="sendem">Send order by email</button>':'')+'<button type="button" class="btn ghost" id="cl2">Back</button><button type="button" class="btn ghost" id="clr2">Clear order</button>';
  pn.innerHTML=h;sh.classList.add('on');
- pn.onclick=function(e){var r=e.target.closest('[data-rm],[data-ql]');if(r){var id0=r.dataset.id||r.dataset.rm;if(r.dataset.rm)delete cart[id0];else{var nq=(cart[id0]||0)+parseInt(r.dataset.ql);if(nq>0)cart[id0]=nq;else delete cart[id0]}save();draw();if(Object.keys(cart).length)review();else sh.classList.remove('on');return}var b=e.target.closest('[data-sg]');if(!b)return;var id=b.dataset.sg;if(b.dataset.t==='range'){var l=s.L.filter(function(l){return l.p[3]===byId(id)[3]&&l.p[5]===byId(id)[5]&&l.p[1]!==byId(id)[1]})[0];if(l)delete cart[l.p[0]]}cart[id]=parseInt(b.dataset.q)||1;save();draw();review()};
+ pn.onclick=function(e){var fx=e.target.closest('[data-fixk]');if(fx){var ok=fx.dataset.fixk,fc=fx.dataset.fixc,bp=byId(baseIdOf(ok)),sp2=ledSpec(bp),qty0=cart[ok]||1,nk=bp[0]+'::'+fc+(sp2&&sp2.shapes?'|Round':'');delete cart[ok];cart[nk]=(cart[nk]||0)+qty0;save();draw();review();return}var r=e.target.closest('[data-rm],[data-ql]');if(r){var id0=r.dataset.id||r.dataset.rm;if(r.dataset.rm)delete cart[id0];else{var nq=(cart[id0]||0)+parseInt(r.dataset.ql);if(nq>0)cart[id0]=nq;else delete cart[id0]}save();draw();if(Object.keys(cart).length)review();else sh.classList.remove('on');return}var b=e.target.closest('[data-sg]');if(!b)return;var id=b.dataset.sg;if(b.dataset.t==='range'){var l=s.L.filter(function(l){return l.p[3]===byId(id)[3]&&l.p[5]===byId(id)[5]&&l.p[1]!==byId(id)[1]})[0];if(l)delete cart[l.p[0]]}cart[id]=parseInt(b.dataset.q)||1;save();draw();review()};
  function showErr(msg,fid){var fe=document.getElementById('ferr');['sn','ph'].forEach(function(k){var el=document.getElementById(k);if(el)el.classList.remove('err')});if(fid){var t=document.getElementById(fid);if(t){t.classList.add('err');t.focus()}}if(fe){fe.textContent=msg||'';fe.classList.toggle('on',!!msg)}}
  ['sn','ph'].forEach(function(k){var el=document.getElementById(k);if(el)el.addEventListener('input',function(){showErr('')})});
- function get(){var o={sn:v('sn'),pn:v('pn'),ph:v('ph'),tw:v('tw'),nt:v('nt')};if(!o.sn){showErr('Please enter your shop name.','sn');return null}if(!o.ph){showErr('Please enter your 10-digit WhatsApp mobile number.','ph');return null}var d=o.ph.replace(/\D/g,'');if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);if(!/^[6-9]\d{9}$/.test(d)){showErr('Please enter a valid 10-digit mobile number.','ph');return null}showErr('');o.ph=d;try{localStorage.setItem('ehgm_shop',JSON.stringify(o))}catch(e){}return o}
+ function get(){var o={sn:v('sn'),pn:v('pn'),ph:v('ph'),tw:v('tw'),nt:v('nt')};if(missingLed.length){showErr('Please pick the colour temp for '+missingLed.map(function(l){return cleanName(l.p[3])}).join(', ')+' above.');return null}if(!o.sn){showErr('Please enter your shop name.','sn');return null}if(!o.ph){showErr('Please enter your 10-digit WhatsApp mobile number.','ph');return null}var d=o.ph.replace(/\D/g,'');if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);if(!/^[6-9]\d{9}$/.test(d)){showErr('Please enter a valid 10-digit mobile number.','ph');return null}showErr('');o.ph=d;try{localStorage.setItem('ehgm_shop',JSON.stringify(o))}catch(e){}return o}
  function v(i){return document.getElementById(i).value.trim()}
- function txt(o,id){var t='*Electric Hub order '+id+'* (GM Modular + Polycab)\n'+o.sn+(o.pn?' - '+o.pn:'')+'\n'+o.ph+(o.tw?', '+o.tw:'')+'\n\n';s.L.forEach(function(l,i){t+=(i+1)+'. '+cleanName(l.p[3])+(l.p[5]?' ('+l.p[5]+')':'')+(l.p[1]==='Polycab'&&l.p[2]==='House Wires'?'':' ['+l.p[0]+']')+' x '+l.q+(l.p[7]!=null?' @ '+l.p[7]:'')+'\n'});t+='\nTotal pcs '+s.n+(s.t?', listed value '+inr(s.t):'');if(o.nt)t+='\nNote: '+o.nt;return t}
+ function txt(o,id){var t='*Electric Hub order '+id+'* (GM Modular + Polycab)\n'+o.sn+(o.pn?' - '+o.pn:'')+'\n'+o.ph+(o.tw?', '+o.tw:'')+'\n\n';s.L.forEach(function(l,i){t+=(i+1)+'. '+cleanName(l.p[3])+(l.opt?' — '+l.opt:(l.p[5]?' ('+l.p[5]+')':''))+(l.p[1]==='Polycab'&&l.p[2]==='House Wires'?'':' ['+l.p[0]+']')+' x '+l.q+(l.p[7]!=null?' @ '+l.p[7]:'')+'\n'});t+='\nTotal pcs '+s.n+(s.t?', listed value '+inr(s.t):'');if(o.nt)t+='\nNote: '+o.nt;return t}
  document.getElementById('sendwa').onclick=function(){var o=get();if(!o)return;var id=oid();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt(o,id)),'_blank');pend(id,o)};
  function pend(id,o){pn.innerHTML='<h2>Complete sending in WhatsApp</h2><p>WhatsApp has opened with order <b>'+id+'</b> typed out. Press Send there, then come back here and confirm. Your order is kept until you confirm - nothing is recorded yet.</p><button type="button" class="btn alt" id="sentok">I have sent it in WhatsApp ✅</button><button type="button" class="btn ghost" id="sentno">Not sent yet - back to my order</button>';document.getElementById('sentok').onclick=function(){addOrder(id,o,s);fin(id)};document.getElementById('sentno').onclick=function(){review()}}
  var em=document.getElementById('sendem');if(em)em.onclick=function(){var o=get();if(!o)return;var id=oid();em.disabled=true;em.textContent='Sending…';showErr('');
@@ -953,7 +1034,7 @@ function load(){
     P=rs[0]; if(rs[1]&&rs[1].map)IMGMAP=rs[1].map;
     P.forEach(function(p){if(p[12])BEST[p[0]]=1});
     var validIds={}; P.forEach(function(x){validIds[x[0]]=1});
-    var dropped=Object.keys(cart).filter(function(k){return !validIds[k]});
+    var dropped=Object.keys(cart).filter(function(k){return !validIds[baseIdOf(k)]});
     if(dropped.length){dropped.forEach(function(k){delete cart[k]});save();var sn=document.getElementById('stale');if(sn){sn.innerHTML='<div class="stale-note" role="status"><span>'+dropped.length+' discontinued item'+(dropped.length>1?'s were':' was')+' removed from your saved order.</span><button type="button" aria-label="Dismiss" onclick="this.parentNode.remove()">×</button></div>'}}
     buildFamilies();
     var pc=document.getElementById('pcount'); if(pc)pc.textContent=P.length.toLocaleString('en-IN');
