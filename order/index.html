@@ -294,6 +294,41 @@ footer a{color:var(--red2);display:inline-block;min-height:44px;padding:12px 2px
 [data-theme="dark"] .step input{background:#23262d;color:var(--ink)}
 [data-theme="dark"] .grab{background:#454a56}
 [data-theme="dark"] .bar{background:#1f2229;border:1px solid #303440}
+
+/* ===== MOBILE-FIRST POLISH (99% smartphone retailers) ===== */
+.chips,.xs{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 24px),transparent 100%);padding-right:24px!important}
+.card:active{transform:scale(.992)}
+.chip:active,.fbtn:active,.sortb:active,.opt:active,.vc:active{transform:scale(.97)}
+@media (max-width:640px){
+  .brand{padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));gap:9px;flex-wrap:wrap}
+  .mark{width:34px;height:34px;border-radius:9px;font-size:15px}
+  .brand h1{font-size:15.5px;min-width:0;flex:1}
+  .brand h1 small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-acts{width:100%;margin-left:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .brand-btn{min-height:36px;padding:0 6px;font-size:12px;justify-content:center;border-radius:9px}
+  /* Slimmer sticky toolbar leaves maximum viewport for product cards */
+  .tool{padding:7px 10px 0}
+  .search input{height:44px;border-radius:11px}
+  .fbtn{height:44px;min-width:44px;border-radius:11px;padding:0 11px;font-size:14px}
+  .chips{padding:6px 24px 8px 0!important;gap:6px}
+  .chip{min-height:38px;padding:0 12px 0 9px;font-size:13.5px}
+  .chip svg{width:17px;height:17px}
+  main{padding:6px 9px calc(106px + env(safe-area-inset-bottom))}
+  .meta{margin:0 2px 6px;min-height:38px;font-size:12.5px}
+  .sortb{min-height:38px;padding:0 11px;font-size:12.5px}
+  .card{padding:9px;margin-bottom:7px;border-radius:13px}
+  .choose,.add{height:44px;font-size:14px}
+  .bar{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));min-height:54px;border-radius:15px}
+  .btt{right:10px;bottom:calc(74px + env(safe-area-inset-bottom));min-height:38px;font-size:12px}
+  .sug{left:8px;right:8px;bottom:calc(70px + max(8px,env(safe-area-inset-bottom)))}
+}
+@media (max-width:400px){
+  .fbtn span{display:none}
+  .brand-btn{font-size:11.5px;padding:0 4px}
+  .bot{gap:6px}
+  .rt{font-size:16px}
+  .choose{min-width:86px;padding:0 11px}
+}
 </style>
 </head>
 <body>

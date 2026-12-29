@@ -242,6 +242,65 @@ body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;ba
 .btt.on{opacity:1;transform:none;pointer-events:auto}
 .top-meta-note{display:inline-block;margin-left:6px;opacity:.85}
 @media(prefers-reduced-motion:reduce){.card,.btt{transition:none!important}}
+
+/* ===== MOBILE-FIRST POLISH (99% smartphone retailers) ===== */
+.filters-strip{border-bottom:1px solid var(--line);padding-bottom:8px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.tiles,.chips,.quick{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 20px),transparent 100%);padding-right:20px!important}
+.card:active{transform:scale(.99)}
+@media(max-width:640px){
+  /* Ultra-compact mobile header so products appear immediately above the fold */
+  .topin{padding-top:8px;padding-bottom:6px;gap:8px}
+  .ehub-logo{height:36px;width:40px;border-radius:10px}
+  .tt h1{font-size:18px}
+  .tt p{font-size:9.5px;letter-spacing:1.6px}
+  #meta{font-size:10.5px;padding-bottom:7px;line-height:1.3}
+  .tbtns{gap:5px}
+  .tbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}
+  .tbtns a,.tbtns button{min-height:38px;padding:0 6px;font-size:11.5px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbtns a.hide-m{display:none!important}
+  #thm{letter-spacing:.3px;font-size:11px;padding:0 9px}
+  /* Hide noisy marquee ticker & tighten hero dramatically on phones */
+  .ticker{display:none}
+  .hero{padding:10px 14px 4px;text-align:left}
+  .hero .kicker,.hero .brands{display:none}
+  .hero h2{font-size:21px;line-height:1.12;margin:0 0 3px;letter-spacing:.2px}
+  .hero h2 br{display:none}
+  .hero h2 em{margin-left:4px;font-size:20px}
+  .hero p{font-size:12.5px;line-height:1.35;margin:0;max-width:none}
+  /* Slim sticky search pin only (~62px tall instead of ~240px!) */
+  .srch-pin{top:0;z-index:12;border-bottom:1px solid var(--line)}
+  .srch-pin .barin{padding-top:8px;padding-bottom:8px}
+  .swrap input{min-height:46px;font-size:16px;padding:0 44px 0 40px}
+  .sic{left:13px;font-size:18px}
+  #fbtn{min-height:46px;padding:0 13px}
+  /* Non-sticky compact filter rows scroll naturally with content */
+  .filters-strip{padding-top:2px;padding-bottom:6px}
+  .filters-strip .sub{margin-top:4px;font-size:11.5px}
+  .tiles,.chips{padding-top:6px;padding-bottom:2px;gap:6px}
+  .tiles button{min-height:38px;padding:0 12px;font-size:12.5px}
+  .chips button{min-height:36px;padding:0 11px;font-size:12px}
+  .quick{padding:8px 20px 2px 14px!important}
+  .quick button{min-height:34px;padding:0 11px;font-size:12px}
+  /* Crisp 2-col mobile cards & thumb-friendly controls */
+  .list{gap:8px;padding-top:8px}
+  .card{padding:8px;border-radius:14px}
+  .pic{border-radius:10px}
+  .nm{font-size:13px;min-height:34px;line-height:1.28}
+  .rt{font-size:17.5px}
+  .off{font-size:10px;padding:2px 6px}
+  .q button{width:42px;height:44px;border-radius:11px;font-size:20px}
+  .q input{height:44px;border-radius:11px;font-size:16px}
+  .q .add{height:44px;font-size:13.5px;letter-spacing:.9px;border-radius:11px}
+  /* Thumb-friendly cart bar & sheets */
+  .cart{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));padding:8px 8px 8px 14px;border-radius:16px;font-size:13.5px}
+  .cart button{min-height:46px;padding:0 16px;font-size:14px}
+  .btt{right:10px;bottom:calc(76px + env(safe-area-inset-bottom));font-size:12px;min-height:38px}
+  .pane{top:2%;padding:16px 14px calc(24px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+}
+@media(max-width:360px){
+  .tbtns a,.tbtns button{font-size:11px;padding:0 5px}
+  .rt{font-size:16px}
+}
 </style></head><body>
 <header class="top">
   <div class="wrap topin">
@@ -262,12 +321,16 @@ body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;ba
 <p>Switches, LED, fans, wires, MCB &amp; DB — live retailer rates incl. GST, seedha WhatsApp order.</p>
 <div class="brands"><b class="hot">GM MODULAR</b><b>POLYCAB</b><b>ANCHOR</b><b>CUBA</b><b>CRYSTALLINE</b><b>FOURFIVE</b></div>
 </section>
-<div class="bar">
+<div class="bar srch-pin">
   <div class="wrap barin">
     <div class="srch">
       <div class="swrap"><span class="sic">⌕</span><input id="q" type="search" placeholder="Search: pankha, batti, Polycab taar 1.5, C16 MCB…" autocomplete="off" aria-label="Search items"><button class="clr" id="clr" type="button" aria-label="Clear search">✕</button></div>
       <button type="button" id="fbtn" aria-label="Sort and filter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Sort &amp; Filter</span><b id="fcount"></b></button>
     </div>
+  </div>
+</div>
+<div class="filters-strip">
+  <div class="wrap">
     <div class="sub"><span id="cnt"></span><span class="gst">Rates incl. GST · final as billed</span></div>
     <div class="chips" id="brand" aria-label="Filter by brand"></div>
     <div class="tiles" id="rg" aria-label="Product category"></div><div class="apills" id="apills"></div>
@@ -894,7 +957,7 @@ function load(){
     if(dropped.length){dropped.forEach(function(k){delete cart[k]});save();var sn=document.getElementById('stale');if(sn){sn.innerHTML='<div class="stale-note" role="status"><span>'+dropped.length+' discontinued item'+(dropped.length>1?'s were':' was')+' removed from your saved order.</span><button type="button" aria-label="Dismiss" onclick="this.parentNode.remove()">×</button></div>'}}
     buildFamilies();
     var pc=document.getElementById('pcount'); if(pc)pc.textContent=P.length.toLocaleString('en-IN');
-    document.getElementById('meta').textContent=P.length.toLocaleString('en-IN')+' items · GM Modular + Polycab (MCBs w.e.f. 26 Dec, wires 20 Dec 2026) · rates incl. GST';
+    document.getElementById('meta').textContent=P.length.toLocaleString('en-IN')+' items · GM + Polycab (MCBs 26 Dec, wires 20 Dec) · incl. GST';
     draw();
   }).catch(function(){
     var s2=document.getElementById('status');

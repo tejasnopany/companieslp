@@ -315,6 +315,63 @@
       @media (prefers-reduced-motion: reduce) {
         .x-cover, .hero-cta, .btt { transition: none !important; }
       }
+
+      .brand-logos .x-logo__cap { color: var(--text-primary) !important; font-weight: 600; }
+      [data-theme="dark"] .x-cover { background: #1f2329 !important; }
+      /* ===== MOBILE-FIRST POLISH (99% smartphone retailers) ===== */
+      html, body { overflow-x: clip; }
+      .x-quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 18px 4px 0; -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 22px), transparent 100%); }
+      .x-quick::-webkit-scrollbar { display: none; }
+      .x-quick button { flex: none; min-height: 36px; padding: 6px 13px; white-space: nowrap; }
+      @media (max-width: 640px) {
+        .main { padding-top: 10px; gap: 22px; }
+        /* Compact hero so CTAs + search bar show immediately on first screen */
+        .hero { padding: 18px 14px 16px !important; border-radius: 16px !important; }
+        .hero__eyebrow { font-size: 11px !important; margin-bottom: 4px !important; }
+        .hero h1 { font-size: 28px !important; line-height: 1.08 !important; margin-bottom: 6px !important; }
+        .hero__sub { font-size: 14px !important; line-height: 1.38 !important; margin-bottom: 8px !important; }
+        .hero__meta { display: none !important; }
+        .hero .x-logos { --tile: 46px; gap: 10px; margin: 14px 0 0 !important; justify-content: flex-start; }
+        .hero .x-logos .x-logo__tile { padding: 5px; border-radius: 10px; }
+        .hero .x-logos .x-logo__cap { font-size: 10.5px; }
+        /* Both order CTAs on one clean thumb-friendly row */
+        .hero__ctas { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+        .hero-cta { min-height: 46px; padding: 10px 10px; font-size: 13.5px; border-radius: 12px; text-align: center; white-space: nowrap; }
+        /* Search right under thumb */
+        .x-search { max-width: 100%; gap: 6px; margin-top: -6px; }
+        .x-search label { font-size: 12px; }
+        .x-search input { min-height: 48px; border-radius: 12px; padding: 10px 44px 10px 14px; }
+        /* Compact horizontal brand jump strip instead of tall stacked section */
+        .section[aria-label="Brands we stock"] .head { display: none; }
+        .section[aria-label="Brands we stock"] { margin-top: -6px; }
+        .brand-logos { --tile: 54px !important; justify-content: flex-start !important; overflow-x: auto; scrollbar-width: none; gap: 12px !important; padding: 2px 18px 4px 2px !important; -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 20px), transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 20px), transparent 100%); }
+        .brand-logos::-webkit-scrollbar { display: none; }
+        .brand-logos li { flex: none; min-width: 62px !important; }
+        /* New arrivals: horizontal snap carousel saves ~700px of vertical scroll on phones */
+        #new .na-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px !important; padding: 2px 16px 6px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        #new .na-grid::-webkit-scrollbar { display: none; }
+        #new .na-card { flex: 0 0 84vw; max-width: 330px; scroll-snap-align: start; }
+        #new .head { margin-bottom: 10px !important; }
+        /* Cleaner 2-col PDF grid & buttons */
+        .main .section > .cards { gap: 18px 12px !important; }
+        .x-tile { gap: 5px; }
+        .x-cover { margin-bottom: 8px !important; border-radius: 10px !important; }
+        .x-tile > h3 { font-size: 14px !important; line-height: 1.25 !important; }
+        .x-tile > p { font-size: 12px !important; line-height: 1.32 !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .x-meta-row { gap: 4px; }
+        .x-date { font-size: 10.5px !important; padding: 2px 7px !important; }
+        .x-size { font-size: 10.5px !important; padding: 2px 6px !important; }
+        .x-tile .links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 8px; }
+        .x-tile .links .btn { min-height: 40px; padding: 6px 6px; font-size: 12.5px; justify-content: center; text-align: center; }
+        .x-tile .links .btn:first-child { background: var(--text-primary); color: var(--fill-primary-on); border-color: var(--text-primary); }
+        /* Sticky section header scroll clearance */
+        .section[id] { scroll-margin-top: 72px; }
+        .btt { right: 14px; bottom: max(16px, env(safe-area-inset-bottom)); }
+        .seg { -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 18px), transparent 100%); }
+      }
+      @media (max-width: 360px) {
+        .hero__ctas { grid-template-columns: 1fr; }
+      }
     </style>
   </head>
   <body>
@@ -339,6 +396,13 @@
           </ul>
         </section>
 
+        <div class="x-search" role="search">
+          <label for="q">Find a price list</label>
+          <div class="x-search-wrap">
+            <input id="q" type="search" placeholder="Try geyser, pankha, wires, MCB, fans…" autocomplete="off" />
+            <button type="button" class="x-clear" id="q-clear" aria-label="Clear search">&times;</button>
+          </div>
+
         <section class="section" aria-label="Brands we stock">
           <div class="head">
             <p class="head__eyebrow">Brands we stock</p>
@@ -352,13 +416,6 @@
             <li><a href="#anchor" aria-label="Anchor by Panasonic price lists"><span class="x-logo__tile"><img src="brand_anchor.png" alt="Anchor by Panasonic logo" /></span><span class="x-logo__cap">Anchor</span></a></li>
           </ul>
         </section>
-
-        <div class="x-search" role="search">
-          <label for="q">Find a price list</label>
-          <div class="x-search-wrap">
-            <input id="q" type="search" placeholder="Try geyser, pankha, wires, MCB, fans…" autocomplete="off" />
-            <button type="button" class="x-clear" id="q-clear" aria-label="Clear search">&times;</button>
-          </div>
           <div class="x-quick" aria-label="Quick searches">
             <button type="button" data-q="wires">Wires</button>
             <button type="button" data-q="mcb">MCB &amp; DB</button>
